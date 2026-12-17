@@ -1,102 +1,144 @@
+<br>
+<br>
+<br>
+
+*********************************************
+*********************************************
+
+
+# Linux - Theory
+
+#### Author: Sander T. Elzinga
+
+
+*********************************************
+*********************************************
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<div style="break-after: page;"></div>
+
+*********************************************
+# TABLE OF CONTENTS
+
+- [Introduction](#introduction)
+- [Context](#context)
+- [Hardware](#hardware)
+- [Networking](#networking)
+- [Kernel](#kernel)
+- [Startup & Shutdown](#startup--shutdown)
+- [Init System](#init-system)
+- [Shell & CLI](#shell--cli)
+- [System Utilities](#system-utilities)
+- [User Space & Applications](#user-space--applications)
+- [Appendix](#appendix)
+
+<div style="break-after: page;"></div>
+
 *********************************************
 # INTRODUCTION
-  
-A computer is composed of the following elements:
+
+Anybody is familiar with the notion of a *computer*. People use a computer for many different reasons: social media on a smartphone, at work on a laptop or desktop, for school on a laptop, to play games on a highly optimised game-computer, to mine cryptocurrency on a specialised server, ... the list is long. 
+
+Most people know and understand that a computer, in whichever shape, is composed of the following elements:
 - Hardware (HW)
 - Operating System (OS)
 - Software (SW)
 
-The OS (Operating System) is the interface between the Software (SW) used by a user and the Hardware (HW) on which that software is expected to run. Linux is the quintessential OS used in many servers worldwide. To get an idea, Linux is used in ~90% of all public cloud providers. It runs ~62% of all webservers and Linux powers 100% of the worlds fastest 500 super computers! Hence, Linux is the topic of this note.
+The OS (Operating System) is the interface between the Software (SW) used by a user and the Hardware (HW) on which that software is expected to run. Users expect to see a mouse pointer move over a screen, or an application button react to a finger-touch on a smartphone's touch-screen. That is all managed by the OS. There are many OS-es out there. But one stands out: *Linux*.
 
-This note has the following sections. 
-- Context
-- Hardware
-- Networking
-- Kernel
-- Startup & Shutdown
-- System Libraries
-- Init System
-- Shell & Command Line Interface
-- System Utilities
-- User Space & Applications
-- Appendix
+Linux is the quintessential OS used in many servers worldwide. To get an idea, Linux is used in ~90% of all public cloud providers. It runs ~60% of all webservers and Linux powers 100% of the worlds fastest 500 super computers! Linux is also the underlying OS for Android used on ~70% of all smartphones worlwide. It makes thus sense to be more knowledgeable on Linux. 
+   
+Why would insight in such an OS as Linux be meaningful? The most important reason is that when using Software to get something done, understanding how that Software works is obviously important. However, the Software relies on the OS to translate anything the Software is supposed to do into something that can be processed in the real world i.e., on or in Hardware.
+  
+As mentioned earlier, the vast majority of users nowadays have elementary knowledge of hardware involved in computers e.g., disks, network, files, internet etc. Nevertheless, I have tried to write this text for someone who has no further knowledge other than that basic level. This book, [Linux Theory](./Linux-Theory.md), is thus a whirlwind through how Linux works. It does not, however, explain the detail of how that has been built in Linux. In other words, it will not give sections of code a.k.a. code snippets. This means, that no coding skills are needed to be able to read this book. 
 
+This book is accompanied by another book: [Linux Admin](./Linux-Admin.md). Linux Admin focusses more on 'how' to manage a Linux box i.e., a computer running Linux. It is where theory moves to practice.
+  
+Content in this Linux Theory book is mostly descriptive text and sometimes uses commands and configuration files. Commands will be shown like this: `command options parameters`. Configuration files follow Unix (explained later) file name conventions and look like this: `/etc/passwd`. C programming library and Kernel structures and variables, and functions calls are written similarly: `struct`, `var` and `funtion()`. If necessary the notion of command is mentioned if confusion between say a command or a variable could occur. 
 
-This note is accompanied by another note: *Linux Admin*, which focusses on the use of System Utilities to interact with a Linux system. Content in this note is driven by descriptive text and sometimes by commands and configuration files, even of both of these are the focus of the Linux Admin note. Commands are written like this: `command options parameters`. Configuration files follow UNIX file name conventions and look like this: `/etc/passwd`. C programming library and Kernel structures and variables, and functions calls are written similarly: `struct`, `var` and `funtion()`. If necessary the notion of command is mentioned if confusion between say a command or a variable could occur. 
+Disclaimer: I am not a Linux specialist, nor a Linux Kernel developer. I used Linux in a personal context and sometimes professional context for the last 30 years or so. The choices made in terms of breakdown, level of detail etc. are mine and were made in this non-specialist capacity. It turns out that it worked well for myself, and I hope that others can enjoy the same benefit. 
 
-Disclaimer: I am not a Linux specialist, or a Linux developer even if i used LInux in a personal context and sometimes professional context for the last 30 years. The choices made in terms of breakdown, level of detail etc. are all my choice. It turns out that it worked well for myself, and I hope that others can enjoy it as well. 
+Both books were written in Markdown and can be printed (physical or to pdf) and should render reasonably well. 
+  
+Constructive suggestions and comments are welcome and can be sent to <sander.elzinga@gmail.com>. Please reference the section(s) in your mail if you do make suggestions.
 
-Sander Elzinga, 2026.
+Sander Elzinga, Hong Kong, December 2026.
 
+<div style="break-after: page;"></div>
 
 *********************************************
 # CONTEXT 
   
-This section gives some of the underlying concepts of Linux, its history as well as key sources Linux including some essential often used words in relation to Linux through the following sub-sections:
+This section gives some of the underlying concepts of Linux, its history as well as key sources and essential words in relation to Linux through the following sub-sections:
   
-- Unix
-- GNU & GPL
-- Linux, GNU/Linux and Hurd
-- Distros
-- POSIX
-- Client/Server 
-- UNIX Philisophy and Principles
+- [Unix](#unix)
+- [GNU & GPL](#gnu--gpl)
+- [Linux, GNU/Linux & Hurd](#linux-gnulinux--hurd)
+- [Distros](#distros)
+- [Client/Server](#clientserver) 
+- [UNIX Philisophy & Principles](#unix-philosophy--principles)
 ________________________________________
 ## Unix
 Linux does not exist without its forefather: Unix. Unix began in 1969 at Bell Labs when Ken Thompson, Dennis Ritchie, and colleagues created a compact operating system on a spare DEC PDP-7 minicomputer following Bell Labs' withdrawal from the large-scale Multics time-sharing project. Originally dubbed "Unics" (a pun on Multics) and refined into Unix around 1970, it introduced core ideas like a hierarchical file system, device-as-file abstractions, pipes, and small composable tools. Unix was rewritten in the C programming Language in 1973 rather than assembly, making the operating system far easier to port across different hardware architectures.
 During 1975–1979 the sixth edition (V6) reached universities outside Bell Labs and sparked BSD (Berkeley Software Distribution) at UC Berkeley. The seventh Edition (V7) added the Bourne shell and improved portability, becoming a major reference point for later Unix systems.
-During the 1980s–1990s more commercial variants saw the light: AT&T released System III and System V lines, while vendors built commercial derivatives such as Xenix, AIX, HP-UX, Solaris, and Ultrix. Berkeley released 4.3BSD and added TCP/IP networking and key utilities. In the early 1980s the GNU project started which later enabled the creation of Linux
-In the early 1990s standardization efforts like POSIX and the Single UNIX Specification aimed to unify incompatible Unix flavors. It was around this time that Linux made its entry.
+During the 1980s–1990s more commercial variants saw the light: AT&T released System III and System V lines, while vendors built commercial derivatives such as Xenix, AIX, HP-UX, Solaris, and Ultrix. Berkeley released 4.3BSD and added TCP/IP networking and key utilities. In the early 1980s the GNU project started which later enabled the creation of Linux.
+In the early 1990s standardization efforts like POSIX (see [POSIX](#posix) later in this book) and the Single UNIX Specification aimed to unify incompatible Unix flavors. It was around this time that Linux made its entry.
 ________________________________________
 ## GNU & GPL
-The GNU Project is a comprehensive collection of free software, originally launched in 1983 by Richard Stallman to provide a completely free, Unix-like system. The name is a recursive acronym for "GNU’s Not Unix!".
+The GNU Project is a comprehensive collection of free software, originally launched in 1983 by Richard Stallman to provide a completely free, Unix-like system. The name is a recursive acronym for *GNU’s Not Unix!*.
   
-GPL stands for the GNU General Public License. It is the most widely used free software, open-source license in the world. Originally created by Richard Stallman for the GNU Project, it is built on the principle of copyleft—using copyright law to ensure software remains free and accessible to everyone.
+GPL stands for the *GNU General Public License*. It is the most widely used free software, open-source license in the world. Originally created by Richard Stallman for the GNU Project, it is built on the principle of *copyleft* i.e., using copyright law to ensure software remains free and accessible to everyone.
   
 The GPL guarantees end-users the essential freedoms to:
 1. Run the software for any purpose.
-2. Study how the software works and adapt it (requires access to the source code).
+2. Study how the software works and adapt it (this requires access to the source code which is thus a logical consequence: access to the source code!).
 3. Redistribute copies so you can help others.
 4. Modify the software and release improvements publicly so the whole community benefits.
 ________________________________________
-## Linux, GNU/Linux and Hurd
-Linux, GNU/Linux, and GNU Hurd are software implementations. 
-Linux is "just" the monolithic kernel (the Kernel) from Linus Torvalds created in 17 September 1991. With version 0.12 in early 1992, it was relicensed under the GNU General Public License (GPL), establishing its open-source foundation. 
-GNU/Linux is composed of the Kernel (kernel space) + userspace a.k.a. userland (tools, libraries, and shells that create a user and software interface for general usability). 
-GNU Hurd is an unfinished project within GNU which uses a microkernel design. When people say Linux they mostly mean GNU/Linux i.e. both the Kernel and the user applications surrounding it. 
-In this note, when the Kernel is meant, it is explicitly said so: "Kernel" or "Linux Kernel".
+## Linux, GNU/Linux & Hurd
+Linux, GNU/Linux, and GNU Hurd are all OS implementations. Linux is "just" the monolithic kernel (the Kernel) from Linus Torvalds created in 17 September 1991. With version 0.12 in early 1992, it was relicensed under the GPL license, establishing its open-source foundation.
+  
+GNU/Linux refers to the Kernel (kernel space) and also the userspace a.k.a. userland (tools, libraries, and shells that create a user and software interface for general usability). 
+  
+GNU Hurd is an unfinished project within GNU which uses a *microkernel design*. When people say Linux they mostly mean GNU/Linux i.e., both the Kernel and the user applications surrounding it. 
+  
+In this book, when the Kernel is meant, it is explicitly mentioned: "Kernel" or "Linux Kernel".
 ________________________________________
 ##  Distros
-The Linux Kernel comes in many different "distributions" or "distros" that pack the Kernel with a specific configuration and software layout. Some distros are specific flavors within a "distro family". This section discusses the most important ones out of more than 30 distros!
+The Linux Kernel comes in many different "distributions" or "distros" that pack the Kernel with a specific configuration and software layout i.e., different GNU/Linux structures. Some distros are specific flavors within a "distro family". This section discusses the most important ones out of more than 30 distros!
 
 ### Debian Family
-One of the most popular distros in the world. It is composed of: Debian, Ubuntu, and Mint. 
+The Debian Family is one of the most popular distros in the world. It is composed of: *Debian*, *Ubuntu*, and *Mint*. 
 
 ### Red Hat / Fedora Family
-Distros in this family are heavily tied to the enterprise world. There are two essential distros: Red Hat Enterprise Linux (RHEL) and Fedora (sponsored by Red Hat) which is more an incubator for RHEL.
-
+Distros in the Red Hat/Fedora family are heavily tied to the enterprise world. There are two essential distros: *Red Hat Enterprise Linux (RHEL)* and *Fedora* which is sponsored by Red Hat and which acts more like incubator for RHEL.
+  
 ### Arch Family
-Arch distros are designed for advanced users, minimalists, and those who want complete control over their OS. 
+Arch distros are designed for advanced users, minimalists, and those who want complete control over their OS and associated packages. 
 
 ### Specialised Distros
 There are many other Distros that cater to specific needs:
-- Kali: cyber security, ethical hacking and penetration testing
-- Tails: privacy focused OS that routes all internet traffic through the Tor Network. 
-- Puppy / Lubuntu: to revive older hardware
-- SteamOS: an Arch based distro for gaming. It powers the Steam Deck.
+- *Kali*: cyber security, ethical hacking and penetration testing
+- *Tails*: privacy focused OS that routes all internet traffic through the Tor Network. 
+- *Puppy / Lubuntu*: to revive older hardware
+- *SteamOS*: an Arch based distro for gaming. It powers the Steam Deck.
 ________________________________________
 ## Client/Server 
-The origin of computers was to be able to perform calculations fast on a device. Over time computing has expanded into the notion of an notion of a client demanding a specific services and a server providing that service. The server is a specialised piece of software performing a limited set of logic very well for example storing webpages centrally. The client is also a specicalised piece of software capable of doing something with data provided by the server e.g. rendering a webpage on a screen based on data provided by the server. This client/server architecture is nowadays fundamental in how software is built. The distincion is important and will be used throughout:
-- Client asks for specific services 
-- Server provides those specific services
+The origin of computers was to be able to perform calculations fast on a device. Over time computing has expanded into the notion of a client demanding a specific services and a server providing that service. The server runs a specialised piece of software performing a limited set of functionality very well and very fast, for example storing webpages centrally and making them publicly available. The client is also a specialised piece of software capable of doing something with data provided by the server e.g., rendering a webpage on a screen based on data provided by the server. This client/server architecture is nowadays fundamental in how software is built. The distincion is important and will be used throughout:
+- Client asks for a specific service 
+- Server provides that specific service
 
-Even in everday language this concept is used: "failed to connect to the mail server". The concept is not specific to UNIX or Linux, but it is essential for the rest of the note.
+Even in everday language this concept is used e.g., "failed to connect to the mail server". The concept is not specific to Linux of course, but it is essential for the rest of this book.
   
-However, this note does not make a distinction between Server and PC be that a desktop or laptop or even smaller like a smartphone. The concepts of Linux as a Kernel apply to both. This notes only makes a distinction when necessary in the context of client/server architeture. A client application will be deemed to run on the PC and a server application will run on the server. From a hardware perspective both could be the same, or the server could be underwhelming in capacity compared to a PC. 
+This book does not make a distinction between the hardware involved in running a Server or a PC. So a server could be running on a laptop or on a Gravitron5. The concepts of Linux as a Kernel apply to both setups. This book only makes a distinction when necessary in the context of client/server architeture. A client application will be deemed to run on the PC and a server application will run on the server. From a hardware perspective both could be the same, or the server could even be underwhelming in capacity compared to a PC. 
 ________________________________________
-## UNIX Philosophy and Principles
+## UNIX Philosophy & Principles
 The formal Unix philosophy (summarized by Doug McIlroy, Peter Salus, and Mike Gancarz) centers on three main rules:
-- Write programs that do one thing and do it well.
+- Write (small) programs that do one thing and do it well.
 - Write programs to work together.
 - Write programs to handle text streams, because that is a universal interface.
   
@@ -106,25 +148,27 @@ Unix Principles also include:
 @@@
 Add more principles
 @@@
- 
- 
+
+<div style="break-after: page;"></div>
+  
 *********************************************
 # HARDWARE
  
 In order to understand how the Kernel works, it is key to understand the Hardware that the Kernel interacts with. This section explains the following aspects:
-- Speed
-- Motherboard
-- CPU
-- RAM
-- Controllers
-- Buses
-- Storage
-- Network Interface Card
-- Keyboard + Mouse
-- Screen
-- Operating System
-- Hardware Acceleration 
-- Computer vs Server
+- [Speed](#speed)
+- [Motherboard](#motherboard)
+- [CPU](#cpu)
+- [RAM](#ram)
+- [Controllers](#controllers)
+- [Buses](#buses)
+- [Storage](#storage)
+- [Network Interface Card](#network-interface-card)
+- [Keyboard + Mouse](#keyboard--mouse)
+- [Screen](#screen)
+- [Hardware Acceleration](#hardware-acceleration) 
+- [Storage Revisted](#storage-revisited)
+- [Power & Fan](#power--fan)
+- [Peripherals](#peripherals)
 ________________________________________
 ## Speed
 In below details for hardware components, it is important to keep the notion of *speed* in mind.
@@ -132,10 +176,10 @@ In below details for hardware components, it is important to keep the notion of 
 ### Speed Definition
 Computer speeds refer to the performance metrics of different hardware components. The four primary speed types are:
   
-- Processing Speed (CPU): dictates how fast the "brain" of the computer retrieves, interprets, and executes instructions. It is measured in Gigahertz (GHz) (billions of cycles per sec). Common Speeds: Everyday tasks: 1.6 GHz to 2.5 GHz.Gaming & heavy software: 3.5 GHz to 4.5+ GHz. 
-- Memory Speed (RAM): determines how quickly your computer can read and write data currently in use e.g., open apps, browser tabs. It is measured in Megahertz (MHz) or Megatransfers per second (MT/s). Common Speeds: DDR4 RAM: Usually runs between 2400 MHz and 3200 MHz. DDR5 RAM (newer standard) from 4800 MHz to 6400+ MHz. 
-- Storage Speed: governs how fast the computer can boot up, launch applications, and transfer or save files. It is measured in Megabytes per second (MB/s) or Gigabytes per second (GB/s). Common Speeds: Hard Drives (HDD): 50 to 150 MB/s (older, slower with moving parts). Solid State Drives (SATA SSD): Around 500 MB/s. NVMe SSDs: 3,000 MB/s to 7,000+ MB/s (ultra-fast, no moving parts).
-- Network/Internet Speed: measures the rate at which data is transferred to and from the internet or other devices on a local network. Measured in Megabits per second (Mbps) or Gigabits per second (Gbps). Note: 1 Megabyte/s = 8 Megabits/s). Common Speeds: 100 Mbps up to 1+ Gbps, depending on broadband provider and router. 
+- *Processing Speed* (CPU): dictates how fast the "brain" of the computer retrieves, interprets, and executes instructions. It is measured in Gigahertz (GHz) (billions of cycles per sec). Common Speeds: Everyday tasks: 1.6 GHz to 2.5 GHz.Gaming & heavy software: 3.5 GHz to 4.5+ GHz. 
+- *Memory Speed* (RAM): determines how quickly a computer can read and write data currently in use e.g., open apps, browser tabs. It is measured in Megahertz (MHz) or Megatransfers per second (MT/s). Common Speeds: DDR4 RAM: Usually runs between 2400 MHz and 3200 MHz. DDR5 RAM (newer standard) from 4800 MHz to 6400+ MHz. 
+- *Storage Speed* (Disk) governs how fast the computer can boot up, launch applications, and transfer or save files. It is measured in Megabytes per second (MB/s) or Gigabytes per second (GB/s). Common Speeds: Hard Drives (HDD): 50 to 150 MB/s (older, slower with moving parts). Solid State Drives (SATA SSD): Around 500 MB/s. NVMe SSDs: 3,000 MB/s to 7,000+ MB/s (ultra-fast, no moving parts).
+- *Network/Internet Speed*: measures the rate at which data is transferred to and from the internet or other devices on a local network. Measured in Megabits per second (Mbps) or Gigabits per second (Gbps). Note: 1 Megabyte/s = 8 Megabits/s). Common Speeds: 100 Mbps up to 1+ Gbps, depending on broadband provider and router. 
   
 ### Speed Ranking
 A standard hierarchy from fastest to slowest HW speed is:
@@ -153,7 +197,7 @@ To put these vastly different speeds into perspective, if accessing a CPU Regist
 - Volatile vs. Non-Volatile: Registers and RAM are volatile (they clear when powered off), prioritizing raw speed over data retention. Disks and network storage are non-volatile, requiring more complex, time-consuming processes to safely write and persist data.
 ________________________________________
 ## Motherboard
-The motherboard is the physical backbone to which the other components or peripherals are attached. It also distributes power from the power supply to those components.
+The motherboard is the physical backbone to which the other components or peripherals are attached. It also distributes power from the power supply to those components. The following are the essential components that can be found on a motherboard.
 ________________________________________
 ## CPU
 A CPU is a complex integrated circuit made up of billions of microscopic transistors. 
@@ -314,7 +358,7 @@ Accelerators can be standalone chips, dedicated blocks inside a CPU or system-on
 The use of hardware accelerators requires both changes in software development and the OS.
 The software needs to be developed having in mind the specific tasks that need to be processed on the dedicated hardware accelerators. In addition, the OS needs to be aware of the specialised hardware.
 ________________________________________
-## Storage Revisted
+## Storage Revisited
 In addition to storage directly attached to the motherboards, there are other types of storage a PC or Server has access to: 
 
 - DAS (Direct-Attached Storage): Connects directly to a single computer or server (such as an external drive or local drive array) rather than over a shared network.
@@ -324,22 +368,27 @@ In addition to storage directly attached to the motherboards, there are other ty
 - Tape Storage: Magnetic tape cartridges used for low-cost, high-capacity archival storage of rarely accessed data.
 - Optical Media (CD, DVD, Blu-ray): Laser-read discs with limited capacity, mainly used for legacy media or long-term archiving.
 
-Of the above, the NAS is probably the most used in a private setup using hardware from providers like Synology or Qnap. Such setups run as a small PC (with small motherboard, CPU, NIC, etc) but with multiple large disks attached. 
+Of the above, the NAS is probably the most used in a private setup using hardware from providers like Synology or Qnap. Such setups run as a small PC (with small motherboard, CPU, NIC, etc.) but with multiple large disks attached. 
+________________________________________
+## Power & Fan
+Depending on the type of computer two more components are required: power (electricity plug, transformer from high to low voltage, battery) and a fan. There are two types of fanning: active and passive. The former is an actual fanning device (like a propellor) and the latter is a cosntruction such there is sufficient heat-offload from the motherboard close to the CPU. 
+________________________________________
+## Peripherals
+These are slots for external devices to augment the capabilities of a computer e.g., a printer, USB thumb-stick, joystick, etc. 
 
+<div style="break-after: page;"></div>
 
 *********************************************
 # NETWORKING
  
 Networking is a fundamental concept in computing. It allows interconnecting different PCs, Servers and storage points directly or through dedicated network components. In order to achieve this, the different components need to talk the same "language" a.k.a. network protocol. This section explains network protocol theory and practice, as well as the different network components. 
 
-- OSI Model
-- TCP/IP
-- Networking Components
-- Ethernet
-- Wifi
-- Addressed & Routing
-- DHCP 
-- DNS
+- [OSI Model](#osi-model)
+- [TCP/IP](#tcpip)
+- [Network Components](#network-components)
+- [Addresses & Routing](#addresses--routing)
+- [DHCP](#dhcp) 
+- [DNS](#dns)
 ________________________________________
 ## OSI Model
 The Open Systems Interconnection model is a reference model that provides a common standard for systems interconnection over a network. It is composed of 7 layers:
@@ -519,22 +568,23 @@ Step-by-Step Lookup Process:
 5. Get the Final IP: The resolver queries the authoritative nameserver, receives the IP address, caches it for future use based on its Time-To-Live (TTL), and sends it back to your device.
 6. Connect to the Server: Your client application uses that IP address to request the service.
   
-  
+<div style="break-after: page;"></div>
+
 *********************************************
 # KERNEL
  
 The Linux Kernel is the monolithic heart of the operating system that runs in privileged kernel mode with direct access to hardware. The logic of the Kernel is explained through the Linux following sub systems:
   
-- Overview
-- Process Management 
-- Memory Management
-- Device Management
-- Virtual File System
-- System Calls Interface
-- Inter Process Communication
-- Networking
-- Security
-- System Clock
+- [Overview](#overview)
+- [Process Management](#process-management) 
+- [Memory Management](#memory-management)
+- [Device Management](#device-management)
+- [Virtual File System](#virtual-file-system)
+- [System Call Interface](#system-call-interface)
+- [Inter Process Communication](#inter-process-communication)
+- [Network Management](#network-management)
+- [Security](#security)
+- [System Clock](#system-clock)
 ________________________________________
 ## Overview
 The Linux Kernel as well as most of the applications part of GNU Linux are primarily written in the C programming language. Since recently, 2025, Rust is a core language as well and will become increasingly important in Linux. C uses libraries which can be found as part of the Linux Distribution (discussed later).
@@ -568,7 +618,7 @@ A process has several properties:
 - PPID: parent PID, all PIDs track back to PID 1 (sytemd or init, explained later)
 - UID: user who created the process
 - EUID: effective UID, determines resources that can be used (relevant for setuid commands).
-- Memory Maps -> pointers to the process' virtual address space (see Memory Management below) including:
+- Memory Maps -> pointers to the process' virtual address space (see [Memory Management](#memory-management)) including:
     - Code
     - Initialised and uninitialised data
     - Heap (Flexible and Dynamic, Long lived part of memory, much larger in size)
@@ -581,7 +631,7 @@ A process has several properties:
     - T (Stopped, no CPU, but uses MEM, and can be restarted)
     - Z (zombie) -> see below for details
   
-### Life Cycle
+### Lifecycle
 Processes (and Threads) follow a specific life cycle using system calls (explained in details later), i.e., the Kernel is heavily involved! The example below assumes a Bash session through the `bash` process in which the `ls` command is run.
 - `fork()` -> parent bash process duplicates itself into a new child process and returns two values: 0 returned to the child process (so the child process knows its role) and the PID of the child process which goes into the Kernel's process table and is returned to the parent process. 
 NB: C functions cannot return multiple values, but within C functions it is possible to use pointers and alternatively, the function can return a structure, which can have multiple values. 
@@ -620,7 +670,7 @@ Signals can be sent to processes to deal with new information. Such signals can 
 
 |Nr |Label |	Default Action |	Explanation |
 |---|---|---|---|
-|1	|SIGHUP	|Terminate	|Hangup. Sent when a controlling terminal closes; often used to tell background daemons to reload their configuration files.|
+|1	|SIGHUP	|Terminate	|Hangup. Sent when a controlling terminal closes; often used to tell background processes to reload their configuration files.|
 |2	|SIGINT	|Terminate	Interrupt. |Sent when you press Ctrl+C in a terminal to politely interrupt a running process.|
 |3	|SIGQUIT| Core Dump	Quit |Sent when you press Ctrl+\; terminates the process and generates a core dump for debugging.|
 |4	|SIGILL	|Core Dump	|Illegal Instruction. Sent when a process attempts to execute a malformed, unknown, or privileged CPU instruction.|
@@ -649,7 +699,7 @@ Signals can be sent to processes to deal with new information. Such signals can 
 |27 |SIGPROF |Terminate	Profiling Timer Expired |Used by code profilers; triggers when both process CPU time and system time elapse.|
 |28 |SIGWINCH |Ignore Window Size Change |Sent to terminal applications (like vim or htop) when the terminal window is resized.|
 |29 |SIGIO |Terminate I/O Now Possible |Notifies a process that asynchronous input/output is ready on a file descriptor (also aliased as SIGPOLL).|
-|30 |SIGPWR |Terminate Power Failure |Sent by power-monitoring daemons (like UPS software) when system power is failing.|
+|30 |SIGPWR |Terminate Power Failure |Sent by power-monitoring processes (like UPS software) when system power is failing.|
 |31 |SIGSYS |Core Dump Bad System Call |Sent when a process passes invalid arguments to a kernel system call (often triggered by seccomp sandboxes).|
   
 Signals are issued by the Kernel or a user directly or indirectly through an application unlike *Interrups* which are created by hardware and sent to the Kernel. The above are standard for the current version of the Linux version 7.0. An additional 32-64 signals are available to define custom equeued events. 
@@ -661,7 +711,7 @@ Not every Process reacts to or accepts all signals the same way, even though the
 - Special process states: Zombie processes are already dead (just waiting for their parent to read their exit status), and processes stuck in uninterruptible sleep (D state, often waiting on I/O) won't act on signals until that state clears.
 - Permissions: You can generally only signal processes you own (unless you have root or matching capabilities).
 
-Quick signal basics:
+Quick signal basics:  
 - Try `SIGTERM` (15) first: Lets the process clean up and exit gracefully (default for kill <PID>).
 - Use `SIGKILL` (9) as a last resort: Forces immediate termination without cleanup.
 - Pause and resume: Use `SIGSTOP` (19) to pause and `SIGCONT` (18) to resume.
@@ -699,7 +749,7 @@ Because a process' execution depends on the total of CPU, MEM and I/O, a notion 
 If load is high, but CPU% is low, then that indicates a high nr of D processes i.e., processes waiting for disks (long disk writes) or network disk issues (NFS broken). 
  
 ### Daemons
-Daemons are specialised, long-running processes that execute in the background without a direct user interface i.e., detached from a TTY. Such specialised processes are often (but not always named with a trailing 'd' e.g., `sshd`, `httpd`, `ntpd`. Daemons are managed or controlled by system services e.g., `systemctl`. All daemons are processes, but not all processes are daemons. Key differences are that regular processes: 
+Daemons are specialised, long-running processes that execute in the background without a direct user interface i.e., detached from a TTY. Such specialised processes are often (but not always named with a trailing 'd' e.g., `sshd`, `httpd`, `ntpd`. Daemons are launched by `systemd` (see [INIT SYSTEM](#init-system) ) and are managed or controlled by system services e.g., `systemctl`. All daemons are processes, but not all processes are daemons. Key differences are that regular processes: 
 - Run in foreground and are attached to a TTY (a daemon is detached from a TTY);
 - Expect user input (daemons listen for system events, network requests and run quietly);
 - Are started and stopped by a user (daemons often start at boot time managed by `systemd` and run continuously until the system shuts down). 
@@ -733,19 +783,19 @@ The following are essential Linux processes:
 - PID 1 -> init or `systemd` process, see under Startup and Shutdown later in this section.
 ________________________________________
 ## Memory Management
-Linux uses Virtual Memory (VM) which abstracts Mem or Memory (physical memory, RAM) and Swap (memory on disk) away from processes. Linux divides VM into pages of 4096 bytes (in general). Each process gets a block of *continuous* VM. The CPU's Memory Management Unit (MMU) combined with the page table maintained by Linux translate VM pages into RAM addresses (or swap addresses). Linux allocates memory "just-in-time": a process that is started from a command will see some VM reserved, but it is not until the process tries to read/write to that VM space that a page fault occurs (there is no RAM mapped yet) at which point Linux will map that VM page to RAM addresses and the process can use it. 
- 
+Linux uses Virtual Memory (VM) which abstracts Mem or Memory (physical memory, RAM) and Swap (memory on disk) away from processes. Linux divides VM into pages of 4096 bytes (in general). Each process gets a block of *continuous* VM. The CPU's Memory Management Unit (MMU) combined with the page table maintained by Linux translate VM pages into physical RAM addresses (or swap addresses). Linux allocates memory "just-in-time": a process that is started from a command will see some VM reserved, but it is not until the process tries to read/write to that VM space that a page fault occurs (there is no RAM mapped yet) at which point Linux will map that VM page to RAM addresses and the process can use it. 
+  
 To make the system lightning fast, Linux avoids leaving RAM completely empty or unused. It uses idle RAM for:
-- Page Cache: temporarily storing frequently accessed data and files read from hard drive.
-- Buffer Cache: Storing raw disk block information. If a new application suddenly needs RAM, the kernel instantly repurposes these caches, which is why the "available" metric in tools like free is the most reliable measure of your true usable memory. 
- 
+- Page Cache: temporarily storing frequently accessed data and files read from disk.
+- Buffer Cache: Storing raw disk block information. If a new application suddenly needs RAM, the kernel instantly repurposes these caches, which is why the "available" metric in tools like `free` is the most reliable measure of true usable memory. 
+  
 When RAM fills up, Linux shifts inactive or less frequently used pages of memory out of RAM and onto a designated disk partition known as Swap space. This prevents programs from crashing when physical memory is depleted, though it introduces a performance penalty because reading from a disk is 100-1000x slower than reading from RAM.
- 
+  
 The MMU manages both paging and swapping: 
 - Paging: Divides and moves memory in small, fixed-size pieces (usually 4KB) between RAM and disk storage as needed.
 - Swapping: Moves an entire process address space completely out of RAM into secondary storage (swap space) and back.
 
-Paging is done per-page for active memory efficiency, whereas swapping deals with whole programs.
+Paging is thus done per-page in the VM for active memory efficiency, whereas swapping deals with whole programs.
 ________________________________________
 ## Device Management
 Linux kernel device management works by abstracting hardware into files and using modular drivers to bridge user-space applications with physical components. Following the Unix philosophy that "everything is a file(descriptor)", the kernel exposes hardware through standardized interfaces so applications do not need to know low-level hardware details. 
@@ -756,7 +806,7 @@ When a device is plugged in or booted up, the Kernel combined with hardware sign
 ```  
 Hardware → Kernel & Driver → sysfs → udev → /dev → Application
 ```
-
+  
 This flow is detailed below: 
 - Hardware Detection: bus subsystems (like PCI or USB) detect physical hardware and notify the Kernel.
 - Driver Binding: the Kernel matches the hardware ID to an appropriate driver through its loadable kernel modules framework (see below) and emits a uevent (kernel event) to user space.
@@ -796,21 +846,21 @@ Loadable kernel modules (LKMs) are object files containing code that can be dyna
   
 Unlike standard applications that run in restricted "user space," an LKM executes directly in Kernel space. Once loaded, it becomes an integrated part of the running kernel and shares its full system privileges and memory space. When the module is no longer needed, it can be unloaded to free up system memory. Linux uses specific names and file extensions (`.ko` files). 
   
-Common Uses 
+Common Uses  
 - Device drivers: allows Kernel to communicate with hardware like graphics cards, USB devices, and network adapters.
 - Filesystem drivers: enables the system to read and write different storage formats (such as ext4, NTFS, or NFS).
 - Network protocols: allows implementing specialized networking features, packet filters, or firewall rules.
 - System utilities: allows adding virtual terminals, binary format interpreters, or security monitoring tools.
-  
-Key Advantages & Risks 
+   
+Key Advantages & Risks  
 - Resource efficiency. Keeping rarely used drivers out of the base kernel keeps the core OS lightweight and saves RAM.
 - Faster development. Developers can test, debug, and update drivers quickly without waiting for full kernel compilations and system reboots.
 - System stability and security risks. Because modules run with unrestricted hardware access, a bug in an LKM can crash the entire OS (kernel panic). Similarly, malicious LKMs (rootkits) can hide processes and bypass security controls, which is why modern OSs require cryptographic module signing.
 ________________________________________
-## Virtual Filesystem
-Let's re-iterate a core Unix principle: "everything is as a file (descriptor)". This is based on a core kernel API that manages *all resources* with only four essential system calls: `open()`, `read()`, `write()` and `close()` and at least the following three standard streams in and out of commands: `sdtin`, `stdout` and `sterr`. When `open()` is called with a command it returns a *file descriptor* or `fd` or `FD` for that command. This `FD` is then used to read and write from, and to close. This philosphy means that files are essential in how Linux can operate at all! NB: in textbooks, notes, explanations `FD` is used whereas in code `fd` is used more often. 
+## Virtual File System
+Let's re-iterate that core Unix principle: "everything is as a file (descriptor)". This is based on a core kernel API that manages *all resources* with only four essential system calls: `open()`, `read()`, `write()` and `close()` and at least the following three standard streams in and out of commands: `sdtin`, `stdout` and `sterr`. When `open()` is called with a command it returns a *file descriptor* or `fd` or `FD` for that command. This `FD` is then used to read and write from, and to close. This philosphy means that files are essential in how Linux can operate at all! NB: in textbooks, notes, explanations and descriptions `FD` is used whereas in code `fd` is used more often. 
   
-To facilitate the processing of this file concept, the Kernel uses the Virtual Filesystem (VFS). The VFS provides an abstraction layer for file operations across different filesystems (explained below) running on different hardware.
+To facilitate the processing of this file concept, the Kernel uses the Virtual File System (VFS). The VFS provides an abstraction layer for file operations across different File Systems (explained below) running on different hardware.
   
 The VFS is thus the Kernel level-virtualisation of several aspects related to creating, reading, writing and deleting files. Before diving into how VFS achieves this, let's first look at how a *user* actually sees a file. 
   
@@ -841,7 +891,7 @@ NB: the format of the above output can be tweaked with many different `ls` optio
 NB: the fact that user and group are both 'sandman' in the above output is because the Linux installation on which this note was written is on a Laptop and elaborate user/group configurations are unnecessary and default to GID = UID. 
 NB: the type of file does not necessarily have to be represented on a physical disk. Inodes are also used in the VFS for sockets for example and they may live entirely in the virtual VFS namespace. 
   
-The file type "Directory" is just a table of inodes vs filenames. When doing `ls filename` Linux fetches the inode mapped to "filename" in that table, and from the inode Linux gets all details of the actual file. A file does thus not actually know its own name it only knows its inode! The filename is thus only known to the "Directory" that holds the file!
+The file type "Directory" is just a table of inodes vs file names. When doing `ls filename` Linux fetches the inode mapped to "filename" in that table, and from the inode Linux gets all details of the actual file. A file does thus not actually know its own name it only knows its inode! The filename is thus only known to the "Directory" that holds the file!
    
 The permissions of the containing directory determine the ability to rename and delete files. Specifically, to delete/rename a file, a user needs to have write and execute rights i.e., transversal permissions on the containing directory, and the file in question must not be immutable. (Under these circumstances, a non-privileged user can even delete files owned by root.)
  
@@ -861,13 +911,13 @@ The Set UID or SUID is a special access right on an executable file. Instead of 
 -rwsr-xr-x 1 root root 64152 May 30  2024 /usr/bin/passwd
 ```
   
-Restricted Deletion 
+Restricted Deletion  
 It is possible to restrict deletion of files to only the owner of the files (and privileged users), by setting the 'sticky bit' (also known as the 'restricted deletion flag') on the containing directory using: chmod +t directory. A directory with the sticky bit set, displays a 't' (e.g. drwxr-xr-t) this can also be set in 'octal' form by prefixing the 3 digit octal code with a '1' e.g., chmod 1755 directory. Linux ignores sticky bit on files - although some other operating systems do assign meaning to it. 
   
-Read Permissions 
+Read Permissions  
 Note that read permission on the containing directory is not required to delete files. Without it, you will still be able to delete the file, if the full name is known, although you will not be able to 'read' the contents of the directory e.g., without read permissions you cannot run `ls`.
   
-Immutable Files 
+Immutable Files  
 By making a file immutable i.e., `chattr +i` neither the owner nor other users (including privileged users) will be able to delete (or rename, link to, or modify) the file, even if they have write permissions on the directory (only the superuser can remove this). 
 
 ### File Descriptor
@@ -888,7 +938,7 @@ As mentioned, the `FD` is per process. So if process A opens `notes.txt` and get
 The Linux VFS needs to start its knowledge and registration of files and directories somewhere, and it does this at the *root directory* (`/`). Any file or directory, be it on a local disk or a remote one will hang somewhere from the root directory. This is the start of the VFS implementation!
   
 ### Partition
-A partition is a distinct, logical section of a physical disk that acts as an independent disk and can be "mounted" i.e., made available to the Kernel and user as a separate disk (as shown in the previous section). Linux typically has several standard partitions on the main disk from which it boots:
+A partition is a distinct, *logical section* of a physical disk that acts as an independent disk and can be "mounted" i.e., made available to the Kernel and user as a separate disk (as shown in the previous section). Linux typically has several standard partitions on the main disk from which it boots:
 - `/` : the root directory
 - `boot` : a small partition to boot system, mounted on `/boot` it holds `efi`, `grub` and `vmlinuz` (compressed Kernel image)
 - `swap` : a dedicated space used in memory management, mounted on `/swap`
@@ -896,12 +946,32 @@ A partition is a distinct, logical section of a physical disk that acts as an in
     - Reason: easier to resize dynamically w/o re-partitioning!
 - home : dedicated space for user drives, mounted on `/home`, but home can also just be part of `/`. 
   
-Every drive has a partition table that tells the system how the drive has been partitioned.
+Every drive has a *partition table* that tells the system how the drive has been partitioned.
 - GPT (GUID Partition Table): the modern standard. Supports virtually unlimited partitions and drive sizes over 2TB.
 - MBR (Master Boot Record): an older standard, limited to drives under 2TB and a maximum of 4 primary partitions.
 
-### Filesystems
-A filesystem is the underlying software architecture that dictates how raw bytes are written onto the phsyical disk. It determines and manages file name definitions, creation timestamps, and permissions. Typical filesystems include: `ext4`, `XFS`, `FAT32`, or `NTFS`. To create a filesystem in a partition one has to *format* that partition with the desired filesystem. 
+It is possible to create more partitions then the partition table would allow you to by using *Logical Volume Manager (LVM)* which also has the advantage to allocate space dynamically. The logic of this is for a future version of this book. 
+
+### File Systems
+A File System is the underlying software architecture that dictates how raw bytes are written onto the physical disk. It determines and manages file name definitions, creation timestamps, and permissions. Typical filesystems include: `ext4`, `XFS`, `FAT32`, or `NTFS`. To create a file system in a partition one has to *format* that partition with the desired file system. 
+
+Two key data-protection techniqeus should be discussed as part of file systems: *Journaling* and *Copy-on-Write (CoW)*.
+  
+1. Journaling a.k.a. Write-Ahead-Logging (WAL) is a logic to first write on a Journal the intended disk-write actions without actually making any changes, as follows:
+    - Step 1 (Log): The file system writes the planned changes to the journal.
+    - Step 2 (Execute): Once the Journal entry has been saved, the file system modifies the actual data in its original location on disk.
+    - Step 3 (Clear): After the file system confirms the on-disk update was succesfull, the file system marks the Journal entry as complete.
+  
+Why Journaling is important  
+If the power cuts out mid disk-write operation, the file system doesn't have to scan the entire hard drive upon reboot (which used to take hours). Instead, it simply reads the Journal. If an entry wasn't marked complete, the system either finishes the task or rolls it back, preventing corrupted files and broken directory structures. (Examples of file systems that implement this: NTFS, ext4). NB: the concept of Journaling is also extensively used in high-availability software packages including databases. 
+  
+2. Copy-on-Write (CoW) works like saving a new version somwhere else on the disk instead of overwriting the original disk content. A CoW file system never modifies existing data in place.
+    - Step 1 (Copy & Modify): When editing a file, the file system leaves the original data blocks untouched. Instead, it writes the new, modified data into completely empty space on the drive.
+    - Step 2 (Redirect): Only after the new data is completely and safely written to disk does the file system update its internal "map" (metadata pointers) to point to the new location instead of the old one.
+    - Step 3 (Reclaim): The old data blocks are eventually marked as free space to be reused later.
+  
+Why CoW is important  
+Because original data is never overwritten while an update is happening, a crash mid-write leaves the old version 100% intact—making partial, corrupted writes virtually impossible. Furthermore, because old blocks are kept intact, CoW enables instant, zero-cost snapshots (backups of your system at a specific point in time) and efficient file cloning without duplicating storage space. (Examples: ZFS, Btrfs, APFS).
 
 ### Inode Revisited
 An inode (short for index node) is a data structure in a given filesystem. The inode stores metadata and disk block locations for a file or directory within the filesystem. Each inode has a unique inode number within its filesystem but (as we saw above) it does *not* store the file name nor the file's actual content. This also means that two different filesystems can (and will likely) have the same inodes. When Linux uses inodes in the VFS, it does not just use the inode, but more specifically the inode on a given device i.e., VFS uses `st_dev` (the device structure) and the `st_ino` (the inode structure) combined. 
@@ -932,9 +1002,9 @@ Applications running on the system communicate with the kernel via *system calls
   
 `Apps ↔ System Call Interface ↔ Kernel ↔ Hardware`
   
-There are various system calls the Kernel supports:
+There are various system calls the Kernel supports for differnt type of sub-systems:
   
-Process and Thread Control 
+### Process and Thread Control 
 - `fork()` / `clone()`: Creates a new child process or thread.
 - `execve()` : Replaces the current process image with a new program.
 - `wait()` / `waitpid()`: Waits for a child process to change state or terminate.
@@ -942,7 +1012,7 @@ Process and Thread Control
 - `getpid()` : Returns the PID of the calling process.
 - `kill()` : Sends a signal to a process.
   
-File and Directory Management 
+### File and Directory Management 
 - `open()` / `openat()`: Opens a file and returns a file descriptor.
 - `read()` / `write()`: Reads data from or writes data to a file descriptor.
 - `close()` : Closes an open file descriptor.
@@ -950,17 +1020,17 @@ File and Directory Management
 - `stat()` / `fstat()`: Retrieves file status and metadata.
 - `mkdir()` / `unlink()`: Creates a directory or removes a file link.
   
-Memory Management 
+### Memory Management 
 - `mmap()` / `munmap()`: Maps files or devices into memory or unmaps them.
 - `brk()`: Adjusts the end of the program's data segment (heap).
 - `mprotect()`: Sets access protections on a region of memory.
   
-Networking and I/O 
+### Networking and I/O 
 - `socket()` / `connect()` / `accept()`: Creates network endpoints, initiates connections, and accepts incoming connections.
 - `recvfrom()` / `sendto()`: Receives or sends messages on a socket.
 - `epoll_ctl()` / `poll()` / `select()`: Monitors multiple file descriptors for I/O readiness.
   
-Inter-Process Communication (IPC) and System Info 
+### Inter-Process Communication (IPC) and System Info 
 - `pipe()`: Creates a unidirectional data channel for inter-process communication.
 - `ioctl()`: Performs device-specific input/output operations.
 - `clock_gettime()`: Retrieves current time from a specified clock.
@@ -979,15 +1049,15 @@ The distro dependent system's library directories such as `/lib/x86_64-linux-gnu
 ### Kernel & System Calls
 The Kernel itself does not use system calls to process system calls requests. Instead it uses directly the internal C functions e.g. `kmalloc()`, `vfs_read()`, etc. 
 ________________________________________
-## Inter Process Communication
-Interprocess Communication (IPC) is the general concept of processes needing to talk to eachother. Communication can be either local where a client process on a machine needs to talk to a server process on the same machine and remote IPC where a client process needs to talk to a server process on a remote machine. The latter usecase, unsurprisingly, interacts with the next subsystem discussed later: Networking. 
+## Inter-Process Communication
+Inter-process Communication (IPC) is the general concept of processes needing to talk to each other. Communication can be either local where a client process on a machine needs to talk to a server process on the same *local machine* and remote IPC where a client process needs to talk to a server process on a *remote machine*. The latter use case, unsurprisingly, interacts with the next subsystem discussed later: Network Management. 
  
 Linux has a complex but very efficient IPC stack. The local and remote part will diverge only when a networking stack like TCP/IP is required. Both start with a system call to initiate some for of IPC.
 
 ### General Principles of IPC
-It is easier to follow using an example: 
-- Local service: command `docker ps` (talks to local dockerd daemon via `/var/run/docker.sock`)
-- Remote service: commdand `curl http://example.com` (talks to remote web server over TCP/IP)
+The concept of IPC is easier to follow using an example: 
+- Local service: command `docker ps` (talks to local `dockerd` daemon via `/var/run/docker.sock`)
+- Remote service: commdand `curl http://example.com` (talks to remote web server `httpd` over TCP/IP)
  
 1. Socket Creation 
 A Linux socket is a software endpoint for bidirectional communication between processes, running either on the same machine or across a network. Following the Unix philosophy that "everything is a file (descriptor)", Linux exposes sockets to programs as file descriptors. A socket behaves like a pseudo-file or two-way pipe, allowing programs to send and receive data using standard system calls like `read()` and `write()`. Depending on whether a local or remote process needs to be talked to, different sockets are created. 
@@ -998,7 +1068,7 @@ Both processes are the same here, except the socket type: `AF_UNIX` vs `AF_INET`
 2. Connection Setup 
 The Kernel uses a `connect()` system call to connect to the file descriptor provided for the socket created earlier. 
 - Local: `connect(fd, "/var/run/docker.sock")`
-- Remote: `connect(fd, "93.184.216.34:80")`. This is where the Kernel hands off to the TCP/IP stack and builds a TCP SYN packet. The kernel will also run IP routing and sends a request out to the NIC to perform a handshake.
+- Remote: `connect(fd, "93.184.216.34:80")`. This is where the Kernel hands off to the TCP/IP stack and builds a TCP SYN packet. The Kernel will also run IP routing and send a request out to the NIC to perform a handshake.
   
 3. Sending Request 
 The Kernel uses a `write()` system call.
@@ -1028,25 +1098,25 @@ Both the local and remote use the same system call to read the content that was 
 8. Close
 Both file descriptors now can be closed, using the same function: 
 - Local: `close(fd)`
-- Remote: `close(fd)`. This command will also send a TCP FIN packet to tear down the temote connection.
+- Remote: `close(fd)`. This command will also send a TCP FIN packet to tear down the remote connection.
  
 ### Redirection
-The above IPC concepts have a nice added advantage. Processes do not really need to know what they are communicating with, they simply read and write from a file descriptor. As such, it is possible to do use the concept of Redirection, which is fudamental to UNIX and thus Linux. 
+The above IPC concepts have an interesting added advantage. Processes do not really need to 'know' what they are communicating with, they simply read and write from a file descriptor. As such, it is possible to use the concept of *Redirection*, which is fundamental to UNIX and thus Linux. 
   
-Remember, a command is automatically created with 3 standard file descriptors: `fd` 0 to `stdin` (keyboard) `fd` 1 to `stdout` (screen) and `fd` 2 to `stderr` (also the screen). Each `fd` is itself pointing to a file in `/dev`, but these files are physical devices (keyboard and screen). A character written to the file in `/dev` just shows in your screen! 
- 
-Redirection is the ability to do redirect the data in and out of those file descriptors to *other files*:
+Remember, a command is automatically created with 3 standard file descriptors: `fd` 0 to `stdin` (keyboard) `fd` 1 to `stdout` (screen) and `fd` 2 to `stderr` (also the screen). Each `fd` is itself pointing to a file in `/dev`, but these files are physical devices (keyboard and screen). A character written to the `stdout` file in `/dev` just shows in your window! 
+   
+Redirection is the ability to do redirect the data in and out of those file descriptors to *other files* or to other *processes* or *commands*:
 - Redirect command output from `stdout` and/or `stderr` to a file (overwriting or appending what was in that file, depending on how the rediction is instructed)
-- Redirect content of a file as input to a command instead of `stdin` i.e., instead of the keyboard.
+- Redirect content of a file as input to a command instead of `stdin` i.e., instead of typing on a keyboard.
 - Redirect output (`stdout`) of one command into the input (`stdin`) of another command (this is commonly called to as "piping" because the "|" or pipe symbol is used for this.
 ________________________________________
-## Networking Specifics
+## Network Management
 Linux implements networking in the Kernel as a modular, layered subsystem that bridges user-space applications with physical or virtual network hardware. Most network protocols up to the transport layer run inside Kernel space, while user applications interact with the kernel network stack through sockets and system calls.
    
-We saw in above section how Local and Remote requests are processed but did not detail how the Networking part operates for the Remote usecase. Below follow more details from the point that the Network Stack is entered in step 4.
+We saw in above section how local and remote requests are processed but did not detail how the Networking part operates for the remote use case. Below follow more details from the point that the Network Stack is entered in step 4.
   
 1. Network Stack
-Once data is pushed into the network stock each part of the protocol adds a layer of packaging:
+Once data is pushed into the network stack each part of the protocol adds a layer of packaging:
 - Transport Layer (TCP/UDP): Chops big files into bite-sized pieces and numbers them so they can be put back together in the right order.
 - Network Layer (IP): Slaps the destination IP address onto the packet.
 - Link Layer: Adds the MAC address for that destination IP address (found through ARP) for the next hop.
@@ -1091,23 +1161,23 @@ To protect against bugs in the kernel itself, the Kernel Self-Protection Project
 User Authentication is performed in user space and establishes who is who. Although it is not part of the Kernel, the result of it is used within the Kernel and its mechanics are thus important. The user running a command combined with File Permissions estbalish the basic Linux layer of security in userland enforced by the Kernel. 
   
 Users and groups have an id (nr 0 - 100 000) with root = 0. The id is linked to a name like sandman etc. There are two types of ids: real and effective. In general the real id (RUID, RGID) are enough to execute commands. But some programs like passwd, sudo have a setuid i.e., they allow the program to be run as root, even if a regular user does not have root privilege. When running such command, the Id used is the one of the owner of the file i.e., the effective EUID is the owner of the file, not the user running the command! 
- 
+  
 The simplicity of this structure means also this: root = god of the machine i.e., can do anything, including completely destroying a working machine (unless explicitly restricted)! 
    
 User authentication in Linux works through a modular, layered architecture that decouples login applications (SSH, GUI login managers, or the `passwd` command) from the actual authentication logic. The entire process relies on three primary components: identity files, the Name Service Switch (NSS), and Pluggable Authentication Modules (PAM).
-
-Core Infrastructure 
+  
+Core Infrastructure  
 - Login apps: `ssh`, `login`, etc.
 - NSS: resolves identity text strings into numbers i.e., does username exist and what is its UID (User ID)
 - Configuration: `/etc/nsswitch.conf` -> this refers amongst others to local files
 - PAM: handles actual validation of credentials i.e., did the username provide the right credentials to prove its identity. 
  
-Local Authentication Storage Files 
+Local Authentication Storage Files  
 - `/etc/passwd`: globally readable file with username, UID, GID, home dir, shell
 - `/etc/shadow`: a setuid file, holds cryptographic hashed user passwords
 - `/etc/group`: globally readable file with group names, GID and usernames belonging to each GID.
- 
-Login Sequence
+  
+Login Sequence  
 For example when doing `ssh user@machine` (in User Space), see also *SSH* below.
 - Identity Resolution: `ssh` asks NSS to find username. NSS looks up name in `/etc/passwd` to extract corresponding UID.
 - Account Validation: PAM verifies state of the user (user is expired, disabled, or locked out due to previous failed attempts (`pam_faillock.so`).
@@ -1131,11 +1201,16 @@ Not everything is handled by the Kernel. Some time aspects are left to user spac
 - Time Zones & Formatting: Converting UTC timestamps into local time zones, daylight saving rules, and human-readable date/time strings is primarily handled by C libraries (`glibc`), timezone data (`tzdata`), and user-space tools (`date`, `timedatectl`) rather than inside the Kernel.
 - Sync Daemons & RTC Policies: Running NTP/PTP clients and deciding when or how to write system time back to the RTC is largely managed by user space services and configuration (such as `/etc/adjtime` or `systemd`), though certain kernel options can periodically sync RTC when enabled
 
+<div style="break-after: page;"></div>
 
 *********************************************
-# STATUP/SHUTDOWN
+# STARTUP & SHUTDOWN
+The above assumed a running Linux box, but obviously, a Linux Kernel has to start and it can be shut down through two cycles:
+
+- [Startup Cycle](#startup-cycle)
+- [Shutdown Cycle](#shutdown-cycle)
 ________________________________________
-## Startup 
+## Startup Cycle
 The startup of a machine up to the point the user is able to login goes through distinct phases called the Boot Process. Below follow the essential components and steps involved in starting a Linux machine. 
  
 1. BIOS/UEFI 
@@ -1166,7 +1241,7 @@ Once the real and final root filesystem is mounted, the kernel unloads `initramf
 6. User 
 `systemd` then launches a Display Manager (like GDM of GNOME or LightDM) for a graphical interface or a getty process for a text-based terminal. The system displays a login prompt, allowing to access the desktop or shell. 
 ________________________________________
-## Shutdown Process
+## Shutdown Cycle
 The Linux shutdown process ensures data integrity by safely stopping applications, flushing cached memory to disk, and gracefully unmounting filesystems before powering off. It runs through 5 core phases: 
  
 1. Command initialization 
@@ -1188,12 +1263,28 @@ The kernel takes over to wrap up operations:
 5. Hardware Power-Off 
 Once all software and kernel structures are cleanly stopped, the init system signals the hardware to power down. The machine either turns off completely, reboots (if you used `-r`), or halts without cutting power (if you used `-H`). 
 
+<div style="break-after: page;"></div>
 
 *********************************************
 # INIT SYSTEM
-The init system is the very first user-space process (PID 1) started by the Kernel, responsible for bootstrapping the rest of the user environment and managing services. 
-  
-There are two main families of Init Systems: "systemd" and the now legacy "init". In 2010 a blogpost by Lennart Poettering proposed a new method of starting user space in the now famous note "Rethinking PID 1": <https://0pointer.de/blog/projects/systemd.html>, it is worth a read. That note and the proposed implementation through `systemd` started what was referred to as the "init wars" which around 2015 settled with `systemd` being the winner, even if other init systems still exist. In addition, critics still point out that systemd's monolithic scope violates the Unix philosophy ("do one thing and do it well") and creates tight coupling for desktop environments like GNOME. Meanwhile, supporters note that unified service management, cgroups, and declarative unit files solved real reliability and scaling headaches. For the average user or sysadmin `systemd` is now considered the standard and major Linux distros use it: Ubuntu, Debian, Fedora, RHEL, Arch and OpenSUSE. Consequently, this note only discusses systemd. 
+The init system is the very first user-space process (PID 1) started by the Kernel, responsible for bootstrapping the rest of the user environment and managing services. The following sections are discussed:
+
+- [Init History](#init-history)
+- [systemd](#systemd)
+- [systemd-journald](#systemd-journald)
+- [systemd-udevd](#systemd-udevd)
+- [systemd-tmpfiles](#systemd-tmpfiles)
+- [systemd-networkd](#systemd-networkd)
+- [systemd-resolved](#systemd-resolved)
+- [systemd-timesyncd](#systemd-timesyncd)
+- [nftables](#nftables)
+- [sshd](#sshd)
+- [systemd-logind](#systemd-logind)
+- [dbus-daemon (or dbus-broker)](#dbus-daemon-or-dbus-broker)
+- [timers](#timers)
+________________________________________
+## Init History
+There are two main families of Init Systems: "systemd" and the now legacy "init". In 2010 a blogpost by Lennart Poettering proposed a new method of starting user space in the now famous note "Rethinking PID 1" which is still online: <https://0pointer.de/blog/projects/systemd.html>.That note is worth a read. The proposed implementation through `systemd` started what was referred to as the "init wars" which around 2015 settled with `systemd` being the winner, even if other init systems still exist. In addition, critics still point out that systemd's monolithic scope violates the Unix philosophy ("do one thing and do it well") and creates tight coupling for desktop environments like GNOME. Meanwhile, supporters note that unified service management, cgroups, and declarative unit files solved real reliability and scaling headaches. For the average user or sysadmin `systemd` is now considered the standard and major Linux distros use it: Ubuntu, Debian, Fedora, RHEL, Arch and OpenSUSE. Consequently, this note only discusses systemd. 
 ________________________________________
 ## systemd
 Unlike the older init system that ran startup scripts one after another, `systemd` uses *units* and *dependency* graphs to start services in parallel, making boot times significantly faster.
@@ -1208,8 +1299,8 @@ Everything `systemd` manages is configured as a *unit file* (typically stored in
 - `.path`: watches specific files or directories for changes and triggers a service when an event occurs. 
 - `. slice` and `.scope`: uses cgroups to organise processes and enforce CPU, RAM and I/O limits. 
   
-Unit files' content is similar to INI files on Windows with three main sections
-
+A Unit file's content is similar to an INI file on Windows with three main sections: 
+  
 ```
 [Unit]
 Description=My custom app
@@ -1226,12 +1317,12 @@ WantedBy=multi-user.target
 ```
   
 ### Parallelization & Socket Activation
-`Systemd` resolves dependencies between units to launch as many services simultaneously as possible. Through socket activation, `systemd` creates listening sockets upfront and buffers incoming traffic through those sockets, only launching the actual service daemon when a connection arrives.
+`systemd` resolves dependencies between units to launch as many services simultaneously as possible. Through socket activation, `systemd` creates listening sockets upfront and buffers incoming traffic through those sockets, only launching the actual service daemon when a connection arrives.
 
 ### Control Groups (cgroups)
 Every service is placed inside a dedicated Linux Kernel `cgroup`. This allows `systemd` to accurately track all child processes spawned by a service, apply resource limits (CPU, memory), and cleanly terminate an entire service tree without leaving orphan processes behind.
 
-A list of `systemd` started processed a.k.a. daemons follow in the next sections.
+A list of `systemd` started processes a.k.a. daemons follow in the next sections.
 ________________________________________
 ## systemd-journald
 Logging in Linux functions as a standardized infrastructure that automatically captures, filters, and stores data about system events, kernel behavior, and application activity. Modern Linux distributions can use a dual architecture consisting of `systemd-journald` for centralized binary capturing and a traditional syslog service like `rsyslogd` to generate human-readable text logs. Here the former is discussed.
@@ -1288,12 +1379,10 @@ Sometimes called chronyd connects to NTP servers over the network to synchronize
 ________________________________________
 ## nftables
 There are different implementations of a firewall on Linux: nftables, iptables, or firewalld.
-loads packet-filtering rules to secure the newly active network interfaces. The implementation discussed here is the modes modern one: nftables. The word nftables refers to a framework. The  associated commmand is `nft`. 
-Unlike traditional `systemd` services, nftables does not have a persistent daemon. Instead, `systemd` acts as a oneshot loader at boot time using: `nft -f /etc/nftables.conf`. Once the rules are loaded, `nft` exits and `systemd` marks the service as active because the Kernel deals with it now.
-Note that the command ufw (Uncomplicated Firewall) is a user-space frontend into nftables although it does that iptables which then gets translated into nftables configurations. 
+The implementation discussed here is the modes modern one: nftables. The word nftables refers to a framework. The  associated commmand is `nft`. Unlike traditional `systemd` services, nftables does not have a persistent daemon. Instead, `systemd` acts as a oneshot loader at boot time using: `nft -f /etc/nftables.conf`. Once the rules are loaded, `nft` exits and `systemd` marks the service as active because the Kernel's `netfilter`  deals with it now.No te that the command `ufw` (Uncomplicated Firewall a.k.a. UFW) is a user-space frontend into nftables although it does that into iptables which then gets translated into nftables configurations. 
 ________________________________________
 ## sshd
-The `sshd` daemon is the openSSH implementation of SSH or *Secure Shell*. It is an essential service to run on any Linux based server: it is often the only way for an administrator to get into the server! 
+The `sshd` daemon is the openSSH implementation of SSH or *Secure Shell*. It is an essential service to run on any Linux based server: it is often the only way for an administrator to get into a remote server in a Date Centre! 
 SSH creates a secure network channel by establishing a TCP connection, validating server's identity, negotiating cryptographic algorithms, and generating an ephemeral shared key (which is never shared over the communication channel). This combination secures the entire session against eavesdropping and tampering through a 3-step process from the moment a user tries to connect to user's path on a server using: `ssh user@server` (the command itself as well as the different configuration file aspects are dicussed in *Linux Admin*.
 
 1. Handshake and Algorithm Negotiation
@@ -1342,14 +1431,21 @@ ________________________________________
 Provides an IPC message bus so system daemons (like NetworkManager and logind) can communicate with one another.
 ________________________________________
 ## timers
-Schedules recurring background maintenance tasks. The systemd timers is run directly by systemd itself using the `.timer` unit files. 
+Systemd timers schedule recurring background maintenance tasks. The systemd timer is run directly by systemd itself using the `.timer` unit files so there is no daemon associated to it. 
 
+<div style="break-after: page;"></div>
 
 *********************************************
 # SHELL & CLI
 Historically, on Unix machines the main method of interacton with the system was using a Command Line Interface (CLI) though a TTY. The Command Line interface was offered to the user through a so called shell. This section discusses these topics, with a strong focus on `bash`, the bourne again shell. 
+
+It has the following sections:
+- [TTY](#tty)
+- [POSIX](#posix)
+- [Shells](#shells)
+- [Bash](#bash)
 ________________________________________
-## TTYs
+## TTY
 In the past the "Teletype writer" or TTY was electromechanical hardware used to interact with a UNIX Kernel. In the 1960s and 1970s, computers such as mainframes and early PDP-11 systems often lacked built-in monitors or video cards. Users interacted with them through physical teletypes—keyboard-and-printer devices (and later CRT "dumb terminals") wired over serial lines or telephone connections. Because such teletypes printed character-by-character and moved paper line-by-line, Unix built its terminal handling around line-buffered text I/O, control characters, and line limits—a legacy that still shapes Unix tools and shells today. Early Unix represented hardware terminals as device files (such as `/dev/tty` or serial ports), establishing a standard way for programs to read input, echo characters, and send output. 
   
 In modern Linux, the TTY subsystem acts as a central *abstraction* for character-oriented terminal I/O, handling line editing, echoing, and job-control signals (like Ctrl+C and Ctrl+Z) across real and virtual endpoints. 
@@ -1403,7 +1499,7 @@ There are various types of shells each with their advantages. The one discused i
 
 Each User is setup with a default shell as per the file `/etc/passwd`.
 ________________________________________
-## Bash Essentials
+## Bash
 `bash` is incredibly rich packed in less then ~2.0 MB footprint. The main function of `bash` is to expand commands to create larger expressions. Not only can the shell interpret (expanded) commands, it is also a programming language, mosten often used in system maintenance. 
   
 The manual page of `bash` that comes with any standard Linux distribution is detailed, but also difficult to read due to its generic character. Another source of documentation, still quite the same is <https://www.gnu.org/software/bash/manual/bash.html>. Below wording is partially from that document, features that are not often used have been omitted.
@@ -1647,13 +1743,26 @@ typeset
 unset
 @@@
 
+<div style="break-after: page;"></div>
+
+
 *********************************************
 # SYSTEM UTILITIES
 System utilities refers to the total of User space software (applications) used to maintain and investigate a (poorly) working Linux setup. It assumes the person using it has a basic understanding of the previous sections. Often these are also referred to as System Admin Utilities or Sysadmin Utils or Sysadmin Tools, but that is not entirely correct, as the Utils include basic commands as well. 
   
-While there is no single universal standard, industry certifications (such as RHCSA, CompTIA Linux+, and LPIC) and sysadmin documentation generally organize Linux administration tools into ten core functional domains.
+While there is no single universal standard, industry certifications (such as RHCSA, CompTIA Linux+, and LPIC) and sysadmin documentation generally organize Linux administration tools into ten core functional domains as follows:
+- [System & Service Management](#system--service-management)
+- [Process & Performance Monitoring](#process--performance-monitoring)
+- [Storage, Disk & File System Management](#storage-disk--file-system-management)
+- [File Operations & Text Processing](#file-operations--text-processing)
+- [User, Group & Permission Management](#user-group--permission-management)
+- [Package & Software Management](#package--software-management)
+- [Networking & Connectivity](#networking--connectivity)
+- [Security, Hardening & Auditing](#security-hardening--auditing)
+- [Logging & Troubleshooting](#logging--troubleshooting)
+- [Automation, Containers & Infrastructure as Code](#automation-containers--infrastructure-as-code)
 
-The following sections provide only a high level overview of the type of functions that a sysadmin (and also basic users) have access to. Details and examples for each are provided in the accompagnying note Linux-Admin.
+The following sections provide only a high level overview of the type of functions that a sysadmin (and also basic users) have access to. Details including configuration and examples for each are provided in the accompagnying note [Linux Admin](./Linux-Admin.md).
 ________________________________________
 ## System & Service Management
 These tools handle system initialization, background daemons, kernel parameters, and scheduled tasks.
@@ -1681,7 +1790,7 @@ vmstat, iostat, sar (from sysstat), free, uptime, lsof.
 btop, glances, Cockpit, Nagios.
 
 ________________________________________
-## Storage, Disk & Filesystem Management
+## Storage, Disk & File System Management
 Covers partitioning, logical volume management, formatting, mounting, and checking disk usage.
 
 ### Partitioning & Volumes
@@ -1823,14 +1932,13 @@ Ansible, Puppet, Chef, SaltStack, Terraform.
 ### Containers & Virtualization
 docker, podman, kubectl, virsh (KVM/QEMU), VirtualBox.
 
+<div style="break-after: page;"></div>
 
 *********************************************
 # USER SPACE & APPLICATIONS
 
 ________________________________________
-
-
-7. User Space & Applications
+## User Space & Applications
 
 The top layer where day-to-day user tasks and graphical or server-side software execute in non-privileged user mode.
 • Subcomponents:
@@ -1845,9 +1953,7 @@ Typically glibc
 
 Server calls
 
-
-
-
+<div style="break-after: page;"></div>
 
 *********************************************
 # APPENDIX
@@ -1953,3 +2059,7 @@ When a user types his password, it is salted with $salt$, then run through the H
 ________________________________________
 ## Data Centres
 
+
+@@@ Hypervisors
+@@@ vmware
+@@@ etc
