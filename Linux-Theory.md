@@ -1,6 +1,12 @@
 <br>
 <br>
 <br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
 
 *********************************************
 *********************************************
@@ -18,6 +24,7 @@
 <br>
 <br>
 <br>
+<br>
 
 <div style="break-after: page;"></div>
 
@@ -28,12 +35,15 @@
 - [Context](#context)
 - [Hardware](#hardware)
 - [Networking](#networking)
+- [Operating Systems](#operating-systems)
 - [Kernel](#kernel)
 - [Startup & Shutdown](#startup--shutdown)
 - [Init System](#init-system)
 - [Shell & CLI](#shell--cli)
+- [Bash](#bash)
 - [System Utilities](#system-utilities)
 - [User Space & Applications](#user-space--applications)
+- [Biliography](#bibliography)
 - [Appendix](#appendix)
 
 <div style="break-after: page;"></div>
@@ -50,19 +60,25 @@ Most people know and understand that a computer, in whichever shape, is composed
 
 The OS (Operating System) is the interface between the Software (SW) used by a user and the Hardware (HW) on which that software is expected to run. Users expect to see a mouse pointer move over a screen, or an application button react to a finger-touch on a smartphone's touch-screen. That is all managed by the OS. There are many OS-es out there. But one stands out: *Linux*.
 
-Linux is the quintessential OS used in many servers worldwide. To get an idea, Linux is used in ~90% of all public cloud providers. It runs ~60% of all webservers and Linux powers 100% of the worlds fastest 500 super computers! Linux is also the underlying OS for Android used on ~70% of all smartphones worlwide. It makes thus sense to be more knowledgeable on Linux. 
+Linux is the quintessential OS used in many servers worldwide. To get an idea, Linux is used in ~90% of all public cloud providers. It runs ~60% of all web servers and Linux powers 100% of the worlds fastest 500 super computers! Linux is also the underlying OS for Android used on ~70% of all smartphones worldwide. It makes thus sense to be more knowledgeable on Linux. 
    
-Why would insight in such an OS as Linux be meaningful? The most important reason is that when using Software to get something done, understanding how that Software works is obviously important. However, the Software relies on the OS to translate anything the Software is supposed to do into something that can be processed in the real world i.e., on or in Hardware.
+Why would insight in such an OS as Linux be meaningful? The most important reason is that when using Software to get something done, understanding how that Software works is obviously important. However, the Software relies on the OS to translate anything the Software is supposed to do into something that can be processed in the real world i.e., on or in Hardware. Insight in the relation between Software, the Operating System and Hardware may help optimising the setup and troubleshooting issues from "not working at all" to "it is soooo slow".
   
 As mentioned earlier, the vast majority of users nowadays have elementary knowledge of hardware involved in computers e.g., disks, network, files, internet etc. Nevertheless, I have tried to write this text for someone who has no further knowledge other than that basic level. This book, [Linux Theory](./Linux-Theory.md), is thus a whirlwind through how Linux works. It does not, however, explain the detail of how that has been built in Linux. In other words, it will not give sections of code a.k.a. code snippets. This means, that no coding skills are needed to be able to read this book. 
 
-This book is accompanied by another book: [Linux Admin](./Linux-Admin.md). Linux Admin focusses more on 'how' to manage a Linux box i.e., a computer running Linux. It is where theory moves to practice.
-  
+This book is accompanied by another book: [Linux Admin](./Linux-Admin.md). Linux Admin focuses more on 'how' to manage a Linux box i.e., a computer running Linux. It is where theory moves to practice. 
+
 Content in this Linux Theory book is mostly descriptive text and sometimes uses commands and configuration files. Commands will be shown like this: `command options parameters`. Configuration files follow Unix (explained later) file name conventions and look like this: `/etc/passwd`. C programming library and Kernel structures and variables, and functions calls are written similarly: `struct`, `var` and `funtion()`. If necessary the notion of command is mentioned if confusion between say a command or a variable could occur. 
 
-Disclaimer: I am not a Linux specialist, nor a Linux Kernel developer. I used Linux in a personal context and sometimes professional context for the last 30 years or so. The choices made in terms of breakdown, level of detail etc. are mine and were made in this non-specialist capacity. It turns out that it worked well for myself, and I hope that others can enjoy the same benefit. 
+A common pitfall in books like this is that it is too technical and too detailed for some. And not detailed and technical enough for others! It is difficult to strike the right balance. The approach in this book is to cater to the curious people who do not want to go to the level of details that would make them able to have a reasonable discussion with a Linux Kernel developer. However, it is relevant background material for system administrators as well. A System Administrator is a person who installs and maintains one or more computer systems (in this book's case a system based on Linux, but it applies to any working computer system e.g., Windows, MacOS, etc). 
 
-Both books were written in Markdown and can be printed (physical or to pdf) and should render reasonably well. 
+Another typical problem with books that span such a broad base of knowledge is the starting point. It is virtually impossible to *start* with a topic without needing some prior knowledge of another topic. This chicken and egg problem is unavoidable, but I have tried to minimise it with the order of chapters as shown in the table of contents. 
+  
+Disclaimer: I am not a Linux specialist, nor a Linux Kernel developer. I used Linux in a personal context and sometimes professional context for the last 30 years or so. The choices made in terms of breakdown, level of detail etc. are mine and were made in this non-specialist capacity. It turns out that it worked well for myself, and I hope that others can enjoy the same benefit. I actually set out to write a short summary of the key theory behind a working Linux system, to then deep-dive in the administrative aspects (which was more a way for me to learn about Linux and then link it to the practically of it). Over time I dug deeper and deeper and the rabbit hole turned out to go deep. Real deep. 
+
+Both books were written in Markdown and can be printed (paper, pdf). The books are hosted on GitHub and that portal inactivates HTML tags used in this book for page breaks. To print the documents with page breaks, just download the "raw" file from GitHub (top right download symbol) and then print it locally.
+
+Both books come under an open source sharealike license for books details for which which can be found next to the books: <https://github.com/stelzinga/Linux/blob/main/LICENSE.md>
   
 Constructive suggestions and comments are welcome and can be sent to <sander.elzinga@gmail.com>. Please reference the section(s) in your mail if you do make suggestions.
 
@@ -89,7 +105,7 @@ During the 1980s–1990s more commercial variants saw the light: AT&T released S
 In the early 1990s standardization efforts like POSIX (see [POSIX](#posix) later in this book) and the Single UNIX Specification aimed to unify incompatible Unix flavors. It was around this time that Linux made its entry.
 ________________________________________
 ## GNU & GPL
-The GNU Project is a comprehensive collection of free software, originally launched in 1983 by Richard Stallman to provide a completely free, Unix-like system. The name is a recursive acronym for *GNU’s Not Unix!*.
+The GNU Project is a comprehensive collection of *free software*, originally launched in 1983 by Richard Stallman to provide a completely free, Unix-like system. The name is a recursive acronym for *GNU’s Not Unix!*.
   
 GPL stands for the *GNU General Public License*. It is the most widely used free software, open-source license in the world. Originally created by Richard Stallman for the GNU Project, it is built on the principle of *copyleft* i.e., using copyright law to ensure software remains free and accessible to everyone.
   
@@ -98,9 +114,11 @@ The GPL guarantees end-users the essential freedoms to:
 2. Study how the software works and adapt it (this requires access to the source code which is thus a logical consequence: access to the source code!).
 3. Redistribute copies so you can help others.
 4. Modify the software and release improvements publicly so the whole community benefits.
+
+The entire concept of *free software* has the obvious advantage of being free, by design. But there are other advantages: there are no hidden features in the code because anyone can read it. Yes, if one is not a developer it may be harder if not impossible to read it, but there are many developers out there. If the software is of interest, there are many developers who will not just look at it, but actually contribute code and improve it over time!
 ________________________________________
 ## Linux, GNU/Linux & Hurd
-Linux, GNU/Linux, and GNU Hurd are all OS implementations. Linux is "just" the monolithic kernel (the Kernel) from Linus Torvalds created in 17 September 1991. With version 0.12 in early 1992, it was relicensed under the GPL license, establishing its open-source foundation.
+Linux, GNU/Linux, and GNU Hurd are all OS implementations. Linux is "just" the monolithic kernel (the Kernel) from Linus Torvalds created in 17 September 1991. With version 0.12 in early 1992, it was re-licensed under the GPL license, establishing its open-source foundation.
   
 GNU/Linux refers to the Kernel (kernel space) and also the userspace a.k.a. userland (tools, libraries, and shells that create a user and software interface for general usability). 
   
@@ -128,13 +146,13 @@ There are many other Distros that cater to specific needs:
 - *SteamOS*: an Arch based distro for gaming. It powers the Steam Deck.
 ________________________________________
 ## Client/Server 
-The origin of computers was to be able to perform calculations fast on a device. Over time computing has expanded into the notion of a client demanding a specific services and a server providing that service. The server runs a specialised piece of software performing a limited set of functionality very well and very fast, for example storing webpages centrally and making them publicly available. The client is also a specialised piece of software capable of doing something with data provided by the server e.g., rendering a webpage on a screen based on data provided by the server. This client/server architecture is nowadays fundamental in how software is built. The distincion is important and will be used throughout:
+The origin of computers was to be able to perform calculations fast on a device. Over time computing has expanded into the notion of a client demanding a specific services and a server providing that service. The server runs a specialised piece of software performing a limited set of functionality very well and very fast, for example storing web pages centrally and making them publicly available. The client is also a specialised piece of software capable of doing something with data provided by the server e.g., rendering a web page on a screen based on data provided by the server. This client/server architecture is nowadays fundamental in how software is built. The distinction is important and will be used throughout:
 - Client asks for a specific service 
 - Server provides that specific service
 
-Even in everday language this concept is used e.g., "failed to connect to the mail server". The concept is not specific to Linux of course, but it is essential for the rest of this book.
+Even in everyday language this concept is used e.g., "failed to connect to the mail server". The concept is not specific to Linux of course, but it is essential for the rest of this book.
   
-This book does not make a distinction between the hardware involved in running a Server or a PC. So a server could be running on a laptop or on a Gravitron5. The concepts of Linux as a Kernel apply to both setups. This book only makes a distinction when necessary in the context of client/server architeture. A client application will be deemed to run on the PC and a server application will run on the server. From a hardware perspective both could be the same, or the server could even be underwhelming in capacity compared to a PC. 
+This book does not make a distinction between the hardware involved in running a Server or a PC. So a server could be running on a laptop or on a Gravitron5. The concepts of Linux as a Kernel apply to both setups. This book only makes a distinction when necessary in the context of client/server architecture. A client application will be deemed to run on the PC and a server application will run on the server. From a hardware perspective both could be the same, or the server could even be underwhelming in capacity compared to a PC. 
 ________________________________________
 ## UNIX Philosophy & Principles
 The formal Unix philosophy (summarized by Doug McIlroy, Peter Salus, and Mike Gancarz) centers on three main rules:
@@ -154,7 +172,10 @@ Add more principles
 *********************************************
 # HARDWARE
  
-In order to understand how the Kernel works, it is key to understand the Hardware that the Kernel interacts with. This section explains the following aspects:
+In order to understand how the Kernel works, it is key to understand the Hardware that the Kernel interacts with. This section discuss all relevant hardware and it starts with the link between hardware and any software: binary format.
+
+- [Binary](#binary)
+- [Size](#size)
 - [Speed](#speed)
 - [Motherboard](#motherboard)
 - [CPU](#cpu)
@@ -170,6 +191,38 @@ In order to understand how the Kernel works, it is key to understand the Hardwar
 - [Power & Fan](#power--fan)
 - [Peripherals](#peripherals)
 ________________________________________
+## Binary
+In computer theory we use the notion on *binary*. It reflects the fact that are only *two* information items. These two information items are reflected through two numbers: `0` and `1`, each a *bit*. The nice feature of this is that these two representations can be reflected in *electric signals*. This is exactly how Software (which uses binary format) can talk to Hardware (which uses electrical signals)! For example, the keyboard character `A` is represented in binary as `01000001`. This binary nr is reflected in electric signals as Low / High voltage i.e., as ~0 Volt and ~3.3 V. That letter `A` which is `01000001` in binary would thus be in electronic Voltages: 0 - 3.3 - 0 - 0 - 0 - 0 - 0 - 3.3. 
+This frontier between the binary representation and the physical Voltages is what makes hardware actually work!
+
+The details of why the keyboard character `A` is represented in `01000001` is explained in the Appendix in [A. Encodings](#a-encodings)
+
+It is worth nothing that there are different names for a series of bits
+- 4 bits = 1 nibble
+- 8 bits = 1 byte
+
+The byte as word was coined by IBM in the fifties. The byte is often used to discuss file sizes and storage sizes which is also the next topic. 
+________________________________________
+## Size
+The notion of *size* is important for computers. Yes, size matters. Sizes in computer lingo often confuse people and the reason is that there are two different ways to represent size: Standard Metric a.k.a. Systeme Internationale (SI) and the IEC (International Electrotechnical Commission) method. The former relies on '1000' being the multiplier whereas the latter relies on '1024' being the multiplier. This 1024 comes from the binary character two raised to the power of 10 i.e., 2¹⁰ = 1024, 2²⁰ = 1,048,576 etc.
+
+This then leads to the following:
+|Scale |Decimal (SI) |Bytes |Binary (IEC) |Bytes |Gap binary vs decimal|
+|---|:---:|---:|:---:|---:|---:|
+|Kilo / Kibi|kB |1,000 |KiB |1,024|+2.4%|
+|Mega / Mibi|MB |1,000,000 |MiB |1,048,576|+4.86%|
+|Giga / Gibi|GB |1,000,000,000 |GiB |1,073,741,824 |+7.37%|
+|Tera/ Tebi |TB |1,000,000,000,000 |TiB |1,099,511,627,776|+9.95%|
+|Peta / Pebi|PB |10¹⁵ |PiB |2⁵⁰ |12.59%|
+|Exa / Exbi|EB |10¹⁸|EiB |2⁶⁰ |15.29$|
+|Zetta /Zebi|ZB|10²¹|ZiB |2⁷⁰ |18.06%|
+|Yotta /Yobi|YB|10²⁴|YiB |2⁸⁰ |20.89%|
+  
+<br>
+For reference: most laptops have between 512 GB to 2 TB quoted storage. USB thumb-sticks can store up to 1 TB. And although there is no official tally, Google holds in excess of Exa-bytes in its data centres (un-official tally in Dec 2026).
+
+To make matters more complex, literature easily mixes bits and bytes e.g., 1 MB of storage versus 1Mbps (1 Mega bits per second) for speed, our next topic. 
+________________________________________
 ## Speed
 In below details for hardware components, it is important to keep the notion of *speed* in mind.
   
@@ -183,15 +236,16 @@ Computer speeds refer to the performance metrics of different hardware component
   
 ### Speed Ranking
 A standard hierarchy from fastest to slowest HW speed is:
-- Registers  ≈ 0.5 - 1 nanosec (Internal to processor)
-- RAM        ≈ 50-100 nanosecs (≈100x  slower than registers)
-- SSD (Disk) ≈ 10,000-100,000 nanosecs (≈100,000x slower than registers)
-- Network    ≈ 1,000,000+ nanoseconds (≈1000 000x slower; heavily depends on bandwidth, latency, and thus physical distance)
+- Registers  ≈ 0.5 - 1 nanosec (Internal to processor)
+- RAM       ≈ 50-100 nanosecs (≈100x  slower than registers)
+- SSD (Disk)  ≈ 10,000-100,000 nanosecs (≈100,000x slower than registers)
+- Network    ≈ 1,000,000+ nanoseconds (≈1000 000x slower; heavily depends on bandwidth, latency, and thus physical distance)
 
 To put these vastly different speeds into perspective, if accessing a CPU Register takes 1 second, accessing RAM would take 1.5 minutes, a Disk read would take about 1 day, and fetching data over a Network could take anywhere from 12 days to several months!
 
-### Speed Factors Explained
-- Physical Distance & Location: Registers are physically embedded directly on the CPU, allowing for instant access. RAM sits slightly further away on the motherboard via a dedicated memory bus. Disks connect through storage interfaces (like NVMe or SATA), adding transit time. Networks span buildings, continents, or oceans.
+### Speed Factors
+The following are factors that affect speed: 
+- Physical Distance & Location: Registers are physically embedded on the CPU, allowing for instant access. RAM sits slightly further away on the motherboard via a dedicated memory bus. Disks connect through storage interfaces (like NVMe or SATA), adding transit time. Networks span buildings, continents, or oceans.
 - Latency vs. Throughput: Registers and RAM are optimized for ultra-low latency (how fast a single byte is fetched). Disks and networks are optimized for throughput (how much data can be moved in bulk), compensating for slower initial connection times.
 - Mechanical vs. Electronic: Registers, RAM, and SSDs are completely electronic with no moving parts. Traditional Hard Disk Drives (HDDs) rely on spinning platters and moving mechanical read/write heads, which introduce severe physical delays.
 - Volatile vs. Non-Volatile: Registers and RAM are volatile (they clear when powered off), prioritizing raw speed over data retention. Disks and network storage are non-volatile, requiring more complex, time-consuming processes to safely write and persist data.
@@ -200,22 +254,26 @@ ________________________________________
 The motherboard is the physical backbone to which the other components or peripherals are attached. It also distributes power from the power supply to those components. The following are the essential components that can be found on a motherboard.
 ________________________________________
 ## CPU
-A CPU is a complex integrated circuit made up of billions of microscopic transistors. 
+A CPU is a complex integrated circuit made up of billions of microscopic transistors which have one main function: process *instructions*.
+
+### Instruction
+An *instruction* is a single, low-level *operation* encoded as bits in memory—that tells a CPU what to do and what data to use for that operation. It is at the heart of how computers or more specifically CPUs (on which more later) operate. 
+Depending on the CPU hardware, an instruction has different lengths. Older CPUs could only do 4 to 8 bit instructions whereas modern CPUs can handle upto 64 bit instructions. There are pros and cons to both, but the pros outweigh the cons, which is why modern CPUs operates in larger instruction sets either static of 32-bits on RISC architectures, and variable length upto 15 bytes on Intel and AMD processores. The pros and cons are not relevant for this book. Note that often the word *word* is used for the size a specific CPU can handle as its instruction set.
 
 ### Components 
-Its main parts include:
-- Control Unit (CU): the manager, retrieves instructions from the computer's memory, interprets them, and directs other components on what to do.
-- Arithmetic Logic Unit (ALU): the calculator. It performs all basic mathematical calculations (addition, subtraction, etc.) and logical comparisons (true/false, and/or/not).
-- Registers: tiny, ultra-fast memory locations inside the CPU used to temporarily hold data and instructions currently being processed.
-- Cache Memory: small pools of high-speed memory (L1, L2, and L3) located directly on the processor. It holds frequently accessed data so the CPU doesn’t have to wait for information from the slower RAM.
-- Clock: the metronome. It sends out steady electronic pulses that synchronize all internal operations. Clock speed is measured in Hertz (Hz) and dictates how many instructions the CPU can process per second.
+The main parts of the processing of an instruction include:
+- *Control Unit (CU)*: the manager, it retrieves instructions from the computer's memory, interprets them, and directs other components on what to do.
+- *Arithmetic Logic Unit (ALU)*: the calculator. It performs all basic mathematical calculations (addition, subtraction, etc.) and logical comparisons (true/false, and/or/not).
+- *Registers*: tiny, ultra-fast memory locations inside the CPU used to temporarily hold data and instructions currently being processed.
+- *Cache Memory*: small pools of high-speed memory (L1, L2, and L3) located directly on the processor. It holds frequently accessed data so the CPU doesn’t have to wait for information from the slower RAM.
+- *Clock*: the metronome. It sends out steady electronic pulses that synchronize all internal operations. Clock speed is measured in Hertz (Hz) and dictates how many instructions the CPU can process per second.
 
 Registers and cache memory are both high-speed temporary tiered storage components  inside a computer, but they serve different roles in the CPU. Registers act as the CPU's immediate workspace, holding the data currently being calculated. Cache memory consist of several increasing-size buffers that sit between the register and RAM, storing frequently accessed data to speed up retrieval. From a size/speed perspective assume the following scale:
-- Register:   0.5 -           1 kB / core, 0.1 nanosec
-- Cache L1:    32 -         128 kB / core, 0.5-1 nanose
-- Cache L2:   256 -       2 000 kB / core, 2-5 nanosec
-- Cache L3: 4 000 -     128 000 kB (shared all cores), 10-20 nanosec
-- RAM:  8 000 000 - 128 000 000 kB, 50-100 nanosec
+- Register:   0.5 -      1 kB / core, 0.1 nanosec
+- Cache L1:    32 -      128 kB / core, 0.5-1 nanosec
+- Cache L2:   256 -     2 000 kB / core, 2-5 nanosec
+- Cache L3: 4 000 -    128 000 kB (shared all cores), 10-20 nanosec
+- RAM:  8 000 000 - 128 000 000 kB, 50-100 nanosec
 
 A CPU "cache hit" occurs when requested data is found inside a storage tier, whereas a "cache miss" means the data is absent which then forces a lookup in the next slower level: Registers → L1 → L2 → L3 → RAM.
   
@@ -226,8 +284,8 @@ Every action taken on a device, such as typing a key or loading a webpage, is br
 - Execute: the ALU or another relevant part performs the requested action.
 - Store / Write-Back: the CPU writes the final results of the execution back into the registers or memory.
 
-This four-step sequence happens billions of times per second.
-
+This four-step sequence happens billions of times *per second*! 
+  
 ### Key Performance Metrics
 - Cores: modern CPUs have multiple "cores" which are basically independent processing units built onto a single chip. This allows the CPU to multitask and run several programs simultaneously without slowing down.
 - Clock Speed: typically measured in Gigahertz (GHz), a higher clock speed means the processor's cycles happen faster, completing single tasks more quickly.
@@ -239,39 +297,42 @@ There are different types of CPU architectures that determine how a processor ex
 - ARM (RISC): used in smartphones, tablets and other IoT devices. There are many producers: Apple Silicon, Qualcomm Snapdragon, Raspberry Ti. ARM relies on simpler instruction sets which is ideal for batter-powered hardware. 
 - RISC-V: an open-source, royalty free architecture increasingly used in microcontrollers, wearables and custom hardware. 
 
-Read more here: <https://aws.amazon.com/what-is/cpu/>
-
 ### CPU As Bottleneck
-The key weakness of a CPU is determined by its first letter "Central": everything has to go through the CPU. This is not always optimal and having dedicated HW run specific types of processes may sometimes be preferable. This is discussed later under "Hardware Acceleration"
+The key weakness of a CPU is determined by its first letter "Central": everything has to go through the CPU. This is not always optimal and having dedicated HW run specific types of processes may sometimes be preferable. This is discussed later under "Hardware Acceleration".
+
+### CPU Manufacturing
+@@@ How a CPU is built: move this to the Appendix.
 ________________________________________
 ## RAM
-RAM (Random Access Memory) is a computer's short-term memory. It temporarily stores data and instructions your CPU actively needs to perform tasks, allowing for quick retrieval and smooth multitasking. Unlike a hard drive or SSD, RAM is volatile, meaning all stored data is erased the moment your device is powered off.
+RAM (Random Access Memory) is a computer's short-term memory. It temporarily stores data and instructions your CPU actively needs to perform tasks, allowing for quick retrieval and smooth multitasking. Unlike a disk, RAM is volatile, meaning all stored data is erased the moment the computer is powered off!
 
 ### How RAM Works
-To understand RAM, imagine your computer as a physical office. The main storage (SSD/HDD) is a large filing cabinet in the back where all files are permanently kept. The RAM is your desktop. When you want to work on a document or launch an application, the computer grabs that data from the filing cabinet and places it on your desk (the RAM) so you can access it instantly.
+To understand RAM, imagine the computer as a physical office. The main storage (SSD/HDD) is a large filing cabinet in the back where all files are permanently kept. The RAM is the desktop. When you want to work on a document or launch an application, the computer grabs that data from the filing cabinet and places it on the desk (the RAM) so it can be accessed instantly.
 - Reading and Writing: the CPU constantly reads and writes data to and from the RAM. Because RAM is directly wired to the motherboard, the CPU can retrieve this information almost instantaneously.
 - Capacity: RAM capacity is measured in gigabytes (GB). The larger the "desk," the more applications you can open and switch between simultaneously without the computer slowing down or freezing.
 
 ### Types of RAM
 RAM technology has evolved significantly. The two primary categories of modern RAM are:
-- DRAM (Dynamic RAM): used as main system memory in most computers and laptops. It stores data using tiny transistors and capacitors. Because capacitors gradually leak electrical charge, DRAM must be constantly "refreshed" (recharged) thousands of times per second to prevent data loss.
+- DRAM (Dynamic RAM): used as main system memory in most computers and laptops. It stores data using tiny transistors and capacitors. Because capacitors gradually leak electrical charge, DRAM must be constantly "refreshed" (recharged) thousands of times per second to prevent data loss. SDRAM synchronises DRAM to the system clock.
 - SRAM (Static RAM): Used primarily for the CPU's internal cache memory. It is much faster and more expensive than DRAM. Instead of using capacitors, SRAM uses a cluster of transistors to store each bit of data and does not require constant refreshing.
 
-Consumer RAM (DDR)
-When buying RAM for a desktop or laptop, you will encounter DDR (Double Data Rate) memory. DDR RAM transfers data twice per clock cycle, effectively doubling its performance over older standard SDRAM. Common generations include:
+When buying RAM for a desktop or laptop, you may encounter DDR (Double Data Rate, a better versoin of SDRAM). DDR transfers data twice per system clock cycle (on the rising and falling side of the clock signal), effectively doubling its performance over older standard SDRAM. Common generations include:
 - DDR4: standard memory used in many systems for the past several years.
 - DDR5: newer, much faster memory standard used in current-generation processors.
 
 ### RAM vs. Storage
 People often confuse RAM with storage space. While both are measured in gigabytes, they serve entirely different purposes:
-- Storage (SSD/HDD): Permanent. Retains files, photos, and OS-es even when the device is off. Slower to access.
+- Storage (SSD/HDD): Permanent. Retains files, photos, and OS-es even when the device is off. Slower to access. See also [Storage](#storage) below.
 - RAM: Temporary. Wiped clean when turned off. Much faster.
 
 ### Running Out of RAM
 If too manu demanding applications (like video editing software or modern games) put data in RAM, it will fill up. When this happens, the operating system uses "swap space", which compensates by shifting data to your much slower SSD or HDD. You will often notice a significant drop in performance (or "lag") when this occurs.
+
+### RAM Manufacturing
+@@@ move to appendix
 ________________________________________
 ## Controllers
-Controllers are dedicated integrated circuits that manage data traffic and communication between CPU, RAM, and connected hardware. They translate high-level CPU commands into the specific signals that components like hard drives, USB devices, and network cards require to operate smoothly. Controllers generally fall into the following categories, operating either as independent microchips or embedded directly into the motherboard's main chipset:
+Controllers are dedicated integrated circuits that manage *data traffic and communication between* CPU, RAM, and connected hardware. They translate high-level CPU commands into the specific signals that components like disk, USB devices, and network cards require to operate smoothly. Controllers generally fall into the following categories, operating either as independent microchips or embedded directly into the motherboard's main chipset:
 - CPU Controller: connects CPU to motherboard and thus all other controllers.
 - Memory Controller: manages data flow between memory and CPU.
 - Storage Controller: manage data flow between disks and CPU.
@@ -282,39 +343,42 @@ Controllers are dedicated integrated circuits that manage data traffic and commu
 ________________________________________
 ## Buses
 A bus on a motherboard is a set of physical pathway—like copper traces on the circuit board—that transfer data, signals, and power between different hardware components. Think of it as the shared digital highway that allows the CPU to communicate with RAM, storage, and peripheral devices. A motherboard bus is divided into three distinct types of pathways, each with a specific job:
+
 - Data Bus: acts as the cargo lanes. It carries actual data (files or instructions) being moved between CPU, RAM, and other devices.
 - Address Bus: functions as the street signs. It specifies the physical memory location or destination of the data being transmitted so it gets to the right place.
 - Control Bus: Serves as traffic control. It sends coordination and timing signals (like "read" or "write" commands) to ensure operations happen in the correct sequence.
   
-Depending on where they route traffic, these channels are categorized further:
+Depending on where they route traffic, these channels are categorised further:
 - Internal Buses (System/Memory Bus): connect the CPU to the primary hardware, like RAM and the chipset. These are extremely fast to prevent system bottlenecks.
 - Expansion Buses (Peripheral Bus): Connect the CPU to add-in components, such as your graphics card (GPU) or SSD via PCIe slots.
 - External Buses: transport data to external hardware via ports like USB or Thunderbolt.
   
-The overall speed and efficiency of your computer are dictated by the bus speed (how many cycles per second it can run) and bus width (how many bits of data can travel at the same time
+The overall speed and efficiency of a computer are dictated by the *bus speed* (how many cycles per second it can run) and *bus width* (how many bits of data can travel at the same time (all other things equal).
   
-Common bus interfaces include PCIe (Periperhal Component Interconnect Express) for graphic cards (GPU) and NVMe for fast storage. PCIe buses connect directly to the CPU with a dedicated "lane" (no sharing with other peripherals!). One lane is dedicated to sending the other to receiving. 
+Common bus interfaces include PCIe (Periperhal Component Interconnect Express) for graphic card and Non-volatile Memory Express (NVMe) for fast parallel storage. PCIe buses connect directly to the CPU with a dedicated "lane" (no sharing with other peripherals!). One lane is dedicated to sending the other to receiving. 
+
+@@@ Review and consider adding interface vs protocol or skip that level of detail. 
 ________________________________________
 ## Storage
-Storage is the long term data repository. Often referred to as disks or storage drives, they store the operating system itself, programs, and files. Unlike RAM, which is temporary, disks hold data even when the computer is turned off. They connect to the motherboard using cables or plug in directly. There are two speed aspects to Storage: Speed and IOPS. Speed (throughput or bandwidth, measured in MB/s) says how much data a disk can transfer per second. IOPS (Input/Output operations Per Second) measures how many individual read/write tasks the disk can handle in one second. The notion of IO or I/O is essential and will be referred to in both this document as well the Linux Admin documents. 
+Storage refers to keeping data for the long term, including when the computer is not powered on. Often referred to as disks or storage drives, they store the operating system itself, programs, and files. Unlike RAM, which is temporary, disks hold data even when the computer is turned off. They connect to the motherboard using cables or plug in directly. There are two speed aspects to Storage: Speed and IOPS. Speed (throughput or bandwidth, measured in MB/s) says how much data a disk can transfer per second. IOPS (Input/Output operations Per Second) measures how many individual read/write tasks the disk can handle in one second. The notion of 'IO' or 'I/O' is essential and will be referred to in both this book as well the Linux Admin book. 
 
 The following are the most common types of disks used on a motherboard and how they connect:
 
 ### HDD
-Hard Disk Drives, the traditional, mechanical drives with spinning magnetic platters and a moving read/write head. They use SATA cables to connect. One end plugs into the HDD, and the other plugs into an L-shaped SATA port on the motherboard. They require a separate power cable from the power supply. They provide very high storage capacities for a low cost, but they are slower and more fragile due to moving parts.
+*Hard Disk Drives (HDD)* are the traditional, mechanical drives with spinning magnetic platters and a moving read/write head. They use SATA cables to connect. One end plugs into the HDD, and the other plugs into an L-shaped SATA port on the motherboard. They require a separate power cable from the power supply. They provide very high storage capacities for a low cost, but they are slower and more fragile due to moving parts.
 - Speed (MB/s): ~80 to 160 MB/s
 - IOPS : 75 to 200 IOPS
   
 ### SSD
-Solid-State Drives (SSD) are modern drives that use flash memory chips. They have no moving parts, making them much faster and more durable than HDDs. There are two sub-categories:
-- SATA SSDs: These are the same speed and shape as standard laptop drives. They connect to the motherboard using the exact same SATA cables as HDDs. 
+*Solid-State Drives (SSD)* are modern drives that use flash-memory chips. A flash-memory chip is a type of chip that is non-volatile and does not need power to keep what was stored. SSDs have no moving parts, making them much faster and more durable than HDDs. There are two sub-categories:
+- SATA SSDs: These are the same speed and shape as standard laptop drives. They connect to the motherboard using the exact same SATA cables as HDDs but are nevertheless much faster: 
     - Speed (MB/s): Up to ~ 550 MB/s
     - IOPS: ~ 90,000 IOPS
 - M.2 NVMe SSDs: These look like sticks of gum and plug directly into the motherboard's M.2 slots. They don't require any cables and communicate over the ultra-fast PCIe bus, making them the fastest storage option available.
     - Speed (MB/s):
-        - PCIe 3.0: ~ 3,500 MB/s
-        - PCIe 4.0: ~ 5,000 to 7,500 MB/s
-        - PCIe 5.0: ~ 10,000 to 14,000 MB/s
+        - PCIe 3.0: ~3,500 MB/s
+        - PCIe 4.0: ~5,000 to 7,500 MB/s
+        - PCIe 5.0: ~10,000 to 14,000 MB/s
     - IOPS: Up to 1,000,000 + IOPS
 ________________________________________
 ## Network Interface Card
@@ -330,12 +394,12 @@ Connection Types
 - PS/2 Ports (Legacy): These are older 6-pin mini-DIN connectors. If present, they are color-coded purple for the keyboard and green for the mouse. They are rarely used today, but they have the advantage of being able to send inputs directly to the system without needing software drivers.
 ________________________________________
 ## Screen
-Screens are probably the most essential output device. There are many different aspects to screens (form, type of light use, cabling, refresh rates, colors, etc). On certaind devices the screen acts also the input (touchscreen). This note will not go into the details of these, as much as it did not go into much detail of Keyboard and mouse. 
+Screens are probably the most essential output device. There are many different aspects to screens (form, type of light use, cabling, refresh rates, colors, etc). On certaind devices the screen acts also the input (touchscreen). This book will not go into the details of these, as much as it did not go into much detail of Keyboard and mouse. 
 
-Worth mentioning that by construction a PC is deemed to have a screen, but a server is deemed to not have a screen. Neither is strictly always correct, but the assumption will cover all cases in this note.
+Worth mentioning that by construction a PC is deemed to have a screen, but a server is deemed to not have a screen. Neither is strictly always correct, but the assumption will cover all cases in this book.
 ________________________________________
 ## Hardware Acceleration 
-Hardware acceleration is the use of specialized computer hardware—called a hardware accelerator—to perform specific tasks faster and more efficiently than software running on a general-purpose CPU. Instead of processing every instruction sequentially on the CPU, software offloads targeted workloads to dedicated circuits designed for that job.
+Hardware acceleration is the use of specialized computer hardware, the hardware accelerator, to perform specific tasks faster and more efficiently than software running on a general-purpose CPU. Instead of processing every instruction sequentially on the CPU, software offloads targeted workloads to dedicated circuits designed for that job.
 
 ### How It Works
 - Offloading & Parallelism: General-purpose CPUs handle many *different kinds* of instructions, while accelerators use specialized circuits or parallel cores to handle narrow, heavy workloads like graphics or matrix mathematics.
@@ -368,7 +432,7 @@ In addition to storage directly attached to the motherboards, there are other ty
 - Tape Storage: Magnetic tape cartridges used for low-cost, high-capacity archival storage of rarely accessed data.
 - Optical Media (CD, DVD, Blu-ray): Laser-read discs with limited capacity, mainly used for legacy media or long-term archiving.
 
-Of the above, the NAS is probably the most used in a private setup using hardware from providers like Synology or Qnap. Such setups run as a small PC (with small motherboard, CPU, NIC, etc.) but with multiple large disks attached. 
+Of the above, the NAS is probably the most used in a private setup using hardware from providers like Synology or Qnap. Such setups run as a small PC (with small motherboard, CPU, NIC, etc.) but with multiple large disks attached, possibly in a redundant setup. 
 ________________________________________
 ## Power & Fan
 Depending on the type of computer two more components are required: power (electricity plug, transformer from high to low voltage, battery) and a fan. There are two types of fanning: active and passive. The former is an actual fanning device (like a propellor) and the latter is a cosntruction such there is sufficient heat-offload from the motherboard close to the CPU. 
@@ -417,12 +481,13 @@ The *Transport Control Protocol and Internet Protocol* is the most used networki
 insert diagram with a PC, a server, and then the layers
 @@@
 
-Topologically, the TCP/IP protocol acts as follows:
-  
+Topologically, TCP/IP operates as follows:
+```  
 Client App ↔ Host A ↔ Router ↔ Router ↔ Host B ↔ Server App 
-  
+```
+
 ### Application Layer
-The application layer consist of a broad range of applications that provide both a user interface, as well as a presentation layer including encryption/decryption. Typical applications are:
+The application layer consist of a broad range of applications that provide both a user interface, as well as a presentation layer possibly including encryption/decryption. Typical applications are:
 - SSH: Secure Shell
 - SFTP: Secure FTP
 - SCP: Secure Copy
@@ -436,13 +501,13 @@ The application layer consist of a broad range of applications that provide both
 ### Transport Layer
 The Transport Layer (the "TCP" part in the TCP/IP protocol) manages end-to-end delivery between applications using *port numbers*. 
 There are two fundamental Transport Layer protocols:
-- TCP: Transport Control Protocol provides reliable, ordered, connection-oriented delivery with error checking and flow control. 
-- UDP: User Datagram Protocol, offers faster, connectionless delivery suited for real-time traffic like streaming. 
+- TCP: Transport Control Protocol provides reliable, ordered, connection-oriented delivery with error checking and flow control i.e., if a block of data never arrived a request to resend can be issued. 
+- UDP: User Datagram Protocol, offers faster, connectionless delivery suited for real-time traffic like streaming. If a block of data goes missing, it is not re-requested. 
   
 ### Internet Layer
 The Internet Layer (the "IP" part in the TCP/IP protocol) handles logical addressing and routing packets across multiple networks.
 - IP: Internet Protocol (v4 and v6 address spaces) based on best effort routes packets from source to destination
-- ICMP:  Internet Control Message Protocol is used for diagnostics and error reporting
+- ICMP:  Internet Control Message Protocol is used for diagnostics and error reporting (this it he protocol when doing a "ping").
 - ARP: Address Resolution Protocol for resolving IP addresses to hardware addresses (MAC addresses or Media Access Control). 
 
 ### Link Layer
@@ -451,27 +516,27 @@ The Link Layer or Network Access Layer create the link between the logical aspec
 - ARP: Address Resolution Protocol
 - PPP: Point-to-Point Protocol
 
-This note will assume TCP/IP as the network protocol.
+This book will assume TCP/IP as the network protocol. There are other network protocols , but most have been phased out, e.g., "Token Ring", "FDDI".
 ________________________________________
 ## Network Components
 
 ### Router
-Forward data packets between different networks (such as a local network and the internet) using addressing and routing rules. Details on the logic of addressing and routing is explained in the next sections.
+Forward data packets between different networks (such as a local network and the internet) using addressing and routing rules. Details on the logic of addressing and routing is explained in [Addresses & Routing](#addresses--routing) below.
 
 ### Switch
-Connect devices within a local network and forward traffic efficiently using hardware or logical addressed. 
+A switch connects multiple devices within a single local network and forwards traffic efficiently using hardware or logical addresses. 
 
 ### Media
-The type of media used to interconnect devices:
+There are two essential types of interconnecton media:
 - Wired 
     - Optical: used for large distance data transfer, often sub-oceanic.
-    - Ethernet: the most used building wiring using RJ-45 connectors and very specific cabling. 
+    - Ethernet: the most used building wiring using RJ-45 connectors and specific cabling. 
 - Wireless
     - Wi-Fi: the most used wireless protocol (Wireless-Fidelity). 
     - NB: Bluetooth is mostly used to connect devices to the PC only
 
 ### Topoplogies
-There are many different topologies which is a term used to explain how PCs connect to Switches and Routers to connect within that topology and outside to the Internet (unless it is a pure local network). 
+There are many different topologies which is a term used to explain how mutiple PCs or servers connect to Switches and Routers to connect within that topology and outside to the Internet. 
 
 #### LAN
 @@@
@@ -490,7 +555,7 @@ Insert diagrams for the above, in Markdown format
 
 ________________________________________
 ## Addresses & Routing
-IP addressing assigns a logical location to a device on a network so data can reach it across networks, subnetting splits a larger network into smaller logical subnetworks, and a MAC address provides a permanent hardware identifier for direct delivery within a local network.
+IP addressing assigns a *logical adress* to a device on a network so data can reach it across networks. A MAC address provides a permanent hardware *physical address* to a physical device within a local network. Lastly, *subnetting* splits a larger network into smaller logical sub-networks, and 
   
 ### IP Address
 An Internet Protocol (IP) address is a logical address assigned to a NIC's physical address or physical ID or MAC (see below). Unlike the physical hardware ID, an IP address can change when a device joins a different network or gets a new address via DHCP (see below) or an ISP (Internet Service Provider). There are two types of IP addresses:
@@ -567,13 +632,56 @@ Step-by-Step Lookup Process:
 4. Ask the TLD Server: The resolver queries the TLD server (for example, .com), which points to the authoritative nameserver for example.com.
 5. Get the Final IP: The resolver queries the authoritative nameserver, receives the IP address, caches it for future use based on its Time-To-Live (TTL), and sends it back to your device.
 6. Connect to the Server: Your client application uses that IP address to request the service.
-  
+
+<div style="break-after: page;"></div>
+
+*********************************************
+# OPERATING SYSTEMS
+Originally, this chapter was not meant to exist. However, the more I worked on the Kernel chapter, the more an understanding of the "basics of an Operating System" seemed relevant. There are so many different way to approach an Operating System. The one chosen is based on Remzi and Andrea Arpaci-Desseau from the University of Wisconsin, in their free and online work called "Operating Systems: three easy pieces", see [Bibliography](#bibliography)). 
+Their dialogue-based approach is obviously factual (they teach computer science!), but more importantly it has an elegance borne of simplicity. In their approach, an Operating System do three essential things: 
+1. Virtualise resources creating an illusion to many programs that they each have unique access to physical resources. 
+2. Manage concurrency, reinforcing the illusion.
+3. Making the entire illusion persistent. 
+
+Later versions of their work added security as an essential layer and this will be discussed here as well. In addition, i will add Networking in this book's chapter on Operating Systems.
+
+This chapter has the following sections:
+- [Why an OS](#why-an-os)
+- [Virtualisation](#virtualisation)
+- [Concurrency](#concurrency)
+- [Persistence](#persistence)
+- [Security](#security)
+________________________________________
+## Why an OS
+Before diving into the three essential concepts of what an Operating System (OS) is expected to achieve, it is important to look at what hardware (HW) the OS interacts with on a very, very low level. They are CPU, Memory and Disk. Yes there are other things that make a computer tick as we saw in the chapter on Hardware (HW) and which we will also see in more detail in the chapter on the [Kernel](#kernel) and [Startup & Shutdown](#startup--shutdown). However, from a *running OS* perspective, those three are the most essential ingredients.
+
+With these three key HW components out of the way, the next thing we'd want to know is what the OS should do in relation to this HW. The OS should allow *programs* to *run* so they can use that HW for the *intended purpose* of the program.
+A program here is a piece of software written to perform one or more specific functions. These functions determine the purpose of a program: a game, a word processor, a statistical analysis package, etc. Some functions may require very little access to hardware, others may require more. But all functions will require simple to very complex computations (positioning of cursor on a screen, to a complex mathematical simulation). Running a program means using the essential HW (CPU, memory, disk) to perform all necessary calculations.
+
+The next chapters dive into how an OS achieves the running of *any* program using the essential HW of CPU, Memory and Disk. 
+________________________________________
+## Virtualisation
+
+________________________________________
+## Concurrency
+
+________________________________________
+## Persistence
+
+@@@ INtertwine the network in here.
+
+________________________________________
+## Security
+
+
+
+
 <div style="break-after: page;"></div>
 
 *********************************************
 # KERNEL
  
-The Linux Kernel is the monolithic heart of the operating system that runs in privileged kernel mode with direct access to hardware. The logic of the Kernel is explained through the Linux following sub systems:
+The Linux Kernel is the monolithic heart of the operating system that runs in privileged kernel mode with direct access to hardware. The logic of the Kernel is explained through the following Linux *sub-systems*:
   
 - [Overview](#overview)
 - [Process Management](#process-management) 
@@ -591,40 +699,42 @@ The Linux Kernel as well as most of the applications part of GNU Linux are prima
   
 In any Operating System, the user interface is the outermost portion of the operating system, and the kernel is the innermost. It is the software that provides basic services for all other parts of the system, manages hardware, and distributes system resources. 
   
-Typical components of a Kernel are interrupt handlers to service interrupt requests, a scheduler to share processor time among multiple processes, a memory management system to manage process address spaces, and system services such as networking and interprocess communication. On modern systems with protected memory management units, the kernel typically resides in an elevated system state compared to normal user applications. This includes a protected
-memory space and full access to the hardware. This system state and memory space is collectively referred to as kernel-space. Conversely, user applications execute in user-space. They see a subset of available resources and can perform certain system functions, directly access hardware, access memory outside of that allotted them by the kernel, or otherwise misbehave. When executing kernel code, the system is in kernel-space executing in kernel mode. When running a regular process, the system is in user-space executing in user mode. A user runs software to achieve something through, and on, hardware (keyboards, screens, network card). But we said earlier that only the Kernel interacts with that hardware, so how does an application get anything done through the Kernel? This is achieved through Sytem Calls made through the system Call Interface. 
+Typical components of a Kernel are interrupt handlers to service interrupt requests, a scheduler to share processor time among multiple processes, a memory management system to manage process address spaces, and system services such as networking and inter-process communication. On modern systems with protected memory management units, the Kernel typically resides in an elevated system state compared to normal user applications. This includes a protected memory space and unrestricted access to hardware. This system state and memory space is collectively referred to as *kernel space*. Conversely, user applications execute in *user space*. Users see a subset of available resources and can only perform certain functions, they cannot directly access hardware, or access memory outside of that allotted to them by the Kernel. When executing Kernel code, the system is in kernel space executing in *kernel mode*. When running a regular process, the system is in user-space executing in *user mode*. A user runs software to achieve something through, and on, hardware (keyboards, screens, network card). But we said earlier that only the Kernel interacts with that hardware, so how does an application get anything done through the Kernel? This is achieved through System Calls made through the system Call Interface. 
+
+In this book the term *state* is used frequently in relation to processes, memory the entire Kernel. A state is just a specific arrangement of bits i.e., of `0`s and `1`s. 
 ________________________________________
 ## Process Management
-Linux process management controls how programs are created, scheduled, interrupted, and terminated by the kernel. Every running program is represented inside the Kernel by a data structure called process descriptor which has a C structure called `task_struct`. This structuretracks everything the Kernel needs to manage the execution of a process.
+Linux *process management* controls how programs are created, scheduled, interrupted, and terminated by the kernel. Every running program is represented inside the Kernel by a data structure called *process descriptor* which has a C structure called `task_struct`. This structure tracks everything the Kernel needs to manage the execution of a process.
 
 ### Overview  
-A process represents a running command or program and is an abstraction through which *system resources* are managed. Essential system resources from the Kernel's perspective are composed of:
+A *process* represents a running command or program and is an abstraction through which *system resources* are managed. Essential system resources from the Kernel's perspective are:
 - CPU: measured in % usage and add up to 100%. 
 - MEM (RAM, Swap): measured in kByte, MByte, GByte, etc
 - I/O -> Network read/write, Disk in/out, keyboard stroke, etc., measured in read/write events
 
-There are three CPU times: user (user, us), system (sys, sy) and idle (idle, id). System time is spent in Kernel space, the privileged core of the OS that manages hardware and system resources (read/write disk, read/write network, alloc/free memory). 
-User time is spent on performing the intended logic of a command. If a processes has a high sys, it means the process spends much time on overhead (= inefficient). 
-When the CPU does nothing, that time is spend on CPU idle time (PID 0). 
+There are three CPU times (names in brackets are the outputs of various user commands discused later): *user time* (user, us), *system time* (sys, sy) and *idle time* (idle, id) as follows:
+- System time is spent in Kernel space, the privileged core of the OS that manages hardware and system resources (read/write disk, read/write network, alloc/free memory). 
+- User time is spent on performing the intended logic of a command. If a processes has a high sys, it means the process spends much time on overhead (= inefficient).
+- When the CPU does nothing, that time is spend on CPU idle time (PID 0). 
  
-Note that from a Kernel perspective I/O is not limited to disks; it encompasses any communication between CPU/RAM and external devices e.g., disks, network cards, keyboards, terminals. However, when system commands like `top` and `vmstat` refer to I/O, they specifically point to disk reads/writes.
+From a Kernel perspective I/O is not limited to disks; it encompasses *any* communication between CPU/RAM and external devices e.g., disks, network cards, keyboards, terminals. However, when system commands like `top` and `vmstat` refer to I/O, they specifically point to disk reads/writes only.
 
-In Linux difference is made between a Process and a Thread which will be disclosed later. Therefore, Linux used the more generic term Task to define either Process or Thread. 
+In Linux difference is made between a Process and a *Thread* which will be disclosed later. Therefore, Linux used the more generic term *Task* to define either Process or Thread. 
 Differences will be made clear where relevant. 
   
 ### Properties
 A process has several properties:
 - PID: process' ID, a nr from 0 - 4 194 304 on 64-bit systems
-- PPID: parent PID, all PIDs track back to PID 1 (sytemd or init, explained later)
+- PPID: parent PID, all PIDs track back to PID 1 (`sytemd` or `init`, explained later)
 - UID: user who created the process
 - EUID: effective UID, determines resources that can be used (relevant for setuid commands).
-- Memory Maps -> pointers to the process' virtual address space (see [Memory Management](#memory-management)) including:
+- Memory Maps -> pointers to the process' virtual address space, see [Memory Management](#memory-management) including:
     - Code
     - Initialised and uninitialised data
     - Heap (Flexible and Dynamic, Long lived part of memory, much larger in size)
     - Stack (Last in & First Out, faster region of memory, short lived and small) 
-- File Descriptors: table of open files, sockets and pipes the process is currently using
-- State -> 
+- File Descriptors: table of open files, sockets and pipes the process is currently using. File descriptors are discussed in [File Descriptor](#file-descriptor).
+- State, one of: 
     - R (running)
     - S (sleeping)
     - D (uninteruptable sleep, waiting for disk or network I/O)
@@ -669,7 +779,7 @@ Anyone can make a process nicer (lower scheduling prio), but only root can make 
 Signals can be sent to processes to deal with new information. Such signals can come from kernel, applications or users via shell commands). A signal is either handled by the process itself (if it has routines to deal with it) or by the Kernel. The `kill` command allows to send such signals to running process. There are many signals that can be sent: 
 
 |Nr |Label |	Default Action |	Explanation |
-|---|---|---|---|
+|---:|:---:|---|---|
 |1	|SIGHUP	|Terminate	|Hangup. Sent when a controlling terminal closes; often used to tell background processes to reload their configuration files.|
 |2	|SIGINT	|Terminate	Interrupt. |Sent when you press Ctrl+C in a terminal to politely interrupt a running process.|
 |3	|SIGQUIT| Core Dump	Quit |Sent when you press Ctrl+\; terminates the process and generates a core dump for debugging.|
@@ -888,7 +998,7 @@ From a user perspective a file in Linux has several properties. The essential pa
 - Advanced attributes via `lsattr` (explained later) 
  
 NB: the format of the above output can be tweaked with many different `ls` options and can be extended using other commands. These will be addressed in *Linux Admin*. 
-NB: the fact that user and group are both 'sandman' in the above output is because the Linux installation on which this note was written is on a Laptop and elaborate user/group configurations are unnecessary and default to GID = UID. 
+NB: the fact that user and group are both 'sandman' in the above output is because the Linux installation on which this book was written is on a Laptop and elaborate user/group configurations are unnecessary and default to GID = UID. 
 NB: the type of file does not necessarily have to be represented on a physical disk. Inodes are also used in the VFS for sockets for example and they may live entirely in the virtual VFS namespace. 
   
 The file type "Directory" is just a table of inodes vs file names. When doing `ls filename` Linux fetches the inode mapped to "filename" in that table, and from the inode Linux gets all details of the actual file. A file does thus not actually know its own name it only knows its inode! The filename is thus only known to the "Directory" that holds the file!
@@ -963,7 +1073,8 @@ Two key data-protection techniqeus should be discussed as part of file systems: 
     - Step 3 (Clear): After the file system confirms the on-disk update was succesfull, the file system marks the Journal entry as complete.
   
 Why Journaling is important  
-If the power cuts out mid disk-write operation, the file system doesn't have to scan the entire hard drive upon reboot (which used to take hours). Instead, it simply reads the Journal. If an entry wasn't marked complete, the system either finishes the task or rolls it back, preventing corrupted files and broken directory structures. (Examples of file systems that implement this: NTFS, ext4). NB: the concept of Journaling is also extensively used in high-availability software packages including databases. 
+If the power cuts out mid disk-write operation, the file system doesn't have to scan the entire hard drive upon reboot (which used to take hours!). Instead, it simply reads the Journal. If an entry wasn't marked complete, the system either finishes the task or rolls it back, preventing corrupted files and broken directory structures. Examples of file systems that implement this: NTFS, ext4. 
+NB: the concept of Journaling is also extensively used in high-availability software packages including databases. 
   
 2. Copy-on-Write (CoW) works like saving a new version somwhere else on the disk instead of overwriting the original disk content. A CoW file system never modifies existing data in place.
     - Step 1 (Copy & Modify): When editing a file, the file system leaves the original data blocks untouched. Instead, it writes the new, modified data into completely empty space on the drive.
@@ -971,22 +1082,22 @@ If the power cuts out mid disk-write operation, the file system doesn't have to 
     - Step 3 (Reclaim): The old data blocks are eventually marked as free space to be reused later.
   
 Why CoW is important  
-Because original data is never overwritten while an update is happening, a crash mid-write leaves the old version 100% intact—making partial, corrupted writes virtually impossible. Furthermore, because old blocks are kept intact, CoW enables instant, zero-cost snapshots (backups of your system at a specific point in time) and efficient file cloning without duplicating storage space. (Examples: ZFS, Btrfs, APFS).
+Because original data is never overwritten while an update is happening, a crash mid-write leaves the old version 100% intact—making partial, corrupted writes virtually impossible. Furthermore, because old blocks are kept intact, CoW enables instant, zero-cost snapshots (backups of your system at a specific point in time) and efficient file cloning without duplicating storage space. Examples: ZFS, Btrfs, APFS.
 
 ### Inode Revisited
-An inode (short for index node) is a data structure in a given filesystem. The inode stores metadata and disk block locations for a file or directory within the filesystem. Each inode has a unique inode number within its filesystem but (as we saw above) it does *not* store the file name nor the file's actual content. This also means that two different filesystems can (and will likely) have the same inodes. When Linux uses inodes in the VFS, it does not just use the inode, but more specifically the inode on a given device i.e., VFS uses `st_dev` (the device structure) and the `st_ino` (the inode structure) combined. 
+An inode (short for index node) is a data structure in a given filesystem. The inode stores metadata *and* disk block locations for a file or directory within the filesystem. Each inode has a unique inode number within its filesystem but (as we saw above) it does *not* store the file name nor the file's actual content. This also means that two different filesystems can (and will likely) have the same inodes. When Linux uses inodes in the VFS, it does not just use the inode, but more specifically the inode on a given device i.e., VFS uses `st_dev` (the device structure) and the `st_ino` (the inode structure) combined. 
   
-Inode properties 
+#### Inode properties
 - Metadata & attributes: File type, permissions (read, write, execute), owner user ID (UID), group ID (GID), file size, link count, and timestamps (such as access, modification, and change times).
 - Data block locations: Pointers or addresses showing where the file's data blocks are stored on the storage device.
   
-Inodes in Practice 
+#### Inodes in Practice
 - File names live in directories: A directory is a just a special file which stores filename and maps those human-readable file names to inode numbers. Renaming or moving a file within the same file system usually keeps the same inode number. A Directory, a special file, also has an inode!
 - Hard links: Multiple file names (hard links) can point to the same inode number within the same filesystem, sharing the underlying file and metadata. 
 - Hard LInk limitation: because hardlinks are inode links within a filesystem, it is not possible to create a hardlink to a file on another filesystem!
 - Inode limits: Each file or directory typically uses one inode. If a file system runs out of inodes, new files cannot be created even if free disk space remains.
 
-Inodes are a Unix concept. On FAT and NTFS, for example, there are no inodes. FAT has a completely different logic alltogether which Linux translates into "fabricated inodes" and the File Ids on NFTS are used as inodes (but are not entirely the same). 
+Inodes are a Unix concept. On the Mirosoft windows-based FAT and NTFS filesystems, for example, there are no inodes. FAT has a completely different logic alltogether which Linux translates into "fabricated inodes* and the File Ids on NFTS are used as inodes (but are not entirely the same). 
 
 ### Loop Devices
 A loop devices is a virtual block device that allows a regular file to be accessed as if it were a physical hard drive or disk partition. It bridges the gap between files in a filesystem and the operating system's hardware-level storage interface. It is heavily used for snap packages (see Package Management further below).
@@ -995,16 +1106,16 @@ A loop devices is a virtual block device that allows a regular file to be access
 Temporary file systems (tmpfs) are mounted directly into RAM rather than a physical hard drive. They provide high-speed scratch space for caching, buffering, and intermediate processing. Because they are stored in memory, their contents are volatile and automatically wiped when the system reboots. Linux utilises these memory-backed file systems alongside conventional on-disk temporary directories to manage short-lived data efficiently.
 
 ### VFS Revisited
-Armed with above knowledge we can now understand that the Kernel's knowledge of a filename on a filesystem in a mounted partition attached to the root directory is all in-memory and thus readily accessible.
+Armed with above knowledge we can now understand that the Kernel's knowledge of a filename on a filesystem in a mounted partition attached to the root directory `/` is all kept in-memory and thus readily accessible (read: fast).
 ________________________________________
 ## System Call Interface
-Applications running on the system communicate with the kernel via *system calls*: 
+Applications running on the system communicate with the Kernel via *system calls*: 
   
 `Apps ↔ System Call Interface ↔ Kernel ↔ Hardware`
   
 There are various system calls the Kernel supports for differnt type of sub-systems:
   
-### Process and Thread Control 
+### Process & Thread Control 
 - `fork()` / `clone()`: Creates a new child process or thread.
 - `execve()` : Replaces the current process image with a new program.
 - `wait()` / `waitpid()`: Waits for a child process to change state or terminate.
@@ -1012,7 +1123,7 @@ There are various system calls the Kernel supports for differnt type of sub-syst
 - `getpid()` : Returns the PID of the calling process.
 - `kill()` : Sends a signal to a process.
   
-### File and Directory Management 
+### File & Directory Management 
 - `open()` / `openat()`: Opens a file and returns a file descriptor.
 - `read()` / `write()`: Reads data from or writes data to a file descriptor.
 - `close()` : Closes an open file descriptor.
@@ -1025,12 +1136,12 @@ There are various system calls the Kernel supports for differnt type of sub-syst
 - `brk()`: Adjusts the end of the program's data segment (heap).
 - `mprotect()`: Sets access protections on a region of memory.
   
-### Networking and I/O 
+### Networking &  I/O 
 - `socket()` / `connect()` / `accept()`: Creates network endpoints, initiates connections, and accepts incoming connections.
 - `recvfrom()` / `sendto()`: Receives or sends messages on a socket.
 - `epoll_ctl()` / `poll()` / `select()`: Monitors multiple file descriptors for I/O readiness.
   
-### Inter-Process Communication (IPC) and System Info 
+### Inter-Process Communication (IPC) & System Info 
 - `pipe()`: Creates a unidirectional data channel for inter-process communication.
 - `ioctl()`: Performs device-specific input/output operations.
 - `clock_gettime()`: Retrieves current time from a specified clock.
@@ -1047,7 +1158,7 @@ Because glibc is designed to be shared by almost every program on your computer,
 The distro dependent system's library directories such as `/lib/x86_64-linux-gnu/` contains glibc living on the hard drive as `.so` files e.g., `libc.so.6` (alongside related files like `libm.so.6` for math and `libpthread.so.0` for multithreading).
 
 ### Kernel & System Calls
-The Kernel itself does not use system calls to process system calls requests. Instead it uses directly the internal C functions e.g. `kmalloc()`, `vfs_read()`, etc. 
+The Kernel itself does not use system calls to process system calls requests. Instead it uses directly the internal C functions e.g., `kmalloc()`, `vfs_read()`, etc. 
 ________________________________________
 ## Inter-Process Communication
 Inter-process Communication (IPC) is the general concept of processes needing to talk to each other. Communication can be either local where a client process on a machine needs to talk to a server process on the same *local machine* and remote IPC where a client process needs to talk to a server process on a *remote machine*. The latter use case, unsurprisingly, interacts with the next subsystem discussed later: Network Management. 
@@ -1443,27 +1554,30 @@ It has the following sections:
 - [TTY](#tty)
 - [POSIX](#posix)
 - [Shells](#shells)
-- [Bash](#bash)
+- [GUI](#gui)
 ________________________________________
 ## TTY
+
+### History
 In the past the "Teletype writer" or TTY was electromechanical hardware used to interact with a UNIX Kernel. In the 1960s and 1970s, computers such as mainframes and early PDP-11 systems often lacked built-in monitors or video cards. Users interacted with them through physical teletypes—keyboard-and-printer devices (and later CRT "dumb terminals") wired over serial lines or telephone connections. Because such teletypes printed character-by-character and moved paper line-by-line, Unix built its terminal handling around line-buffered text I/O, control characters, and line limits—a legacy that still shapes Unix tools and shells today. Early Unix represented hardware terminals as device files (such as `/dev/tty` or serial ports), establishing a standard way for programs to read input, echo characters, and send output. 
   
+### Present  
 In modern Linux, the TTY subsystem acts as a central *abstraction* for character-oriented terminal I/O, handling line editing, echoing, and job-control signals (like Ctrl+C and Ctrl+Z) across real and virtual endpoints. 
 Linux uses virtual consoles (`/dev/tty1`, `/dev/tty2`, ...) providing *text-mode virtual terminals* drawn by the Kernel/framebuffer rather than physical hardware. Users typically switch between them using Ctrl + Alt + F1 through F6 (or F7 depending on the distribution and display server). 
 In addition, Linux enables "Pseudo-terminals" (`/dev/pts/0` etc.) which are GUI terminal emulators, SSH sessions, multiplexers (tmux, screen) and containers use pseudo-terminals (PTYs)—paired master/slave virtual devices—so shells and terminal apps behave as if attached to a real terminal.
-cc
-In practice, this means that when talking of a terminal or TTY it is effectively a software environment or graphical window that handles text input and output, acting as a bridge between the user and the system. The TTY (Teletypewriter) nomenclature refers to the underlying kernel-level device driver or session file that facilitates this data transport, manages keyboard input signals, and buffers characters. The structure on say a GNOME enabeld Ubuntu kit is then as follows:
+  
+In practice, this means that when talking of a terminal or TTY it is effectively a software environment or graphical window that handles text input and output, acting as a bridge between the user and the system. The TTY (Teletypewriter) nomenclature refers to the underlying Kernel-level device driver or session file that facilitates this data transport, manages keyboard input signals, and buffers characters. The structure on say a GNOME enabled Ubuntu machine is then as follows:
 - Terminal Emulator: e.g., the `Terminal` app in GNOME, draws the window and captures keystrokes. It 'emulates' the old physical devices.
 - Kernel subsystem: PTTY (Pseudo TTY), formats text, handles shortcuts. It is the link between the Terminal Emulator and the shell (`/dev/pts/0`, `/dev/pts/1`, etc)
 - Shell: shell called when starting up the TTY or Pseudo TTY interprets all commands (see next section).
  
 When launching a Terminal software for say GNOME two processes are thus launched:
 1. gnome-terminal-server
-2. bash
+2. a shell
   
 As mentioned there are also Virtual Consoles (Ctrl+Alt+F3 to enter into one and Ctrl+Alt+F2 to exit). This drops into console mode (full screen, no more GNOME). These consoles are attached to `/dev/tty1` - `/dev/tty6`.
   
-More on the pseudo TTY 
+### More on the pseudo TTY 
 The device file `/dev/pts/0` represents a Pseudo TTY. It is the slave end of a pseudo-terminal (PTY)—a virtual character device managed by the Linux kernel that acts as a communication bridge between a terminal program and your shell. A PTY consists of two connected ends:
 1. The PTY Master (`/dev/ptmx`)
     - Held open by the terminal emulator (or sshd daemon if connected via SSH).
@@ -1472,7 +1586,7 @@ The device file `/dev/pts/0` represents a Pseudo TTY. It is the slave end of a p
 	- Held open by the shell e.g., `bash` and any commands run inside it.
 	- Behaves just like an old-school hardware terminal, tricking command-line programs into thinking they are talking to a real physical screen and keyboard.
   
-The Data Flow
+### The Data Flow
 When a command like `ls` is typed in a `bash` shell sessions, data flows through the kernel between these two ends:
 1. Press keys in `terminal` window.
 2. The terminal emulator writes those raw characters to PTY master.
@@ -1481,11 +1595,26 @@ When a command like `ls` is typed in a `bash` shell sessions, data flows through
 5. `bash` writes command output back to `/dev/pts/0` (via file descriptors 1 and 2), which the kernel delivers to the PTY master to be drawn on your screen.
   
 Why it is numbered 0? 
-`/dev/pts` stands for pseudo-terminal slave (mounted via the devpts virtual filesystem). The number 0 is simply an index assigned dynamically by the kernel. If you open a second terminal tab or window, the kernel will create `/dev/pts/1` for that new session.
+`/dev/pts` stands for pseudo-terminal slave (mounted via the `devpts` virtual -thus in memory entirely- filesystem). The number 0 is simply an index assigned dynamically by the kernel. If you open a second terminal tab or window, the Kernel will create `/dev/pts/1` for that new session.
+
+### The prompt
+From a user perspective, when typing in a TTY (pseudo or not) one can see every character being typed often after a specific character that keeps returning, e.g.:
+
+```
+$ _
+```
+
+in which `$` is the prompt and the `_` is the cursor which can be blinking or not. Both can be customised in terms of content (the prompt) and the shape and whether it is blinking or solid e.g.:
+
+```
+user@machine :~/folder $ █
+```
+
+When there is no prompt after having entered a command it means the Kernel is executing a program that is not instantaneous (or which is hanging).
 ________________________________________
 ## POSIX
-POSIX (Portable Operating System Interface) is a family of standards created by the IEEE to ensure software and scripts written for one Unix-like operating system can run on others without needing to be rewritten. This became relevant because during the 1970s and 1980s, competing versions of Unix introduced proprietary features, flags, and system calls. A script or program written for one vendor's Unix machine would frequently break on another. Published in 1988, POSIX established a common "rulebook" of interfaces so developers could write code once and compile or run it across compliant systems.
-POSIX defines how software interacts with the operating system across several core layers:
+POSIX (Portable Operating System Interface) is a family of standards created by the IEEE to ensure software and scripts written for one Unix-like operating system can run on others without needing to be rewritten. This became relevant because during the 1970s and 1980s, competing versions of Unix introduced proprietary features, flags, and system calls. A script or program written for one vendor's Unix machine would frequently break on another. Published in 1988, POSIX established a common "rulebook" of interfaces so developers could write code once and compile or run it across compliant systems. POSIX defines how software interacts with the operating system across several core layers:
+
 - System Calls (C APIs). Standardizes low-level programming functions for file operations (open, read, write), process creation (fork, exec), networking (socket), memory management (mmap), and multi-threading (Pthreads).
 - File Systems & I/O. Enforces the "everything is a file" model, standard file permissions (read, write, execute for owner, group, others), / path separators, and the three standard data streams: stdin (0), stdout (1), and stderr (2).
 - Command-Line Utilities. Defines the required names, flags, and behaviors of core terminal tools like ls, grep, cat, chmod, and awk.
@@ -1493,85 +1622,159 @@ POSIX defines how software interacts with the operating system across several co
 - Regular Expressions. Establishes standard pattern-matching syntax through Basic Regular Expressions (BRE) and Extended Regular Expressions (ERE), see Appendix for more on this.
 ________________________________________
 ## Shells
-A shell is a command-line interpreter program that acts as the bridge between the user and the Kernel. It takes text commands, translates them into instructions the Kernel can execute, and displays the output back to the user. Whereas the TTY is really only the tool enabling typing text and receiving text, the shell makes that ability truly useful. 
+A shell is a command-line interpreter program that acts as the bridge between the user and the Kernel. It takes text-based commands, translates them into instructions the Kernel can execute, and displays the output back to the user. Whereas the TTY is really only the tool enabling typing text and receiving text, a shell makes that ability truly useful. 
 
-There are various types of shells each with their advantages. The one discused in this document is `bash`, the Bourne-Again SHell. It is an improved version of the original Bourne Shell or `sh`.
+There are various shell implementations each with their advantages e.g.`sh`, `tcsh`, `ksh`, `Zsh`. The one discussed in this document is `bash`, the *Bourne-Again SHell*. It is an improved, expanded and free version of the original *Bourne Shell* `sh`. Bash is the default shell in most Linux distros and it is for that reason it gets its own chapter in this book (see next chapter). 
 
-Each User is setup with a default shell as per the file `/etc/passwd`.
 ________________________________________
-## Bash
-`bash` is incredibly rich packed in less then ~2.0 MB footprint. The main function of `bash` is to expand commands to create larger expressions. Not only can the shell interpret (expanded) commands, it is also a programming language, mosten often used in system maintenance. 
-  
-The manual page of `bash` that comes with any standard Linux distribution is detailed, but also difficult to read due to its generic character. Another source of documentation, still quite the same is <https://www.gnu.org/software/bash/manual/bash.html>. Below wording is partially from that document, features that are not often used have been omitted.
-  
-### Definitions
-Worth mentioning are `metacharacters` (separates words and is one of `space`, `tab`, `newline`, `|`, `&`, `;`, `(`, `)`, `<`, or `>`), `words` (sequence of characters treated as a unit), `operators` which are either `control operators` (`newline`, `(`, `)`, `||`, `&&`, `&`, `;`, `;;`, `;&`, `;;&`, `|` or `|&`) or `redirection operators` (explained further below).
-  
-### Syntax
-In order, `bash` does the following:
-1. Read input from:
-    - File (see Shell Scripts), 
-    - String supplied as an argument to the -c invocation option 
-    - Terminal
-2. Break input into words and operators, ignoring comments (see Comments), obeying quoting rules (see Quoting). The resulting tokens are separated by metacharacters. This step also performs alias expansion (see Aliases).
-3. Parse tokens into simple and compound commands (see Shell Commands).
-4. Perform shell expansions (see Shell Expansions), breaking the expanded tokens into lists of filenames (see Filename Expansion) and commands and arguments.
-5. Perform redirections (see Redirections) and removes the redirection operators and their operands from the argument list.
-6. Executes the command (see Executing Commands)
-7. Optionally waits for the command to complete and collects its exit status (see Exit Status).
-  
-In the above, specific variables can determine how input or output is treated (see Environment Variables). Input often requires to find or match some expression e.g., find all words that contain "cop" which should match "cop", "copilot", "copper", etc. Such matching instructions are called regular expressions. They are embedded within in `bash` and its theory is dealt with in the Appendix.
+## GUI
+The *Graphical User Interface* or GUI (pronounced *gooey*) is what most people nowadays expect when using a computer. Most GUIs are built around four core components known under the acronym *WIMP*:
+- Windows: rectangular boxes displayed on a users screen. Each box displays a (running) program.
+- Icons: pictures representing key objects of computer interaction: folders, files, shortcuts, actions, etc.
+- Menus: options available to a user for a given program, most often available at the top of a window, or by right-clicking on an icon. The menus are contextual in that they display different options for different programs or objects. 
+- Pointer: an on screen cursor (often an arrow or hand icon) controlled by a mouse, a trackpad, or a finger on a touch screen.
 
-@@@ Variable Expansion comes in where?
+GUIs represent an easy way for users to organise their work on a computer.
+
+Even a shell (see above), it is often displayed in a window in a windows based layout. 
+
+<div style="break-after: page;"></div>
+
+*********************************************
+# BASH
+
+The Bash shell is incredibly rich yet packed in less then a 2.0 MB footprint. The main function of `bash` is to expand commands to create larger expressions. Not only can the shell interpret (expanded) commands, it is also a programming language, most often used in system maintenance. The importance of `bash` cannot be overstated: it is the most used shell on any Linux operated system in the world. Not only is it used as the default shell to interact with a Linux computer, it is also the most used programming language by system administrators on any Unix based distributions (not just Linux-based). Even if Python is used for a great many tasks, when it comes to system administration, using a tool-set natively built for that very purpose makes sense.
   
-### Comments
-Any line in a non-interative `bash` session starting with the character '#' is deemed a comment and ignored for processing. Unlike C-programming there is no notion of block quote characters: every line meant as a comment needs to be preceded with '#'.
+The manual page of `bash` that comes with any standard Linux distribution is very detailed, but also difficult to read. Another, more easy to read source of documentation is <https://www.gnu.org/software/bash/manual/bash.html>. Below structure and wording is partially from that well structured document. Features not often used have been omitted and the overall content has been condensed where possible. Details and examples where deemed relevant are in the [Appendix](#appendix). Below text is accurate as of `bash` version 5 and higher.
   
-### Quoting
-Quoting is possibly the most often mis-understood and thus mis-used topic in `bash`. Quoting removes special meaning of characters. There are four quoting mechanisms used by `bash`:
-- Escape character (`\`): preserve the literal meaning of the character that follows except newline `\n`.
-- Single quote `'` and `'`, preserves the literal value of *each* character within the quotes. A single quote may not occur between single quotes, even when preceded by a backslash.
-- Double quote `"` and `"`,  preserves the literal value of all characters within, except `$`, `'` (single quote), `\`, `$` and `` ` `` retain special meaning (see Shell Expansions). The backslash retains its special meaning only when followed by: `$`, `` ` ``, `"`, `\`, or `newline`. Within double quotes, backslashes that are followed by one of these characters are removed. Backslashes preceding characters without a special meaning are left unmodified. A double quote may be quoted within double quotes by preceding it with a backslash.
-- ANSI-C quoting: a character sequence of the form $'`string`' with `string` being a special backslash escapted sequence. Mostly used for `\a` (alert bell),`\b` (backspace). Often used in combination with `echo` builtin (see Linux Admin for examples). 
+This chapter has the following sections:
+- [Definitions](#definitions)
+- [Syntax](#syntax)
+- [Comments](#comments)
+- [Quoting](#quoting)
+- [Aliases](#aliases)
+- [Shell Commands](#shell-commands)
+- [Shell Functions](#shell-functions)
+- [Shell Parameters](#shell-parameters)
+- [Shell Expansion](#shell-expansion)
+- [Redirecting](#redirecting)
+- [Executing Commands](#executing-commands)
+- [Exit Status](#exit-status)
+- [Environment Variables](#environment-variables)
+- [Job Control](#job-control)
+- [Shell Scripts](#shell-scripts)
+- [Shell Builtins](#shell-builtins)
+________________________________________
+## Definitions
+The following definitions are re-used throughout this chapter:
+- `blank` : a `space` or `tab`
+- `metacharacter` : separates words, any one of `space`, `tab`, `newline`, `|`, `&`, `;`, `(`, `)`, `<`, or `>`
+- `name` : a `word` consisting of letters, numbers and/or underscores and which begins either with a letter or underscore (but not a number!).
+- `newline` : an 'invisible' character in that it is a carrier return to the next lin, it is the character that occurs when typing the 'Enter' or 'Return' key on a keyboard. 
+- `operators` : either 
+    - `control operators` :`newline`, `(`, `)`, `||`, `&&`, `&`, `;`, `;;`, `;&`, `;;&`, `|` or `|&` 
+    - `redirection operators` :explained further below. 
+- `process group` : a collection of related process each having the same process group ID
+- `token`: sequence of characters treated as a single unit, either a `word` or an `operator`
+- `variable` : a named storage location in memory which can hold data (through *assignment* of a value like `1` or `"This is a message"`) and of which the current value can be used by the shell. The definition is the same as the one used in programming languages.
+- `word` : sequence of characters treated as a unit
+________________________________________
+## Syntax
+This section sets out the logic bash follows when it does what it is supposed to do. It is essential in the further reading of the this entire chapter. 
+1. Read input from:
+    - File, see [Shell Scripts](#shell-scripts) 
+    - String supplied as an argument to the `-c` invocation option 
+    - Terminal i.e. from a user typing things
+2. Break input into `words` and `operators`, ignoring comments (see [Comments](#comments)), obeying quoting rules (see [Quoting](#quoting)). The resulting `tokens` are separated by `metacharacters`. This step also performs alias expansion (see [Aliases](#aliases)). Note that breaking input down requires the correct use of the `space` character, see [A. To Space or Not to Space](#a-to-space-or-not-to-space) in the Appendix.
+3. Parse the `tokens` into simple and compound commands (see [Shell Commands](#shell-commands)).
+4. Perform expansion (see [Shell Expansion](#shell-expansion)) breaking expanded tokens into lists of commands, arguments and filenames.
+5. Perform redirections (see [Redirection](#redirection)) and removes redirection operators and their operands from the argument list.
+6. Executes the command (see [Executing Commands](#executing-commands))
+7. Optionally waits for the command to complete and collects its exit status (see [Exit Status](#exit-status)).
+  
+In the above, `bash` specific variables can determine how input or output is treated (see [Environment Variables](#environment-variables) and these variables are part of Shell Expansion. Similarly, certain shell options (akin to "toggles") switch certain features on or off, see also the `shopt` builtin in [Shell Builtins](#shell-builtins).
+________________________________________
+## Comments
+Any line or part of a line in a non-interative `bash` session starting with the character `#` upto the next `newline` a.k.a. the "Enter" key is deemed a comment and ignored for processing. Unlike C-programming there is no notion of block quote characters: every line meant as a comment needs to be preceded with `#`. Below three examples of a comment:
+
+```
+# This is a comment
+# Still a comment .. this time with $(special) characters 
+echo "Hello"  # This will print "Hello" to your screen
+```
+________________________________________
+## Quoting
+*Quoting* is possibly the most often mis-understood and mis-used topic in `bash`. Quoting *removes* special meaning of characters. There are four quoting mechanisms in `bash`:
+- *Escape character* (`\`): preserve the literal meaning of the character that follows except `newline`. If a `\newline` combination appears, and the backslash itself is not quoted, then the combination is treated as a line continuation (that is, it is removed from the input stream and effectively ignored) this helps splitting long commands over several lines.
+- *Single quote* using a pair of `'`: preserves the literal value of *each* character within the single quotes. A single quote may not occur between single quotes, *not even when preceded by a backslash*.
+- *Double quote* using a pair of `"` : preserves the literal value of all characters within the doubel quotes, *except*: `$`, `'` (single quote), `\`, `$` and backtick `` ` `` retain special meaning (see Shell Expansions). The backslash `\` retains its special meaning only when followed by: `$`, `` ` ``, `"`, `\`, or `newline`. Within double quotes, backslashes followed by one of these characters are removed. Backslashes preceding characters without a special meaning are left unmodified. A double quote may be quoted within double quotes by preceding it with a backslash.
+- *ANSI-C quoting*: a character sequence of the form $'`string`' with `string` being a special backslash escapted sequence. Mostly used for `\a` (alert bell),`\b` (backspace). Often used in combination with `echo` builtin (see Linux Admin). 
 - Locate-specific translation (refer to the above URL for details, it is not often used)
 
-### Aliases
-@@@
-
-### Shell Commands
-Shell commands are composed of simple commands combined through pipelines in which output of one command becomes the input of the next command, or combined through loop constructs. 
+The Appendix contains examples of quoting that will re-iterate and clarify the above, see [A. Quoting Examples](#a-quoting-examples).
+________________________________________
+## Aliases
+An alias is what one suspects: it is a different name for something else. In `bash` it is most often used to create short names for longer commands (including positional parameters, see [Positional Parameters](#positional-parameters)). Aliases are created with the built-in `alias` command in the format `alias name=command` e.g., `alias ll=ls -alF`. Aliases are most often defined in the `.bashrc` file, see [Linux Admin](./Linux-Admin.md).
+________________________________________
+## Shell Commands
+A shell commands is any command, or a group of commands in which the output of one command becomes the input of the next command, or where commands combined through loop constructs. The grouping of commands into *compound commands* is done in various ways. Before we go there, we need to understand *reserved words*.
   
-#### Reserved words 
-There are words with special meaning to `bash`. Some of them are often used combined (indicated with a '+' in the followng list: `if` + `then` + `elif` + `else` + `fi`, `time`, `while` + `do` + `done`, `for` (also combined with `do` and `done`) + `in`, `until` (also combined with `do` and `done`),`case` + `esac`, `coproc`, `select`, `function` `{`, `}`, `[[`, `]]` and `!`.
+### Reserved words 
+There are words with special meaning to `bash`. They are parsed by the the shell's syntax rules. Some of them are often used combined (indicated with a '+' in the followng list): 
+- `if` + `then` + `elif` + `else` + `fi`, 
+- `function`
+- `time` 
+- `while` + `do` + `done` 
+- `for` + `in` + also combined with `do` and `done`
+- `until` + also combined with `do` and `done`
+- `case` + `esac` 
+- `coproc` 
+- `select` 
+- `function` 
+- `{` + `}`
+- `[[` + `]]`
+- `!`
 
-Reserved words are used to begin and end compound commands (see below). Reserved words are not to be confused with builtin commands, see Builtin Commands.
+Reserved words are used to *begin and end* pipelines and compounds commands (explained below). They should not be confused with *builtin commands*, see [Shell Builtins](#shell-builtins).
 
-#### Simple Commands  
-A command is of the form:
+### Simple Commands  
+A simple command is of the form:
 ```
 command arguments
 ```
-in which arguments can be options like '-a' (single character options) or '--help' (word options), arguments to the options and paths + filenames, see Positional Parameters.
+in which arguments can be *options* like `-a` (single character options) or `--help` (*word options* a.k.a. *long options*), *arguments* to those options and *paths & filenames*, see also [Positional Parameters](#positional-parameters). These arguments, options to those arguments, paths and filenames can have special characters that may require Quoting (see above).
 
-#### Pipeline 
-A pipeline is the basis of complex commands and looks like this (each block in '[' and ']' being optional):
+Example (more detail in [Linux Admin](./Linux-Admin.md): 
+```
+$ rsync -avz --delete --exclude="*.tmp" --bwlimit=5000 ~/docs/ /mnt/backup/
+```
+
+### Pipeline 
+A pipeline is the basis of compound commands. It uses the pipe-character `|` (the vertical line above the `\` character on USA keyboards) hence the name. The general idea of a pipeline is that the output of one commands is the input of the next command. The generic form of a pipeline is as follows (each block in `[` and `]` is optional):
 
 ```
 [time [-p]] [!] command1 [| or |& command2 ] ...
 ```
 in which:
-- `time` : shell builtin command in to print stats on elapsed time for anything that follows. The format of it is determiened bythe `TIMEFORMAT` variable (see Environment Variables) 
+- `time` : shell reserved word (see above) to print stats on elapsed time for anything that follows it. The format of it is determined by the `TIMEFORMAT` variable (see [Environment Variables](#environment-variables)). 
+- `!` : changes exit status of the entire pipeline: if the exit status is `0` it becomes `1` and vice versa
 - `-p` : formatting in POSIX format
 - `|` : pipe only command1's `stdout` to command2 
 - `|&` : pipe both `stdout` and `stderr` to command2 (shorthand for `2>&1`)
   
-IMPORTANT: each commmand in a pipeline is executed in its own *subshell* acting as a separate process with their own PID and exit status. The exit status of the entire pipeline is the exit status of the last command in the pipeline.
+NB: each commmand in a pipeline is executed in its own *subshell* acting as a separate process with their own PID and exit status. The exit status of the entire pipeline is the exit status of the last command in the pipeline, even if the commands prior to it failed, the last command can give success, see also [Exit Status](#exit-status).
 
-#### List of Commands
-A `list` is a sequence of one or more pipelines separated by one of the *control operators* `;`, `&`, `&&`, or `||`, and optionally terminated by one of `;`, `&`, or a `newline`. 
-If a command is terminated by `&`, the shell executes the command asynchronously in a subshell. This is known as *executing the command in the background*. The shell does not wait for the command to finish, and the return status is 0 (true). When job control is not active (see Job Control), the standard input for asynchronous commands, in the absence of any explicit redirections, is redirected from `/dev/null`.
-Commands separated by a `;` are executed sequentially; the shell waits for each command to terminate in turn. The return status is the exit status of the last command executed.
-AND (`&&`) and OR  (`||`) lists are executed with left associativity (from left to right) .
+Not all commands take input or generate output. For example `echo "Hello"` does not take input, and `sleep 5` does not generate output i.e. it sends 0 bytes.
+
+``` 
+sleep 5 | echo "Hello"
+```
+This will print "Hello" to `stdout` immediately (`echo` does not take `stdin` input). The `sleep 5` command will still sleep the full 5 seconds. Only when that completes will the `bash` prompt return to the user. 
+
+### List of Commands
+A `list` is a sequence of one or more pipelines separated by one of the *control operators* `;`, `&`, `&&`, or `||`, and optionally terminated by one of `;`, `&`, or `newline`. 
+If a command is terminated by `&`, the shell executes the command asynchronously in a subshell. This is known as *executing the command in the background*. The shell does not wait for the command to finish, and the return status is 0 (true). When job control is not active (see [Job Control](#job-control)), the standard input for asynchronous commands in the absence of any explicit redirections, is redirected from `/dev/null`.
+Commands separated by `;` are executed sequentially; the shell waits for each command to terminate in turn. The return status is the exit status of the last command executed. The AND (`&&`) and OR  (`||`) lists are executed with left associativity (from left to right).
 An AND list has the form:
 ```
 command1 && command2
@@ -1584,46 +1787,53 @@ command1 || command2
 ```
 command2 is executed if, and only if, command1 returns an exit status != 0 (failure).
 
-The return status of AND and OR lists is the exit status of the last command executed in the list. Note: `&&` and `||` have equal precedence, followed by `;` and `&`, which have equal precedence. See also Grouping Commands.
+The return status of AND and OR lists is the exit status of the last command executed in the list. Note: `&&` and `||` have equal precedence, followed by `;` and `&`, which have equal precedence, see Grouping Commands below.
 
-#### Compound Commands
+### Compound Commands
 Compound commands are shell programming constructs. Each construct begins with a reserved word or control operator and is terminated by a corresponding reserved word or operator. Any redirections (see Redirections) associated with a compound command apply to all commands within that compound command unless explicitly overridden.
-In most cases a list of commands in a compound command’s description may be separated from the rest of the command by one or more newlines, and may be followed by a newline in place of a semicolon. Bash provides looping constructs, conditional commands, and mechanisms to group commands and execute them as a unit.
+In most cases a list of commands in a compound command’s description may be separated from the rest of the command by one or more newlines, and may be followed by a newline in place of a semicolon. Bash provides *looping constructs*, *conditional constructs*, and mechanisms to *group commands* and execute them as a unit. In below constructs the use of the word *command* can also be read as *compound command*.
 
-##### Looping Constructs
-There are three looping constructs as follows (note that in below contructs `;` maybe replaced with a `newline`.
+#### Looping Constructs
+A looping construcst executes commands from beginning of the loop to the end and back to beginning until some condition is evaluated true or false. There are three looping constructs colloquially referred to as `until` loop, `while` loop and `for` loop. 
+In below looping construcs forms the `;` maybe replaced with a `newline`.
+
 ```
 until test-commands; do consequent-commands; done
 
 ```
 in which:
-- test-commands: one or more constructs that have an exit status of zero (0) or not-zero (>0).
-- consequent-commands: one or more pipelines to be done *until* test-command is `false`.
+- test-commands: a.k.a. conditions, a construct that has exit status of zero (0) or not-zero (>0).
+- consequent-commands: one or more commands to be done *until* test-command is `false`.
+
 ```
 while test-commands; do consequent-commands; done
 
 ```
 in which:
-- test-commands: one or more constructs that have an exit status of zero (0) or not-zero (>0).
-- consequent-commands: one or more pipelines to be done *while* test-command is `true`.
+- test-commands: a.k.a. conditions, a construct that has exit status of zero (0) or not-zero (>0).
+- consequent-commands: one or more commands to be done *while* test-command is `true`.
+
+NB: the `while` loop (runs as while the condition *is* true) is the logical opposite of an `until` loop (runs until a condition *becomes* true). 
+
 ```
 for name [  [in *words* ...]  ; ]  do commands; done
 
 ```
 in which:
-- words: expanded (see Shell Expansion) and then execute commands for each word in the resultant list. If in *words* is not present, for will execute commands for each positional parameter set in `"$@"`.
-- commands: one or more pipelines to be done
+- words: expand (see [Shell Expansion](#shell-expansion)) and then execute commands for each word in the resultant list. If `[in *words*]` is not present, for will execute commands for each positional parameter set in `"$@"`.
+- commands: one or more commands or pipelines to be done.
 
-There is a C-like alternative form of `for` loops:
+NB: there is a C programming language-like alternative form of `for` loops:
 ```
 for (( expr1 ; expr2 ; expr3 )) [;]  do commands; done
 ```
 for arithmetic expansion.
 
-In all three loop constructs the shell builtins `break` and `continue` can be used to control loop execution. 
+In all three loop constructs the shell builtins `break` (exit loop prematurely) and `continue` (skip remaining commands and start a new iteration) can be used to control loop execution. 
 
-##### Conditional Constructs
-Conditional construcs execure only of a condition has been met (`true`). They are used extensively in shell scripts. The following constructs exist with the parts in [ and ] being optional:
+#### Conditional Constructs
+Conditional constructs execute commands only of a condition has been met (`true`). They are used extensively in shell scripts. The following conditional constructs exist with the parts between  `[` and `]` being optional:
+
 ```
 if test-commands; then
   consequent-commands;
@@ -1634,7 +1844,7 @@ fi
 ```
 in which:
 - test-commands: one or more constructs that have an exit status of zero (0) or not-zero (>0).
-- consequent-commands: one or more pipelines to be done if test-command is `true`.
+- consequent-commands: one or more commands to be done if test-command is `true`.
 - more-test-commands: same as test-commands
 - consequent-commands: same as consequent commands, but for more-test-commands.
 - alternate-commands: commands to be executed if none of the (more-)test-commands exit status is zero (0).
@@ -1645,14 +1855,17 @@ case word in
     [ [(] pattern [| pattern]...) command-list ;;]...
 esac
 ```
-@@@
 
-The `select` construct allows printing a selection menu to the user, the choices of which will be processed. 
+The `case` construct will execute command-list corresponding to the first `pattern` that matches `word`, see [Pattern Matching](#pattern-matching).
+    
+The `select` construct allows printing a selection menu to the user, the choices of which will be processed (this is an interactive conditional construct). 
 ```
 select name [in words ...]; do commands; done
 ```
-@@@
-The arithmetic expression 
+
+The `select` statement is often used with the `case` construct. 
+
+The arithmetic expression:
 ``` 
 (( expression)) 
 ```
@@ -1678,13 +1891,14 @@ The expression may be combined with other expressions:
 - expression1 && expression2 : logical AND, returns zero if both expressions are 0
 - - expression1 || expression2 : logical OR, returns zero if either or both expressions are 0
 
-##### Grouping Commands
+#### Grouping Commands
 There are two ways to treat lists (see List of Commands) such that they are deemed a single unit: 
-- `( list )` : execute the list in a subshell. NB: variable assignment does not remain after completion of the subshell. The `space` around list is not required.
+- `( list )` : execute the list in a subshell. NB: variable assignment does not remain after completion of the subshell. The `space`s around list are not required.
 - `{ list; }` : execute the list in the current shell. NB: the `;` is required.  The `space` around list *is* also required (curly braces are reserved words).
 The exit status of both constructs is the exit status of the list and redirections may be applied to the entire command list e.g., output of all commands in the list can be redirected to a single stream!
 
-### Shell Functions
+________________________________________
+## Shell Functions
 Shell functions allow grouping commands such that they can be used for later execution. Shell functions are executed in current shell context. They effectively serve as custom built commands. They are declared as follows:
 ``` 
 fname() compound-command [redirections]
@@ -1695,51 +1909,192 @@ function fname [()] compound-command [redirections]
 ```
 The compound-command an be any of the earlier mentioned Grouping Commands but *in practice* it is any `list` using curly brackets `{...}` which require `spaces` (or `newline`) before and after. The `list` itself must finish with `&`, `;` or `newline`. 
 
-The arguments to a function become its positional parameters, see Positional Parameters.
+The arguments to a function become its positional parameters, see [Positional Parameters](#positional-parameters).
 
-### Shell Parameters
-@@@
+A function will return an exit value to the calling command. That value is either set explicitly in the function using the builtin `return` e.g., `return 0` or it is simply the exit value of the last command in the function.
+
+Functions can be elaborate. They can also establish local variables using the built in `local` e.g., `local count=0`. Even if `count` is used in another function or the main program the values remain independent.
+________________________________________
+## Shell Parameters
+In `bash` a parameter is an entity that stores a value. A parameter can be a `name`, a number or a special character. A `variable` is a parameter denoted by a `name`. A parameter is set if it has been *assigned* a value. Variable Assignment is done as follows:
+
+```
+name=[value]
+```
+in which:
+- [value] is actually optional(!) i.e. `name=` means name has been assigned the null string.
+
+Assignment statement like above may also appear as *arguments* to certain builtin commands: `alias`, `declare` `typeset`, `export`, `readonly`, and `local`. See [Shell Builtins](#shell-builtins) for more info. 
+
+Once a parameter has been set, the only way to *unset* it is to use the `unset` builtin command. A parameter's value can be read or *referenced* as many times until the parameter is unset. To reference the value of a parameter use the `$` sign:
+
+```
+$name
+```
+
+which is equivalent to:
+```
+"${name}"
+```
+
+This latter format helps with two tricky aspects of the content of name:
+- Spaces: if `name` contains spaces e.g., `name="First     Last"` then 
+    - `echo "$name"` prints `First     Last` whereas 
+    - `echo $name` prints `First Last` (`bash` cleans up multiple spaces)
+- Concatenation: if `name` needs to be combined with other text or variables.
+    -`file="annual report"` then `echo "${file} 2025.pdf"` prints `annual report 2025.pdf`
+
+Recommended use is thus simply: `"${name}"`.
+
+If the parameter is not a `readonly` parameter, nor a special parameter (see below) it can be assigned new values many times if needed. 
 
 ### Positional Parameters
-@@@
+A *Positional Parameter* is a parameter denoted by one or more digits (other than `0`). They are assigned from the shell's arguments when invoked and can be re-assigned using the set builtin command. Positional parameters can be denotes as `$N` (for digits from 1-9) or more generally `${N}` to denote any digit >=1. It is not allowed to assign to positional parameters. Instead, the `set` and `shift` builtins are used to set and unset them. 
+Positional parameters can be parsed to `bash` scripts and bash functions.
+
 ### Special Parameters
+The shells recognises certain parameters as special and they can only be referenced from, not assigned to. The following are special parameters:
 
-### Shell Expansion
+|parameter|meaning|
+|:---|:---|
+|* | `$*`expands to all positional parameters starting from 1. If not within double quotes, each positional parameter expands to a separate word and those words are subject to further word splitting and filename expansion. When the expansion occurs within double quotes `"`, it expands to a *single word* with the value of each parameter separated by the first character of the IFS variable (in general the `space` in which case `"$*"` is equivalent to `"$1 $2 …"`. If IFS is null, the parameters are joined without intervening separators.| 
+|@ |`$@` expands to all positional parameters, starting from 1. If not within double quotes  this expands each positional parameter to a separate word and these words are subject to word splitting. In contexts where word splitting is not performed, such as the value portion of an assignment statement, this expands to a single word with each positional parameter separated by a space. When the expansion occurs within double quotes, and word splitting is performed, each parameter expands to a separate word. That is, `"$@"` is equivalent to `"$1" "$2" …`. If the double-quoted expansion occurs within a word, the expansion of the first parameter is joined with the expansion of the beginning part of the original word, and the expansion of the last parameter is joined with the expansion of the last part of the original word. When there are no positional parameters, "$@" and $@ expand to nothing i.e., they are removed). <br>NB: in practice: use `"$@"`|
+|# |`$#` expands to the total number of positional parameters|
+|? |`$?` expands to the exit status of the most recent executed command|
+|- |`$-` (hyphen) Expands to the current option flags as specified upon invocation, by the set builtin command, or those set by the shell itself (such as the -i option).|
+|$ |`$$` expands to the process ID of the shell. In a subshell, it expands to the process ID of the invoking shell, not the subshell.|
+|! |`$!` expands to the process ID of the job most recently placed into the background, whether executed as an asynchronous command or using the `bg` builtin.|
+|0 |`$0` expands to the name of the shell or shell script. This is set at shell initialization. If Bash is invoked with a file of commands (see [Shell Scripts](#shell-scripts)), `$0` is set to the name of that file. If Bash is started with the `-c` option, then `$0` is set to the first argument after the string to be executed, if one is present. Otherwise, it is set to the filename used to invoke Bash, as given by argument zero.|
+
+________________________________________
+## Shell Expansion
+*Shell expansion* is probably the second most confusing topic after quoting (see [Quoting](#quoting). Yet, it is also the most interesting feature of what `bash` does. The expansion consists of replacing content of `tokens` from the previous step (see [Syntax](#syntax)) with new `tokens` based on certain rules. There are several types of shell expansions and they are performed in the following order (which can lead to confusion) until there is nothing left to expand: 
+
+1. Brace expansion : `{a,b}`
+2. Tilde expansion : `~` 
+3. Shell Parameter expansion : `$var`
+4. Arithmetic expansion : `$((1 + 1))`
+5. Command substitution : `$(ls)`
+6. Word splitting : splitting unquoted results by `$IFS`
+7. Pathname expansion : *globbing* like *.txt
+8. Quote Removal
+
+These expansions will now further be expanded upon (there are more arcane details to these expansions which can be found in the document  <https://www.gnu.org/software/bash/manual/bash.html>. Below examples use the command `echo` which just displays the result of whatever it follows i.e., `echo "myself"` will print to the screen `myself` (without the quotes, due to quote removal, in the 
+
+### Brace Expansion
+Brace expansion is a mechanism to generate arbitrary strings sharing a common prefix and suffix, either of which can be empty. It is similar to filename expansion (see below), except that filenames generated need not exist. Example:
+```
+echo c{a,u,i,o}t   
+cat cut cit cot
+```
+Note the lack of `space` before and after the ','. If a `space` is needed it needs to be escaped with `\`:
+```
+echo c{a\ a,u,i,o}t   
+ca at cut cit cot
+```
+
+Brace expansion comes before any other expansion:
+```
+echo c{a,u,i,$(echo o)}t
+cat cut cit cot
+```
+So why did the `$(echo 0)` still end up being evaluated to `cot`? Because the first step, *brace expansion*, yielded `ca at cut cit c$(echo o)t`. And this was then subsequently expanded through *command substitution* (see below) which gave the final result:
+
+### Tilde Expansion
+This expansions has many possible uses, but the one most likely to be used to expand to the home directory environment variable `HOME` of the current user. The result of the expansion behaves as if the tilde was quoted. If the current home directory of a user running a command is `/home/john` then:
+```
+echo ~
+/home/john
+```
+
+Alternatively, it may be used to expand the home directory of another user. Assume the home directory of Jane is `/home/jane`:
+```
+echo ~jane
+/home/john
+```
+
+If no home directory exists then the result of the expansion is the tilde is left unchanged:
+```
+echo ~systemd
+~systemd
+```
+
+### Shell Parameter Expansion
+
+### Command Substitution
+
+### Artihmetic Expansion
+
+### Word Splitting
+
+### Filename Expansion
+
+#### Pattern Matching
 @@@
 
-### File Expansion
+@@@ discuss `shopt -s nocasematch` use case
+Input often requires to find or match some expression e.g., "find all words containing 'cop'" which should match 'cop', 'copilot', 'copper', etc. Such matching instructions are called *regular expressions*. They are embedded within `bash` and its theory is dealt with in Appendix [A. Regular Expressions](#a-regular-expressions).
 @@@
 
-### Redirecting
+### Quote Removal
+
+
+________________________________________
+## Redirecting
 Refer here to the redirecting mentioned earlier in the Kernel Description under IPC.
 
-### Executing Commands
+________________________________________
+## Executing Commands
 @@@
+subshell
 
-### Exit Status
+________________________________________
+## Exit Status
+An exit status is the value returned by a command or shell function to its caller i.e., the program that initiated the command. 
+
+@@@ pipeline
+@@@ grouped commands
+
+________________________________________
+## Environment Variables
 @@@
+Refer also to the appendix for a list of the most commonly used environment variables ([A. Environment Variables](#a-environment-variables).
 
-### Environment Variables
+@@@ Prompt variables
+• PS1. The primary prompt displayed before every command.
+• PS2. The secondary prompt (usually > ) shown when a command spans multiple lines or needs more input.
+• PS0. Displayed immediately after you submit a command, right before any output appears.
+• PS3. Used for interactive menus generated by Bash's select command.
+• PS4. Displayed during script debugging (set -x) to show execution steps.
+________________________________________
+## Job Control
+A job is a set of processes comprising a pipeline, and any processes descended from it, that are all in the same process group. Job control is then the mechanism by which users can selectively stop (suspend) and restart (resume) execution of jobs.
+
+`fg` 
+`bg`
+________________________________________
+## Shell Scripts
 @@@
-
-### Job Control
-
-
-### Shell Scripts
+________________________________________
+## Shell Builtins
 @@@
-### SHell Builtins
-@@@
+alias
+bg
 declare
 declare -n
 echo
 exec
 export
 eval
+fg
+local
 readonly
 return
 set
+shift
+shopt -s (set or enable) -u (unset or disable), -q (check if an option is set (0) or unset (1) used in scripts
 trap
-typeset
+typesetShell
 unset
 @@@
 
@@ -1750,7 +2105,8 @@ unset
 # SYSTEM UTILITIES
 System utilities refers to the total of User space software (applications) used to maintain and investigate a (poorly) working Linux setup. It assumes the person using it has a basic understanding of the previous sections. Often these are also referred to as System Admin Utilities or Sysadmin Utils or Sysadmin Tools, but that is not entirely correct, as the Utils include basic commands as well. 
   
-While there is no single universal standard, industry certifications (such as RHCSA, CompTIA Linux+, and LPIC) and sysadmin documentation generally organize Linux administration tools into ten core functional domains as follows:
+While there is no single universal standard, industry certifications (such as RHCSA, CompTIA Linux+, and LPIC) and sysadmin documentation generally organize Linux administration tools into ten core functional domains plus an additional and initial documentation domain as follows:
+- [Help & Documentation](#help--documentation)
 - [System & Service Management](#system--service-management)
 - [Process & Performance Monitoring](#process--performance-monitoring)
 - [Storage, Disk & File System Management](#storage-disk--file-system-management)
@@ -1762,7 +2118,17 @@ While there is no single universal standard, industry certifications (such as RH
 - [Logging & Troubleshooting](#logging--troubleshooting)
 - [Automation, Containers & Infrastructure as Code](#automation-containers--infrastructure-as-code)
 
-The following sections provide only a high level overview of the type of functions that a sysadmin (and also basic users) have access to. Details including configuration and examples for each are provided in the accompagnying note [Linux Admin](./Linux-Admin.md).
+The following sections provide only a high level overview of the type of functions that a sysadmin (and also basic users) have access to. Details including configuration and examples for each are provided in the accompagnying book [Linux Admin](./Linux-Admin.md).
+________________________________________
+## Help & Documentation
+
+### Manual Pages
+
+### Help Commands
+
+### Online-documentation
+
+
 ________________________________________
 ## System & Service Management
 These tools handle system initialization, background daemons, kernel parameters, and scheduled tasks.
@@ -1871,7 +2237,6 @@ To overcome the fact that one distro cannot handle packages from another distro,
 snap
 @@@
 
-
 ### apt Basics
 The package manager apt is a fully fledged software installation and removal program. It has progress bars, automatic verbose output etc. 
 - repo locations:  /etc/apt/sources.list 
@@ -1909,7 +2274,7 @@ ufw, firewall-cmd (firewalld), iptables, nftables, Shorewall.
 SELinux (getenforce, semanage, restorecon), AppArmor, fail2ban, sbctl.
 
 ### Scanning & Cryptography
-Nmap, openssl, gpg, ssh-keygen, lynis, age.
+nmap, openssl, gpg, ssh-keygen, lynis, age.
 ________________________________________
 ## Logging & Troubleshooting
 Centralizes system events, application output, and audit trails for root-cause analysis.
@@ -1932,6 +2297,7 @@ Ansible, Puppet, Chef, SaltStack, Terraform.
 ### Containers & Virtualization
 docker, podman, kubectl, virsh (KVM/QEMU), VirtualBox.
 
+
 <div style="break-after: page;"></div>
 
 *********************************************
@@ -1947,19 +2313,49 @@ The top layer where day-to-day user tasks and graphical or server-side software 
 
 . System calls (open, write, read, close but also socket(), connect(), poll(),  they are entry points implemented by the kernel
 
-The above mentioned library has functions thst are not system calls!
+The above mentioned library has functions that are not system calls!
 Typically glibc
 
 
-Server calls
+<div style="break-after: page;"></div>
+
+
+*********************************************
+# BIBLIOGRAPHY
+
+The content of this books has come from many different sources. Much of it is research on the www as one off on specifc items, e.g., "what name is used for the memory management in Linux Kernel". Answer: "It is literally called Memory Management". Such queries have no source mentioned. Below the list of books and websites used to build this book in addition to own experience.
+
+________________________________________
+## Books
+Arpaci-Dusseau, R. H., Arpaci-Dusseau, A. C. (2023). Operating Systems: Three Easy Pieces - v 1.10. <https://pages.cs.wisc.edu/~remzi/OSTEP/>
+
+Loosemore, S., Stallmann, R. M., McGrath, R., Oram, A., Drepper, U. (2020). The GNU C Library Reference Manual - for version 2.31. <https://www.sourceware.org/glibc/manual/2.31/pdf/libc.pdf>
+
+Nemeth, E., Snyder, G., Hein, T. R., Whaley, B., & Mackin, D. (2017). UNIX and Linux system administration handbook (5th ed.). Addison-Wesley Professional.
+
+Petzold, C. (2022). Code: The hidden language of computer hardware and software (2nd ed.). Microsoft Press.
+
+Ramey, C., & Fox, B. (2025). Bash reference manual (Edition 5.3). Free Software Foundation. <https://www.gnu.org/software/bash/manual/>
+
+Ward, B. (2021). How Linux works: What every superuser should know (3rd ed.). No Starch Press.
+________________________________________
+## Websites
+In addition to books, the following forums have provided a lot of ad-hoc information. 
+<br>
+
+The sysadmin reddit: <https://www.reddit.com/r/sysadmin/>
+
+Stackoverflow: <https://stackoverflow.com/>
+
 
 <div style="break-after: page;"></div>
 
 *********************************************
 # APPENDIX
 
+This chapter contains specific topics that would have cluttered the main body of the book. Topics are in alphabetical order.
 ________________________________________
-## Essential Linux Files
+## A. Essential Linux Files
 This section discusses where essential types of files can be found, grouped by a loosely defined 'function'.
 
 ### Configuration
@@ -1976,8 +2372,237 @@ Sockets
 /all binaries
 
 /proc/<PID>/fd
+
+
+
 ________________________________________
-## Regular Expressions
+## A. Data Centres
+
+
+@@@ Hypervisors
+@@@ vmware
+@@@ etc
+
+
+________________________________________
+## A. Encodings
+Encoding of data can be confusing. Encoding is the manner in which data is represented from a user's perspective versus how that data is stored.
+
+### One byte, four notations
+A byte is 8 bits, and it has several *spellings* which are really the same value: decimal, hexadecimal and binary of course:
+
+char='A'   dec= 65 hex=41 bin=01000001
+char='!'   dec= 33 hex=21 bin=00100001
+char='\n'  dec= 10 hex=0a bin=00001010
+char='~'   dec=126 hex=7e bin=01111110
+
+- decimal (65) — how humans usually print numbers
+- hex (41) — two characters per byte, the universal byte notation (0x...)
+- binary (01000001) — the actual bits, useful when the bit pattern is the point
+- ASCII (A) — those bytes interpreted as text
+
+The last one is the one that causes trouble: A is not "the letter A", it is the byte 0x41 displayed as a letter in so called ASCII coding. Nothing stops you printing 0x41 as 65, 41, 01000001 or A. Text is an *interpretation* of bytes, not a separate kind of thing.
+
+The character 'A' is 65 decimal, 0x41 hex, 01000001 binary — one byte, three spellings. 
+A byte (8 bits) tops out at 255 (decimal) because there are only 256 combinations possible with 8 bits: 2⁸ = 256 which means all values from 0 - 255. That ceiling is why "one character = one byte" fails the moment you leave English as a language.
+
+### A worked byte table
+The string "Hi!" — three characters, three times a byte:
+
+|char|dec|hex|binary|
+|---|---:|---:|---:|
+|H | 72| 0x48| 01001000|
+|i | 105| 0x69| 01101001|
+|! | 33| 0x21| 00100001|
+
+The hex of the whole string is 486921.
+"Hi!" is 48 69 21 in hex, three bytes, 3 x 8 = 24 bits
+Reading it right to left: three bytes, each 8 bits, each two hex digits, so six hex characters in total. 486921 is not a number — it is six hex digits that happen to look like one.
+
+### Hexadecimal 
+Hexadecimal is a reversible doubling, not compression! Hex exists because bytes are awkward to read. It is a display format with a cost!
+
+text: Hi!   (3 bytes)
+hex: 486921 (6 characters)
+The round trip returns the original bytes. But hex doubles the size: two characters per byte!
+This always the case, because 16 × 16 = 256 = one byte's range. Memorise the cost: hex = 2× the bytes. Storing a 1 MB blob as hex costs 2 MB.
+
+### Base64
+This uses 4 characters per 3 bytes, and note the padding rule!
+Base64 exists for channels that cannot carry arbitrary bytes (email bodies, JSON strings, URLs, HTTP headers). It maps every 3 bytes onto 4 characters from a 64-symbol alphabet.
+The arithmetic is exact: 3 bytes = 24 bits, split into 4 groups of 6 bits, and 2⁶ = 64 symbols. So the output is always 4 × ceil(n/3) characters, and the size grows by exactly 4/3 ≈ 1.333.
+When the input is not a multiple of 3 bytes, the leftovers are padded with =, one for each missing byte:
+
+'Man' -> TWFu     (4 chars, 0 padding)
+'Ma' -> TWE=     (4 chars, 1 padding)
+'M'  -> TQ==     (4 chars, 2 padding)
+  ok      Base64 of "Man" is exactly TWFu (RFC 4648)
+  ok      one '=' per missing byte: Ma -> TWE=, M -> TQ==
+  ok      padding counts are 0, 1, 2 as the input shrinks from 3 to 2 to 1 bytes
+  ok      the expansion is 4/3 (1.333), and always a multiple of 4 characters
+Those are RFC 4648's own test vectors. Note the padding is structural, not optional: without it the decoder cannot tell 1 byte from 2 at the end.
+
+On a real payload the ratio is boringly exact:
+
+1024 bytes -> 1368 base64 chars (ratio 1.336)
+(1368, not 1365.33) — the ceiling, rounded up to a multiple of 4. If you are budgeting storage, Base64 costs 33% on top; if you are budgeting it badly, you Base64 the ciphertext and then hex it, and pay 2.67×.
+
+### Base64 is not encryption
+This is the confusion worth killing outright:
+
+stored   : Y2FyZD00MTExMTExMTExMTExMTEx
+length   : 28 characters for 21 bytes
+decoded  : b'card=4111111111111111'
+  ok      the 'encoded' secret comes straight back, with no key involved
+  ok      the output is all printable Base64 characters: it merely *looks* scrambled
+Twenty-one bytes in, twenty-eight characters out, and the card number sits in the middle of it. Base64 has no key, no secret, and no computational cost — decoding is a table lookup. It is a transport encoding: it protects your data from transport, not from people.
+
+The same is true of hex, URL-encoding, JSON string escaping, and gzip. None of them is a security boundary, and "it looks scrambled" is not a property.
+
+B.6 UTF-8: characters and bytes stop agreeing
+UTF-8 is a variable-width encoding. ASCII characters take 1 byte; others take 2, 3 or 4:
+
+e   ASCII           characters=1  utf8 bytes=1  hex=65
+é   Latin-1 range   characters=1  utf8 bytes=2  hex=c3a9
+€   currency        characters=1  utf8 bytes=3  hex=e282ac
+😀   emoji           characters=1  utf8 bytes=4  hex=f09f9880
+  ok      ASCII is 1 byte, 'é' is 2, '€' is 3, emoji is 4 in UTF-8
+  ok      'café' is 4 characters but 5 bytes: len() on a str is not len() on bytes
+That second line is the single most expensive sentence in this appendix. café is four characters and five bytes. Every system that says "password must be 8–64 characters" and counts bytes gets it wrong in one direction or the other, and every database column sized VARCHAR(50) has been surprised by an emoji.
+
+The leading byte tells you the width: 0xxxxxxx is 1 byte, 110xxxxx starts a 2-byte sequence, 1110xxxx a 3-byte, 11110xxx a 4-byte. Continuation bytes all start 10xxxxxx. That design means ASCII is valid UTF-8 unchanged, which is why it took over.
+
+### The encoding layer trap
+The same character has different bytes in different encodings, so the same text produces different Base64 — and different ciphertext:
+
+é as latin-1: e9   as utf-8: c3a9
+  ok      the same character encodes to different bytes in latin-1 and UTF-8
+  ok      so the same text in two encodings produces two different Base64 strings
+Two rules follow, and they are the practical payload of this appendix:
+
+Encodings happen before encryption, and must be fixed and recorded. If A encrypts UTF-8 and B decrypts as latin-1, the plaintext is not corrupted — it was different bytes from the start, and no padding check will catch it because the cipher did its job perfectly.
+Never mix a text encoding into a MAC or a signature. Hash the bytes, not "the text"; a signature over a string is a signature over one specific encoding of that string, and the other side's encoding is not part of the signature.
+And the corollary that ties this appendix to phase 4: a password is bytes, not a string. pässword in the wrong encoding is a different password, and the error surface is a login that succeeds for the attacker with the byte sequence nobody intended.
+
+________________________________________
+## A. Environment Variables
+Below follows a list of often mentioned Environment Variables"
+
+
+`HOME`
+
+`$IFS` : 
+to see the content use
+```
+printf '%q\n' "$IFS"
+```
+
+`TIMEFORMAT` used with the time reserved word.
+________________________________________
+## A. Hashing
+Hashing is a one-way cryptographic method used in many applications, including user authentication. The hash is stored in /etc/shadow (setuid). The format of the string in the shadow file is: $id$salt$hash as follows:
+- $id$ = determines the hashing algorithm to use
+    $1$ = MD5 (obsolete)
+    $2a$ = Bcrypt
+    $5$ = SHA-256
+    $6$ = SHA-512
+    $y$ = Yescrypt (now the default)
+- $salt$ = random string added to password before hashing so that identical passwords produce completely different hashes (protects against rainbow tables hacking)
+- $hash$ = the actual calculated hash
+When a user types his password, it is salted with $salt$, then run through the Hash algorithm in $id$, which produces a hash. This hash is compared to $hash$. If it is the same the password is deemed the same. 
+
+________________________________________
+## A. Quoting Examples
+
+### Single Quotes ('...')
+Single quotes preserve the literal value of every character inside them. No expansions occur, and the backslash has no special meaning.
+```
+$ NAME="Alice"  
+$ echo 'Hello $NAME, today is $(date) and cost is $5.00\n'  
+# Output: Hello $NAME, today is $(date) and cost is $5.00\n  
+```
+
+The exception: You cannot put a single quote inside single quotes.
+
+Because Bash does not treat \ as an escape character inside single quotes, 'It\'s me' will fail with a syntax error (Bash thinks the string ends at the second ' and leaves an unclosed quote).
+
+How to work around it: Close the single quote, insert an escaped single quote (\') or double-quoted single quote (" ' "), and reopen the single quote.
+
+```
+$ echo 'It'\''s me'  
+# Output: It's me  
+```
+
+### Double Quotes ("...")
+Double quotes preserve the literal value of most characters (like spaces, *, ?, <, >, |, ;), preventing word splitting and pathname expansion (globbing).
+
+```
+$ FILES="*.txt"  
+$ echo "Looking for $FILES"  
+# Output: Looking for *.txt  i.e., does not expand *.txt into filenames.  
+```
+The Exceptions: Characters that remain active inside double quotes
+
+Inside double quotes, `bash` still interprets five specific constructs:
+1. Dollar sign `$`: Triggers variable expansion `$VAR`, command substitution `$(cmd)`, and arithmetic expansion `$((1+1))`.
+```
+$ USER="Bob"  
+$ echo "User: $USER | Math: $((2 + 2)) | Dir: $(pwd)"  
+# Output: User: Bob | Math: 4 | Dir: /home/bob  
+```
+2. Backticks (`...`): Legacy command substitution i/o `$(cmd)`
+```
+$ echo "Kernel: `uname -s`"  
+# Output: Kernel: Linux  
+```
+
+3. Backslash `\`: Only acts as an escape character when immediately followed by `$`, `` ` ``, `"`, `\`, or `newline`. Otherwise, it is printed literally.
+
+```
+$ echo "Price: \$10, Path: C:\temp, Quote: \"Hi\", Slash: \\"
+# Output: Price: $10, Path: C:\temp, Quote: "Hi", Slash: \
+```
+NB: `\t` in C:\temp stayed literal because t is not one of the special characters.
+
+4. Exclamation mark (!): Triggers history expansion in interactive shells (when histexpand is enabled).
+
+```
+echo "Hello!"
+# May trigger a "bash: !": event not found" error in interactive terminals.
+```
+NB: Escaping it with \! inside double quotes prevents history expansion, though `bash` leaves the backslash in the output: "Hello\!" -> Hello\!.)
+
+5. Asterisk `*` inside `$@` vs `$*`: While * is normally literal, `$@` expands each positional parameter as a separate quoted word, whereas `$*` joins them into a single string separated by the first character of `$IFS`, most often the `space` character.
+
+### The Escape Character (\)
+A non-quoted backslash `\` is the Bash escape character. It preserves the literal value of the single character that immediately follows it.
+
+```
+$ touch my\ new\ file\ \(1\).txt
+# creates a file with spaces and special characters without using quotes
+```
+
+```
+$ echo \$HOME \*
+# Output: $HOME *
+# Printing a literal dollar sign and glob or asterisk
+```
+
+The Exception: Line Continuation `\newline`  
+If a backslash is placed immediately before a newline (pressing Enter key), Bash treats it as a line continuation rather than escaping the newline character. Both the backslash and the newline are completely removed, joining the lines together.
+
+```
+echo "This is a very long command that \
+is split across two lines for readability."
+# Output: This is a very long command that is split across two lines for readability.
+```
+
+### When to Quote Single/Double
+@@@
+
+
+________________________________________
+## A. Regular Expressions
 Regular expression is a feature used in shells and certain programs like `perl`, `awk`, `sed`. NB: perl and python each have their own regex logic that is slightly different from below!
 
 ### Concepts
@@ -2012,23 +2637,23 @@ Building Blocks:
 By default, regex consumes entire string, then backtracks character by character until there is a match often capturing too much.
 @@@
 - Special Cases
-    - (?:   ) : non-capturing groups @@@
-    - (?<=  ) : +ve look-behind: (?<=\$)\d+ matches 100 in  $100.
-    - (?<!  ) : -ve look-behind: (?<!-)\d+ matches 5 but not -5
+    - `(?:   )` : non-capturing groups @@@
+    - `(?<=  )` : +ve look-behind: `(?<=\$)\d+` matches 100 in  $100.
+    - `(?<!  )` : -ve look-behind: `(?<!-)\d+` matches 5 but not -5
 
 ### BRE
-There are two types of regex in Linux: BRE (grep and sed) and ERE (awk).
+There are two types of regex in Linux: BRE (`grep` and `sed`) and ERE (`awk`).
 In BRE (Basic Regular Expression), a POSIX standard, special characters are treated differently: 
-?  +  {  }  |  (   ) are matched as *literals* unless escaped with a backslash e.g., \?  \+. 
+- `?`, `+`, `{`, `}`, `|`, `(`, `)` are matched as *literals* unless escaped with a backslash e.g., `\?`, `\+`. 
 In BRE some of previous entries change to:
--  \? -> match preceding char 0 or 1: ca\?t -> ct, cat
--  \+ -> match preceding char 1 or more: ca\+t -> cat, caat 
--  \| -> match a OR b : cat\|dog -> cat or dog is matched 
--  \(  \) -> create blocks within a regex (useful w conditions)
--  \{i\} -> match preceding char exactly i times: ca\{2\}t -> caat 
+-  `\?` -> match preceding char 0 or 1: `ca\?t` -> ct, cat
+-  `\+` -> match preceding char 1 or more: `ca\+t` -> cat, caat 
+-  `\|` -> match a OR b : `cat\|dog` -> cat or dog is matched 
+-  `\(  \)` -> create blocks within a regex (useful w conditions)
+-  `\{i\}` -> match preceding char exactly i times: `ca\{2\}t` -> caat 
 
 ### ERE
-In Extended Regular Expressions special characters do not need escaping. ERE is used by awk, egrep (grep -E) and sed -E.
+In Extended Regular Expressions special characters do not need escaping. ERE is used by `awk`, `egrep` (`grep -E`) and `sed -E`.
 
 ### Bash Scripting
 See also [# PROGRAMMING]. Bash has a built in conditional testing construct [[ ... ]].
@@ -2039,27 +2664,50 @@ fi
 NB: the regexp_pattern should be unquoted.
 
 ________________________________________
-## Data Formats
+## A. To Space or Not to Space
+The `space` character's use is sometimes confusing in `bash`, for example are the following set of commands equivalent?
 
-Base64
-Password hashing
+```
+command1;command2
+command1; command2
+command1 ; command2
+command1    ;     command2
 
-### Hashing
-Hashing is a one-way cryptographic method used in many applications, including user authentication. The hash is stored in /etc/shadow (setuid). The format of the string in the shadow file is: $id$salt$hash as follows:
-- $id$ = determines the hashing algorithm to use
-    $1$ = MD5 (obsolete)
-    $2a$ = Bcrypt
-    $5$ = SHA-256
-    $6$ = SHA-512
-    $y$ = Yescrypt (now the default)
-- $salt$ = random string added to password before hashing so that identical passwords produce completely different hashes (protects against rainbow tables hacking)
-- $hash$ = the actual calculated hash
-When a user types his password, it is salted with $salt$, then run through the Hash algorithm in $id$, which produces a hash. This hash is compared to $hash$. If it is the same the password is deemed the same. 
+```
+Yes they are. In general, the number of spaces doesn't matter between command tokens, but the boundary between zero spaces and at least one space matters incredibly inside quotes or certain syntax constructs.
+
+### When spaces do not matter
+In the following cases *one or more* `space`s *do not* matter:
+
+- Between commands, flags, and arguments e.g., `ls    -la    /tmp` is the same as `ls -la /tmp`.
+- Indentation and blank lines: Leading `space`s as well as `tab`s before commands or entire empty lines (one or more `newline`s) in scripts are ignored.
+- Inside `[[ ... ]]` test expressions (in most cases(!)): Extra spaces around the operators and operands (the ...) are generally fine, though separation around `[ / ]` `/` `[[ / ]]`.
+- Inside `$(...)` command expansions: extra spaces may look ugly, but they don't break e.g., `$(ls)` works as well as `$(   ls     )`
+- Arithmetic expansion `$(( ... ))`: Spaces inside `((1+2))` vs `(( 1 + 2 ))` don't change the math (unlike unquoted shell commands).
+
+### When spaces do matter 
+In the following cases *zero or more exact count of* `space`s *do* matter:
+
+- Variable assignment: `FOO=bar` assigns a variable; `FOO = bar` tries to run a command named `FOO` with arguments `=` and `bar`. `FOO= bar` runs `bar` with `FOO` temporarily set in its environment.
+- The `[` (test) command: `[` is a command/builtin, not punctuation, so it needs `space` after `[` and before `]` e.g., `[ "$x" -eq 1 ]`).
+- Brace command groups: `{ echo hi; }` needs `space` after `{` and a semicolon (or newline) before `}`.
+- Inside double quotes `"..."`: exact spacing is preserved `"a   b"` is a different string/argument than `"a b"`.
+- Word splitting (`IFS`) and globs: Unquoted expansions like `$var` split on `space` (and the default `IFS` collapses runs of spaces/tabs/newlines into argument boundaries).
+- Pipelines/commands that read raw columns: Tools like `awk`, `cut`, or `printf` care about *exact spacing* in their inputs or format strings.
+
+### Summary
+Think of `bash` as tokenising by *white space first*: if a construct expects no space, adding one breaks it; if a construct expects a separator, leaving it out fuses tokens together and it breaks again. The biggest trap is probably at the boundary of *none vs one* `space`. 
 
 ________________________________________
-## Data Centres
+## A. Todo
+This is a non-exhaustive list of expected updates. The items use Objective Notation, as discussed in the appendix of another book I wrote: *Management Framework*, which can be found here <https://github.com/stelzinga/MF>
 
 
-@@@ Hypervisors
-@@@ vmware
-@@@ etc
+### Book layout
+. Move each chapter's TOC to the main [# TOC]
+. Number all chapters once the layout has been crystallised: this changes the names of all chapters and sections! NB: go to three levels #, ## and ### max
+. Change all references now that the names of chapters and sections have changes
+
+### Technical
+. Add more details how a CPU (ALU, clock, etc) works and then tie that better in to the Kernel
+. 
