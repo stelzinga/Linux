@@ -1,65 +1,195 @@
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+*********************************************
+*********************************************
+
+
+# Linux - Admin
+
+#### Author: Sander T. Elzinga
+
+
+*********************************************
+*********************************************
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+<div style="break-after: page;"></div>
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+Copyright (c) 2026 Sander Elzinga, <sander.elzinga@gmail.com>.   
+The text in this book is issued by Sander Elzinga as an Attribution Share-alike license, code CC-BY-SA 4.0. License Deed: <https://creativecommons.org/licenses/by-sa/4.0>.
+
+<div style="break-after: page;"></div>
+
+
+*********************************************
+# TABLE OF CONTENTS
+
+- [Introduction](#introduction)
+- [Bash Revisted](#bash-revisited)
+- [Help & Documentation](#help--documentation)
+- [System & Service Management](#system--service-management)
+- [Process & Performance Monitoring](#process--performance-monitoring)
+- [Storage, Disk & File System Management](#storage-disk--file-system-management)
+- [File Operations & Text Processing](#file-operations--text-processing)
+- [User, Group & Permission Management](#user-group--permission-management)
+- [Package & Software Management](#package--software-management)
+- [Networking & Connectivity](#networking--connectivity)
+- [Security, Hardening & Auditing](#security-hardening--auditing)
+- [Logging & Troubleshooting](#logging--troubleshooting)
+- [Automation, Containers & Infrastructure as Code](#automation-containers--infrastructure-as-code)
+- [Biliography](#bibliography)
+- [Appendix](#appendix)
+
+<div style="break-after: page;"></div>
+
+
 *********************************************
 # INTRODUCTION
   
-This note focusses on the use of a Bash environment to administer a Linux Setup. Most commands and configurations were tested on a Dell laptop running Ubuntu 24 and a VPS running Ubuntu 26.
+This book focuses on the use of a Bash environment to administer a Linux Setup. Most commands and configurations were tested on a Dell laptop running Ubuntu 24 and a VPS running Ubuntu 26.
 
-This note is practical. The theory that underlies the information here is discussed in *Linux  Theory*. So for example, environment variables of the shell are not explained, but the management of the PATH environment will be discussed.
+This book, [Linux Admin](/.Linux-Admin.md) follows two chapters of the accompanying book [Linux Theory](./Linux-Theory.md). 
 
-The content follows the two chapters SHELL and SYSTEM UTILITIES in the Linux note.
-
-
-It has the following sections:
+- [Bash](./Linux-Theory.md#bash)
+- [System Utilities](./Linux-Theory.md#system-utilities)
 
 
-- Bash Basics
-- System Administration Basics
-- Directories & files
-- File Content
-- Redirection 
-- Grouped Commands
-- Time & Date 
-- Security 
-- Processes 
-- Startup & shutdown
-- Network 
-- SSH
-- Device Management
-- Package Management
-- Logging
-- Timed Events
-- Troubleshooting 
-- Housekeeping 
-- Bash Programming
- 
-Bash Basics explains how Bash behaves (expansion, quoting), environment variables, etc. System Administration and the sections after discuss sysadmin commands. This assumes familiarity with how the Linux Kernel does things, details of which are in [MGT: 12.3.Assets.EDI-Linux]. Bash Programming, discusses how to write programs using Bash.
+This book is practical. For example, environment variables of the shell are not explained here (they were discussed in the Linux Theory book), but the management of the PATH environment will be discussed. Being a practical work, this book discusses *commands*. Each command will have a dedicated section in the relevant chapter. 
+
+Disclaimer: I am not a Linux specialist, nor a Linux Kernel developer. I used Linux in a personal context and sometimes professional context for the last 30 years or so. The choices made in terms of breakdown, level of detail etc. are mine and were made in this non-specialist capacity. It turns out that it worked well for myself, and I hope that others can enjoy the same benefit. I actually set out to write a short summary of the key theory behind a working Linux system, to then deep-dive in the administrative aspects (which was more a way for me to learn about Linux and then link it to the practically of it). Over time I dug deeper and deeper and the rabbit hole turned out to go deep. Real deep. 
+
+Both books come under an open source sharealike license, details of which can be found next to the books: <https://github.com/stelzinga/Linux/blob/main/LICENSE.md>
+  
+Constructive suggestions and comments are welcome and can be sent to <sander.elzinga@gmail.com>. Please reference the chapters and section(s) in your mail.
+
+Sander Elzinga, Hong Kong, December 2026.
+
+*********************************************
+# BASH REVISITED
+________________________________________
+
+*********************************************
+# HELP & DOCUMENTATION
+________________________________________
+##
+
+*********************************************
+# SYSTEM & SERVICE MANAGEMENT
+________________________________________
+##
+
+*********************************************
+# PROCESS & PERFORMANCE MONITORING
+________________________________________
+##
+
+*********************************************
+# STORAGE, DISK & FILE SYSTEM MANAGEMENT
+________________________________________
+##
+
+*********************************************
+# FILE OPERATIONS & TEXT PROCESSING
+________________________________________
+##
+
+*********************************************
+# USER, GROUP & PERMISSION MANAGEMENT
+________________________________________
+## 
+
+*********************************************
+# PACKAGE & SOFTWARE MANAGEMENT
+________________________________________
+##
+
+*********************************************
+# NETWORKING & CONNECTIVITY
+________________________________________
+##
+
+*********************************************
+# SECURITY, HARDENING & AUDITING
+________________________________________
+##
+
+*********************************************
+# LOGGING & TROUBLESHOOTING
+________________________________________
+##
+
+*********************************************
+# AUTOMATION, CONTAINERS & INFRASTRUCTURE AS CODE
+________________________________________
+##
+
+*********************************************
+# BIBLIOGRAPHY
+________________________________________
+##
+
+*********************************************
+# APPENDIX
+________________________________________
+##
+
 
 @@@
-The content below is driven by example commands. In this note commands are written like this: 
-
-$ command
-: result of command
-
-or 
-
-$ command    # result of command
-
-It is possible to have multiple ":" entries to explain several aspects. If a command's behaviour is governed by a config file, or tracked in a log file then above can be extended by:
-
-@ configuration/log file name
-: explanation of relevant entries in file, several ":" are possible.
-
-If a command can have disastrous consequences, the result is preceded with three "!" like so:
-
-: !!! this will reformat the disk
-
-Scripts use Python style indenting (4x spaces) where relevant.
-
 @@@
-
-Disclaimer: I am not a Linux specialist, or a Linux developer even if i used LInux in a personal context and sometimes professional context for the last 30 years. The choices made in terms of breakdown, level of detail etc. are all my choice. It turns out that it worked well for myself, and I hope that others can enjoy it as well. 
-
-Sander Elzinga, 2026.
-
+@@@
+Legacy.
 
 ________________________________________
 ## Man Pages

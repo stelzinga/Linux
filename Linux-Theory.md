@@ -28,6 +28,51 @@
 
 <div style="break-after: page;"></div>
 
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+Copyright (c) 2026 Sander Elzinga, <sander.elzinga@gmail.com>.   
+The text in this book is issued by Sander Elzinga as an Attribution Share-alike license, code CC-BY-SA 4.0. License Deed: <https://creativecommons.org/licenses/by-sa/4.0>.
+
+<div style="break-after: page;"></div>
+
+
 *********************************************
 # TABLE OF CONTENTS
 
@@ -66,21 +111,21 @@ Why would insight in such an OS as Linux be meaningful? The most important reaso
   
 As mentioned earlier, the vast majority of users nowadays have elementary knowledge of hardware involved in computers e.g., disks, network, files, internet etc. Nevertheless, I have tried to write this text for someone who has no further knowledge other than that basic level. This book, [Linux Theory](./Linux-Theory.md), is thus a whirlwind through how Linux works. It does not, however, explain the detail of how that has been built in Linux. In other words, it will not give sections of code a.k.a. code snippets. This means, that no coding skills are needed to be able to read this book. 
 
-This book is accompanied by another book: [Linux Admin](./Linux-Admin.md). Linux Admin focuses more on 'how' to manage a Linux box i.e., a computer running Linux. It is where theory moves to practice. 
+This book is accompanied by another book: [Linux Admin](./Linux-Admin.md). Linux Admin focuses more on *how* to maintain a Linux box i.e., a computer running Linux. It is where theory moves to practice. 
 
-Content in this Linux Theory book is mostly descriptive text and sometimes uses commands and configuration files. Commands will be shown like this: `command options parameters`. Configuration files follow Unix (explained later) file name conventions and look like this: `/etc/passwd`. C programming library and Kernel structures and variables, and functions calls are written similarly: `struct`, `var` and `funtion()`. If necessary the notion of command is mentioned if confusion between say a command or a variable could occur. 
+Content in this Linux Theory book is mostly descriptive text but sometimes uses commands and configuration files. Commands will be shown like this: `command options parameters`. Configuration files follow Unix (explained later) file name conventions and look like this: `/etc/passwd`. C programming library and Kernel structures and variables, and functions calls are written similarly: `struct`, `var` and `funtion()`. If necessary the notion of command is mentioned if confusion between say a command or a variable could occur. 
 
-A common pitfall in books like this is that it is too technical and too detailed for some. And not detailed and technical enough for others! It is difficult to strike the right balance. The approach in this book is to cater to the curious people who do not want to go to the level of details that would make them able to have a reasonable discussion with a Linux Kernel developer. However, it is relevant background material for system administrators as well. A System Administrator is a person who installs and maintains one or more computer systems (in this book's case a system based on Linux, but it applies to any working computer system e.g., Windows, MacOS, etc). 
+A common pitfall in books like this is that it becomes too technical and too detailed for some, yet not detailed and technical enough for others! It is difficult to strike the right balance. The approach in this book is to cater to the curious people who do *not* want to go to the level of details that would make them able to have a reasonable discussion with a Linux Kernel developer. However, it aims to be relevant background material for a *system administrators. A system administrator is a person who installs and maintains one or more computer systems (in this book's case a system based on Linux, but it applies to any working computer system e.g., Windows, MacOS, etc.) 
 
 Another typical problem with books that span such a broad base of knowledge is the starting point. It is virtually impossible to *start* with a topic without needing some prior knowledge of another topic. This chicken and egg problem is unavoidable, but I have tried to minimise it with the order of chapters as shown in the table of contents. 
   
+Both books were written in Markdown and can be printed on paper or as a pdf. The books are hosted on GitHub and that portal inactivates the HTML tags used in this book for page breaks. To print the documents with page breaks (which looks more like a proper book), just download the "raw" file from GitHub (top right download symbol) and then print the downloaded file. This assumes that your browser knows how to "show markdown" text. Details of how to achieve this are in the appendix [A. Markdown in Browsers](#a-markdown-in-browsers).
+
 Disclaimer: I am not a Linux specialist, nor a Linux Kernel developer. I used Linux in a personal context and sometimes professional context for the last 30 years or so. The choices made in terms of breakdown, level of detail etc. are mine and were made in this non-specialist capacity. It turns out that it worked well for myself, and I hope that others can enjoy the same benefit. I actually set out to write a short summary of the key theory behind a working Linux system, to then deep-dive in the administrative aspects (which was more a way for me to learn about Linux and then link it to the practically of it). Over time I dug deeper and deeper and the rabbit hole turned out to go deep. Real deep. 
 
-Both books were written in Markdown and can be printed (paper, pdf). The books are hosted on GitHub and that portal inactivates HTML tags used in this book for page breaks. To print the documents with page breaks, just download the "raw" file from GitHub (top right download symbol) and then print it locally.
-
-Both books come under an open source sharealike license for books details for which which can be found next to the books: <https://github.com/stelzinga/Linux/blob/main/LICENSE.md>
+Both books come under an open source sharealike license, details of which can be found next to the books: <https://github.com/stelzinga/Linux/blob/main/LICENSE.md>
   
-Constructive suggestions and comments are welcome and can be sent to <sander.elzinga@gmail.com>. Please reference the section(s) in your mail if you do make suggestions.
+Constructive suggestions and comments are welcome and can be sent to <sander.elzinga@gmail.com>. Please reference the chapters and section(s) in your mail.
 
 Sander Elzinga, Hong Kong, December 2026.
 
@@ -107,7 +152,7 @@ ________________________________________
 ## GNU & GPL
 The GNU Project is a comprehensive collection of *free software*, originally launched in 1983 by Richard Stallman to provide a completely free, Unix-like system. The name is a recursive acronym for *GNU’s Not Unix!*.
   
-GPL stands for the *GNU General Public License*. It is the most widely used free software, open-source license in the world. Originally created by Richard Stallman for the GNU Project, it is built on the principle of *copyleft* i.e., using copyright law to ensure software remains free and accessible to everyone.
+GPL stands for the *GNU General Public License*. It is the most widely used free software, open-source license in the world. Originally created by *Richard Stallman* for the GNU Project, it is built on the principle of *copyleft* i.e., using copyright law to ensure software remains free and accessible to everyone.
   
 The GPL guarantees end-users the essential freedoms to:
 1. Run the software for any purpose.
@@ -127,7 +172,7 @@ GNU Hurd is an unfinished project within GNU which uses a *microkernel design*. 
 In this book, when the Kernel is meant, it is explicitly mentioned: "Kernel" or "Linux Kernel".
 ________________________________________
 ##  Distros
-The Linux Kernel comes in many different "distributions" or "distros" that pack the Kernel with a specific configuration and software layout i.e., different GNU/Linux structures. Some distros are specific flavors within a "distro family". This section discusses the most important ones out of more than 30 distros!
+The Linux Kernel comes in many different *distributions* or *distros* that pack the Kernel with a specific configuration and software layout i.e., different GNU/Linux structures. Some distros are specific flavors within a *distro family*. This section discusses the most important ones out of more than 30 distros!
 
 ### Debian Family
 The Debian Family is one of the most popular distros in the world. It is composed of: *Debian*, *Ubuntu*, and *Mint*. 
@@ -190,21 +235,21 @@ In order to understand how the Kernel works, it is key to understand the Hardwar
 - [Storage Revisted](#storage-revisited)
 - [Power & Fan](#power--fan)
 - [Peripherals](#peripherals)
+- [BIOS/EUFI](#biosuefi)
 ________________________________________
 ## Binary
-In computer theory we use the notion on *binary*. It reflects the fact that are only *two* information items. These two information items are reflected through two numbers: `0` and `1`, each a *bit*. The nice feature of this is that these two representations can be reflected in *electric signals*. This is exactly how Software (which uses binary format) can talk to Hardware (which uses electrical signals)! For example, the keyboard character `A` is represented in binary as `01000001`. This binary nr is reflected in electric signals as Low / High voltage i.e., as ~0 Volt and ~3.3 V. That letter `A` which is `01000001` in binary would thus be in electronic Voltages: 0 - 3.3 - 0 - 0 - 0 - 0 - 0 - 3.3. 
-This frontier between the binary representation and the physical Voltages is what makes hardware actually work!
+In computer theory we use the notion on *binary*. It reflects the fact that are only *two* information items. These two information items are reflected through two numbers: `0` and `1`, each a *bit*. The nice feature of this is that these two representations can be reflected in *electric signals*. This is exactly how Software (which uses binary format) can talk to Hardware (which uses electrical signals)! For example, the keyboard character `A` is represented in binary as `01000001`. This binary nr is reflected in electric signals as Low / High voltage i.e., as ~0 Volt and ~3.3 V. That letter `A` which is `01000001` in binary would thus be in electronic Voltages: 0 - 3.3 - 0 - 0 - 0 - 0 - 0 - 3.3. This transition between binary representation and physical Voltages is what makes hardware actually work!
 
 The details of why the keyboard character `A` is represented in `01000001` is explained in the Appendix in [A. Encodings](#a-encodings)
 
-It is worth nothing that there are different names for a series of bits
+It is worth nothing that there are different names for a series of bits:
 - 4 bits = 1 nibble
 - 8 bits = 1 byte
 
-The byte as word was coined by IBM in the fifties. The byte is often used to discuss file sizes and storage sizes which is also the next topic. 
+The byte as word was coined by IBM somewhere in the fifties. The byte is often used to discuss file sizes and storage sizes which is the next topic. 
 ________________________________________
 ## Size
-The notion of *size* is important for computers. Yes, size matters. Sizes in computer lingo often confuse people and the reason is that there are two different ways to represent size: Standard Metric a.k.a. Systeme Internationale (SI) and the IEC (International Electrotechnical Commission) method. The former relies on '1000' being the multiplier whereas the latter relies on '1024' being the multiplier. This 1024 comes from the binary character two raised to the power of 10 i.e., 2¹⁰ = 1024, 2²⁰ = 1,048,576 etc.
+The notion of *size* is important for computers. Yes, size matters! Sizes in computer lingo often confuse people and the reason is that there are two different ways to represent size: Standard Metric a.k.a. Systeme Internationale (SI) and the IEC (International Electrotechnical Commission) method. The former relies on '1000' being the multiplier whereas the latter relies on '1024' being the multiplier. This 1024 comes from the binary character two raised to the power of 10 i.e., 2¹⁰ = 1024, 2²⁰ = 1,048,576 etc.
 
 This then leads to the following:
 |Scale |Decimal (SI) |Bytes |Binary (IEC) |Bytes |Gap binary vs decimal|
@@ -218,10 +263,9 @@ This then leads to the following:
 |Zetta /Zebi|ZB|10²¹|ZiB |2⁷⁰ |18.06%|
 |Yotta /Yobi|YB|10²⁴|YiB |2⁸⁰ |20.89%|
   
-<br>
 For reference: most laptops have between 512 GB to 2 TB quoted storage. USB thumb-sticks can store up to 1 TB. And although there is no official tally, Google holds in excess of Exa-bytes in its data centres (un-official tally in Dec 2026).
 
-To make matters more complex, literature easily mixes bits and bytes e.g., 1 MB of storage versus 1Mbps (1 Mega bits per second) for speed, our next topic. 
+To make matters more complex, computer literature easily mixes bits and bytes e.g., 1 MB of storage versus 1Mbps (1 Mega bits per second) for speed, which is the next topic. 
 ________________________________________
 ## Speed
 In below details for hardware components, it is important to keep the notion of *speed* in mind.
@@ -254,18 +298,18 @@ ________________________________________
 The motherboard is the physical backbone to which the other components or peripherals are attached. It also distributes power from the power supply to those components. The following are the essential components that can be found on a motherboard.
 ________________________________________
 ## CPU
-A CPU is a complex integrated circuit made up of billions of microscopic transistors which have one main function: process *instructions*.
+A CPU is a complex integrated circuit made up of billions of microscopic transistors which have one main function: to process *instructions*.
 
 ### Instruction
 An *instruction* is a single, low-level *operation* encoded as bits in memory—that tells a CPU what to do and what data to use for that operation. It is at the heart of how computers or more specifically CPUs (on which more later) operate. 
-Depending on the CPU hardware, an instruction has different lengths. Older CPUs could only do 4 to 8 bit instructions whereas modern CPUs can handle upto 64 bit instructions. There are pros and cons to both, but the pros outweigh the cons, which is why modern CPUs operates in larger instruction sets either static of 32-bits on RISC architectures, and variable length upto 15 bytes on Intel and AMD processores. The pros and cons are not relevant for this book. Note that often the word *word* is used for the size a specific CPU can handle as its instruction set.
+Depending on the CPU hardware, an instruction has different lengths. Older CPUs could only do 4 to 8 bit instructions whereas modern CPUs can handle up to 64 bit instructions. There are pros and cons to both, but the pros outweigh the cons, which is why modern CPUs operates in larger instruction sets either static of 32-bits on RISC architectures, and variable length up to 15 bytes on Intel and AMD processors. The pros and cons are not relevant for this book. Note that often the word *word* is used for the size a specific CPU can handle as its instruction set.
 
 ### Components 
-The main parts of the processing of an instruction include:
+The main parts of the processing of an instruction include the following CPU components:
 - *Control Unit (CU)*: the manager, it retrieves instructions from the computer's memory, interprets them, and directs other components on what to do.
 - *Arithmetic Logic Unit (ALU)*: the calculator. It performs all basic mathematical calculations (addition, subtraction, etc.) and logical comparisons (true/false, and/or/not).
-- *Registers*: tiny, ultra-fast memory locations inside the CPU used to temporarily hold data and instructions currently being processed.
-- *Cache Memory*: small pools of high-speed memory (L1, L2, and L3) located directly on the processor. It holds frequently accessed data so the CPU doesn’t have to wait for information from the slower RAM.
+- *Registers*: tiny, ultra-fast memory locations inside the CPU used to temporarily hold data and instructions *currently*  being processed.
+- *Cache Memory*: small pools of high-speed memory (L1, L2, and L3) located directly on the processor. It holds frequently accessed data so the CPU does not have to wait for information from the slower RAM.
 - *Clock*: the metronome. It sends out steady electronic pulses that synchronize all internal operations. Clock speed is measured in Hertz (Hz) and dictates how many instructions the CPU can process per second.
 
 Registers and cache memory are both high-speed temporary tiered storage components  inside a computer, but they serve different roles in the CPU. Registers act as the CPU's immediate workspace, holding the data currently being calculated. Cache memory consist of several increasing-size buffers that sit between the register and RAM, storing frequently accessed data to speed up retrieval. From a size/speed perspective assume the following scale:
@@ -278,11 +322,11 @@ Registers and cache memory are both high-speed temporary tiered storage componen
 A CPU "cache hit" occurs when requested data is found inside a storage tier, whereas a "cache miss" means the data is absent which then forces a lookup in the next slower level: Registers → L1 → L2 → L3 → RAM.
   
 ### Instruction Cycle
-Every action taken on a device, such as typing a key or loading a webpage, is broken down into a cycle of these steps:
+Every action taken on a device, such as typing a key or loading a web page, is broken down into a cycle,determined by the clock, of the following steps:
 - Fetch: the CU retrieves the next instruction from the system's RAM.
-- Decode: the CU deciphers what the instruction means and gathers the required data and components
-- Execute: the ALU or another relevant part performs the requested action.
-- Store / Write-Back: the CPU writes the final results of the execution back into the registers or memory.
+- Decode: the CU deciphers what the instruction means and gathers the required data 
+- Execute: the ALU or another relevant part of the CPU performs the requested actions dictated by the instruction.
+- Store/write-Back: the CPU writes the final results of the instruction back into the registers or RAM.
 
 This four-step sequence happens billions of times *per second*! 
   
@@ -295,16 +339,13 @@ This four-step sequence happens billions of times *per second*!
 There are different types of CPU architectures that determine how a processor executes instructions:
 - x86/x64 (CISC): mostly used in desktops, laptops and servers, produced by Intel and AMD. The CISC instruction sets are suitable for complex instructions and multitasking. 
 - ARM (RISC): used in smartphones, tablets and other IoT devices. There are many producers: Apple Silicon, Qualcomm Snapdragon, Raspberry Ti. ARM relies on simpler instruction sets which is ideal for batter-powered hardware. 
-- RISC-V: an open-source, royalty free architecture increasingly used in microcontrollers, wearables and custom hardware. 
+- RISC-V: an open-source, royalty free architecture increasingly used in micro-controllers, wearables and custom hardware. 
 
 ### CPU As Bottleneck
 The key weakness of a CPU is determined by its first letter "Central": everything has to go through the CPU. This is not always optimal and having dedicated HW run specific types of processes may sometimes be preferable. This is discussed later under "Hardware Acceleration".
-
-### CPU Manufacturing
-@@@ How a CPU is built: move this to the Appendix.
 ________________________________________
 ## RAM
-RAM (Random Access Memory) is a computer's short-term memory. It temporarily stores data and instructions your CPU actively needs to perform tasks, allowing for quick retrieval and smooth multitasking. Unlike a disk, RAM is volatile, meaning all stored data is erased the moment the computer is powered off!
+RAM (Random Access Memory) is a computer's short-term memory. It temporarily stores data and instructions your CPU actively needs to perform tasks, allowing for quick retrieval and smooth multitasking. Unlike a disk (explained later), RAM is volatile, meaning all stored data is erased the moment the computer is powered off!
 
 ### How RAM Works
 To understand RAM, imagine the computer as a physical office. The main storage (SSD/HDD) is a large filing cabinet in the back where all files are permanently kept. The RAM is the desktop. When you want to work on a document or launch an application, the computer grabs that data from the filing cabinet and places it on the desk (the RAM) so it can be accessed instantly.
@@ -327,9 +368,6 @@ People often confuse RAM with storage space. While both are measured in gigabyte
 
 ### Running Out of RAM
 If too manu demanding applications (like video editing software or modern games) put data in RAM, it will fill up. When this happens, the operating system uses "swap space", which compensates by shifting data to your much slower SSD or HDD. You will often notice a significant drop in performance (or "lag") when this occurs.
-
-### RAM Manufacturing
-@@@ move to appendix
 ________________________________________
 ## Controllers
 Controllers are dedicated integrated circuits that manage *data traffic and communication between* CPU, RAM, and connected hardware. They translate high-level CPU commands into the specific signals that components like disk, USB devices, and network cards require to operate smoothly. Controllers generally fall into the following categories, operating either as independent microchips or embedded directly into the motherboard's main chipset:
@@ -394,7 +432,7 @@ Connection Types
 - PS/2 Ports (Legacy): These are older 6-pin mini-DIN connectors. If present, they are color-coded purple for the keyboard and green for the mouse. They are rarely used today, but they have the advantage of being able to send inputs directly to the system without needing software drivers.
 ________________________________________
 ## Screen
-Screens are probably the most essential output device. There are many different aspects to screens (form, type of light use, cabling, refresh rates, colors, etc). On certaind devices the screen acts also the input (touchscreen). This book will not go into the details of these, as much as it did not go into much detail of Keyboard and mouse. 
+Screens are probably the most essential output device. There are many different aspects to screens (form, type of light use, cabling, refresh rates, colors, etc). On certain devices the screen acts also the input (touchscreen). This book will not go into the details of these, as much as it did not go into much detail of Keyboard and mouse. 
 
 Worth mentioning that by construction a PC is deemed to have a screen, but a server is deemed to not have a screen. Neither is strictly always correct, but the assumption will cover all cases in this book.
 ________________________________________
@@ -403,7 +441,7 @@ Hardware acceleration is the use of specialized computer hardware, the hardware 
 
 ### How It Works
 - Offloading & Parallelism: General-purpose CPUs handle many *different kinds* of instructions, while accelerators use specialized circuits or parallel cores to handle narrow, heavy workloads like graphics or matrix mathematics.
-- Benefits: hardware accleration can speed up demanding tasks, lower CPU load so the rest of the system stays responsive, and often reduces power consumption and heat for specialized operations. So the benefit is not just that a required task can run faster, it also avoids that task bogging down the entire PC. 
+- Benefits: hardware acceleration can speed up demanding tasks, lower CPU load so the rest of the system stays responsive, and often reduces power consumption and heat for specialized operations. So the benefit is not just that a required task can run faster, it also avoids that task bogging down the entire PC. 
 - Trade-offs: It requires compatible hardware and software support, increases memory demands, and can occasionally cause driver bugs, visual glitches, or security issues.
 
 ### Typical Use Cases
@@ -439,6 +477,25 @@ Depending on the type of computer two more components are required: power (elect
 ________________________________________
 ## Peripherals
 These are slots for external devices to augment the capabilities of a computer e.g., a printer, USB thumb-stick, joystick, etc. 
+________________________________________
+## BIOS/UEFI
+BIOS (Basic Input/Output System) and UEFI (Unified Extensible Firmware Interface) are low-level motherboard firmware interfaces. Firmware is specialised software, that is part of a computer's motherboard. It explains a computer how to boot up. It often contains some logic to do basic startup tests of the available hardware. UEFI is the modern replacement for BIOS which is now deemed legacy, even though people still tend to use BIOS instead of UEFI: modern PCs use UEFI.
+
+### UEFI Steps
+As we will see in more detail in [Startup & Shutdown](#startup--shutdown), a UEFI performs several steps when a computer is switched on:
+1. Power-On Self-Test (POST): Checks core hardware (CPU, RAM, graphics, storage) for faults.
+2. Hardware initialization: Applies clock, voltage, memory, and peripheral settings.
+3. Boot handoff: Locates a bootable drive, USB installer, or network boot target and loads the OS bootloader.
+
+### BIOS vs. UEFI
+- Architecture & drives: BIOS runs in 16-bit mode with a MBR (Master Boot Record) partitioning, typically capped around 2 TB–2.2 TB boot limits). UEFI runs in 32-bit or 64-bit mode with GPT (GUID Partition Table) partitioning, supporting much larger drives and pre-boot .efi files on an EFI System Partition.
+- Interface & speed: BIOS usually means text menus and keyboard-only navigation. UEFI generally offers graphical menus with mouse support and faster boot paths.
+- Security: UEFI supports Secure Boot to block unauthorized or tampered code before the OS loads, whereas legacy BIOS lacks built-in cryptographic boot verification.
+
+### Common Uses 
+One can enter a different options by entering the *setup*. This requires typing a key when the computer boots e.g., `Del`, `F2`, `F10`, or `Esc` (shortcuts vary by motherboard).
+Within the setup different things can be changed: boot order (if a computer has different Operating Systems, or different versions of the same Operating System, toggling Secure Boot, setting date/time, adjusting fan curves, tuning RAM profiles, ...
+
 
 <div style="break-after: page;"></div>
 
@@ -471,11 +528,11 @@ The key concepts of the OSI are as follows:
 - Each layer 2-6 thus talks to the layer above and below by *encapsulating* data and passing it to the next layer which then encapsulates it in different layers etc. 
 - The physical layer talks only upwards *and* horizontally to another network component using some medium (cabling, air waves)
 - The application layer interacts downwards with the other layers and upwards with the user
-- The practical effect of the above is that from a user perspective it is as if Application layer on a PC like a webbrowser talks to the Application layer on the Server by going from PC's Application layer to the PC's Physical Layer and then from the PC over that physical layer to the Server physical layer all the way up to the Application level of the webserver. 
+- The practical effect of the above is that from a user perspective it is as if Application layer on a PC like a web browser talks to the Application layer on the Server by going from PC's Application layer to the PC's Physical Layer and then from the PC over that physical layer to the Server physical layer all the way up to the Application level of the web server. 
 - In networking lingo, data encapsulated for the purpose of being sent or received is referred to as a *data packet*. 
 ________________________________________
 ## TCP/IP
-The *Transport Control Protocol and Internet Protocol* is the most used networking protocol and covers several aspects of the OSI model from layer 7 to 2 (so it does not include the Physical interconnectivity). As explained above, the concept of TCP/IP is to encapsulate data from the application layer to the link layer and then do the reverse going back up to the application layer. An implementation of the layers for a particular application forms a protocol stack. From lowest to highest, the layers are the link layer, containing communication methods for data that remains within a single network segment (link); the internet layer, providing internetworking between independent networks; the transport layer, handling host-to-host communication; and the application layer, providing process-to-process data exchange for applications as follows:
+The *Transport Control Protocol and Internet Protocol* is the most used networking protocol and covers several aspects of the OSI model from layer 7 to 2 (so it does not include the Physical inter-connectivity). As explained above, the concept of TCP/IP is to encapsulate data from the application layer to the link layer and then do the reverse going back up to the application layer. An implementation of the layers for a particular application forms a protocol stack. From lowest to highest, the layers are the link layer, containing communication methods for data that remains within a single network segment (link); the internet layer, providing inter-networking between independent networks; the transport layer, handling host-to-host communication; and the application layer, providing process-to-process data exchange for applications as follows:
 
 @@@
 insert diagram with a PC, a server, and then the layers
@@ -569,7 +626,7 @@ A Media Access Control (MAC) address is the physical address burned into a devic
 - Structure: The first half (OUI) identifies the hardware manufacturer, and the second half (UAA) is a unique serial number assigned by the manufacturer.
 - Role with IP: When a device sends data on a local network, it uses IP addresses to know the logical source and destination, and uses MAC addresses (resolved via ARP) to deliver the frame to the local target or default gateway router.
 
-The key take-away form MAC addressess is that they are unique and tied to the device on which the NIC is installed. Regardless of where this device connects, it has always the exact same MAC address. This in contract to the IP address which can be different depending on the network the device is connecting to. This becomes important in DHCP, see below. 
+The key take-away form MAC addresses is that they are unique and tied to the device on which the NIC is installed. Regardless of where this device connects, it has always the exact same MAC address. This in contract to the IP address which can be different depending on the network the device is connecting to. This becomes important in DHCP, see below. 
   
 ### Subnetting
 Subnetting divides a larger IP network into smaller subnets by borrowing host bits for the network/subnet portion. A subnet mask (such as 255.255.255.0) or CIDR notation (such as /24) shows how many bits belong to the network. Subnetting helps by:
@@ -589,10 +646,10 @@ How NAT Addressing Works
 - Outbound translation: A laptop at 192.168.1.10 sends a request to a web server at 93.184.216.34, and the NAT router rewrites the private source IP to its public WAN IP (203.0.113.5) while logging the mapping in a translation table.
 - Return routing: When 93.184.216.34 replies to 203.0.113.5, the NAT router checks its translation table and rewrites the destination back to 192.168.1.10.
 - Static NAT: Maps one private IP (192.168.1.50) permanently to one public IP (203.0.113.50), typically for internal web or mail servers that need consistent external reachability.
-- Dynamic NAT: Maps private IPs (192.168.1.10–192.168.1.99) on demand to a shared pool of public IPs (203.0.113.10–203.0.113.20), dropping or queueing new connections if all 11 public addresses are busy.
+- Dynamic NAT: Maps private IPs (192.168.1.10–192.168.1.99) on demand to a shared pool of public IPs (203.0.113.10–203.0.113.20), dropping or queuing new connections if all 11 public addresses are busy.
 - Port Address Translation (PAT / NAT Overload): Maps many private IPs to a single public IP (203.0.113.5) by assigning unique external port numbers—for example, mapping 192.168.1.10:50100 to 203.0.113.5:40001 and 192.168.1.11:50100 to 203.0.113.5:40002—making it standard on home and small business routers.
 
-NAT is extensively used in corporations (to obfuscate the internal IP address of servers and clients alike) as well as by ISP provided routers: the WAN facing IP address is a true IP address that cannot be taken by anyone else. The LAN facing IP addresses of all the devices are likley not unique because the nr of IP addressed in the world is limited.
+NAT is extensively used in corporations (to obfuscate the internal IP address of servers and clients alike) as well as by ISP provided routers: the WAN facing IP address is a true IP address that cannot be taken by anyone else. The LAN facing IP addresses of all the devices are likely not unique because the number of IP addressed in the world is limited.
 ________________________________________
 ## DHCP
 DHCP (Dynamic Host Configuration Protocol) is a TCP/IP application layer protocol that automatically assigns IP addresses and other network settings to devices connecting to a network. It uses UDP (ports 67 for servers and 68 for clients) so devices can get configured without manual setup.
@@ -637,13 +694,26 @@ Step-by-Step Lookup Process:
 
 *********************************************
 # OPERATING SYSTEMS
-Originally, this chapter was not meant to exist. However, the more I worked on the Kernel chapter, the more an understanding of the "basics of an Operating System" seemed relevant. There are so many different way to approach an Operating System. The one chosen is based on Remzi and Andrea Arpaci-Desseau from the University of Wisconsin, in their free and online work called "Operating Systems: three easy pieces", see [Bibliography](#bibliography)). 
-Their dialogue-based approach is obviously factual (they teach computer science!), but more importantly it has an elegance borne of simplicity. In their approach, an Operating System do three essential things: 
-1. Virtualise resources creating an illusion to many programs that they each have unique access to physical resources. 
-2. Manage concurrency, reinforcing the illusion.
-3. Making the entire illusion persistent. 
+Originally, this chapter was not meant to exist. However, the more I worked on the Kernel chapter, the more an understanding of the "basics of an Operating System" seemed relevant. 
+To give some context, and depending on how one looks at "Operating System" the following is a quick overview of the essential Operating Systems deployed in the world (based on stats from StatCounter as of Dec 2026, knowing that StatCounter measures *consumer* devices not *servers* and *supercomputers*):
 
-Later versions of their work added security as an essential layer and this will be discussed here as well. In addition, i will add Networking in this book's chapter on Operating Systems.
+- Google's Android ~45% (and Android is based on Linux)
+- Microsoft's Windows ~28%
+- Apple's IOS ~18%
+- Apple's MacOS ~4%
+- Linux ~2% 
+
+These are the main Operating Systems. One could wonder if they all operate the same way, at least conceptually. Turns out, they do. Therefore, an essential understanding of Operating Systems seemed worthwhile.
+  
+There are many different way to approach an Operating System. The one chosen is based on Remzi and Andrea Arpaci-Desseau from the University of Wisconsin, in their free and online work called *Operating Systems: Three Easy Pieces*, commonly referred to as *OSTEP* see [Bibliography](#bibliography)). Their dialogue-based approach is obviously factual (they teach computer science!), but more importantly it has an elegance borne of simplicity. In this approach, an Operating System does three essential things: 
+
+1. *Virtualise* physical resources creating an illusion to programs that they each have unique access to these resources. 
+2. Manage *concurrency* to reinforce the illusion.
+3. Making the entire illusion *persistent*. 
+
+Later versions of their work added *security* as an essential layer and this will be discussed here as well. Their book uses UNIX as the underlying example, but the concepts also work on say Windows Operating Systems or MacOS, IOS. There are some differences in naming conventions and some architectural implementation differences which are briefly mentioned in the Appendix in [A. OSTEP UNIX vs Windows](#a-ostep-unix-vs-windows). 
+
+This chapter uses several terms discussed in chapter [Hardware](#hardware) specifically the sections [CPU](#cpu) and [RAM](#ram).
 
 This chapter has the following sections:
 - [Why an OS](#why-an-os)
@@ -653,22 +723,40 @@ This chapter has the following sections:
 - [Security](#security)
 ________________________________________
 ## Why an OS
-Before diving into the three essential concepts of what an Operating System (OS) is expected to achieve, it is important to look at what hardware (HW) the OS interacts with on a very, very low level. They are CPU, Memory and Disk. Yes there are other things that make a computer tick as we saw in the chapter on Hardware (HW) and which we will also see in more detail in the chapter on the [Kernel](#kernel) and [Startup & Shutdown](#startup--shutdown). However, from a *running OS* perspective, those three are the most essential ingredients.
+Before diving into the three essential concepts of what an Operating System (OS) is expected to achieve, it is important to look at what hardware (HW) the OS interacts with on the lowest possible level. These are: CPU and memory (RAM) with an additional use of disks. Yes there are other things that make a computer tick as we saw in the chapter on Hardware (HW) and which we will also see in more detail in [Kernel](#kernel) and [Startup & Shutdown](#startup--shutdown). However, from a *running OS* perspective, those three are the most essential ingredients.
 
-With these three key HW components out of the way, the next thing we'd want to know is what the OS should do in relation to this HW. The OS should allow *programs* to *run* so they can use that HW for the *intended purpose* of the program.
-A program here is a piece of software written to perform one or more specific functions. These functions determine the purpose of a program: a game, a word processor, a statistical analysis package, etc. Some functions may require very little access to hardware, others may require more. But all functions will require simple to very complex computations (positioning of cursor on a screen, to a complex mathematical simulation). Running a program means using the essential HW (CPU, memory, disk) to perform all necessary calculations.
-
-The next chapters dive into how an OS achieves the running of *any* program using the essential HW of CPU, Memory and Disk. 
+With these three key HW components out of the way, the next thing we'd want to know is what the OS should do in relation to this HW. The OS should allow *programs* to *run* so they can use that HW for the *intended purpose* of the program. A program here is a piece of software written to perform one or more specific functions. These functions determine the purpose of a program: a game, a word processor, a statistical analysis package, etc. Some functions may require very little access to hardware, others may require more. But all functions will require simple to very complex computations e.g., positioning of cursor on a screen, simulation of an airplane's flight path. Running a program means using the essential HW (CPU, memory, and possibly disk) to perform *calculations*. These calculations are of the arithmetic type like 2 + 4.12348372 as well as logical ones: AND, OR, NOT, FALSE, TRUE, etc. 
+  
+The next chapters dive into how an OS achieves the running of *several programs simultaneously* using the essential HW of CPU, Memory and Disk. 
 ________________________________________
 ## Virtualisation
 
+### Overview
+The short version of virtualisation is to give the illusion to programs they have access to all  resources they need: CPU and RAM whilst keeping *control* of the structure that achieves this. That is it. This means there has to be some method to *virtualise CPU* and *virtualise RAM* and maintain that virtualisation throughout the entire time the computer is up and running and new programs start, stop, re-start etc. 
+
+### Process
+The first element to virtualisation is to use the concept of a *process*. A process is really an abstraction of part or whole of a running program. A process is defined by its *machine state* composed of *address space* (memory it can access, more on this later), *register state* (program counter, pointers) and I/O state for any files that it has opened. 
+
+
+### CPU Virtualisation
+
+
+### RAM Virtualisation
+
+
+
+@@@ address space
+
 ________________________________________
 ## Concurrency
+
+### Overview
 
 ________________________________________
 ## Persistence
 
 @@@ INtertwine the network in here.
+@@@ I/O resources (files, sockets, etc)
 
 ________________________________________
 ## Security
@@ -920,7 +1008,7 @@ Hardware → Kernel & Driver → sysfs → udev → /dev → Application
 This flow is detailed below: 
 - Hardware Detection: bus subsystems (like PCI or USB) detect physical hardware and notify the Kernel.
 - Driver Binding: the Kernel matches the hardware ID to an appropriate driver through its loadable kernel modules framework (see below) and emits a uevent (kernel event) to user space.
-- `sysfs` (`/sys`): the kernel exports an in-memory Virtual Filesystem `sysfs` containing structured metadata, power states, and device hierarchies allowing users *and* `udev` to read from!
+- `sysfs` (`/sys`): the kernel exports an in-memory Virtual File system `sysfs` containing structured metadata, power states, and device hierarchies allowing users *and* `udev` to read from!
 - `udev`: the user-space device manager daemon listens for uevents via Netlink sockets. It checks rules in `/etc/udev/rules.d/` to load necessary modules, apply permissions, and create persistent device names.
 - Device Nodes (`/dev`): udev dynamically creates special device files in `/dev` (such as `/dev/sda` for a disk) that applications read from or write to
 
@@ -952,13 +1040,13 @@ Thus, `/dev/sda` is the entire first SATA or SCSCI drive and `/dev/sda1` is the 
 
 ### Loadable Kernel Modules
 Drivers are part of the Kernel as LKMs or loadable kernal modules. Thus, each new Linux version can add new drivers for new hardware (because new PCs, servers, disks, etc are continuously created). 
-Loadable kernel modules (LKMs) are object files containing code that can be dynamically inserted into or removed from the running Kernel. They extend the core capabilities of the Kernel on demand —such as adding support for new hardware or filesystems— without requiring to rebuild the entire kernel or reboot the system.
+Loadable kernel modules (LKMs) are object files containing code that can be dynamically inserted into or removed from the running Kernel. They extend the core capabilities of the Kernel on demand —such as adding support for new hardware or file systems— without requiring to rebuild the entire kernel or reboot the system.
   
 Unlike standard applications that run in restricted "user space," an LKM executes directly in Kernel space. Once loaded, it becomes an integrated part of the running kernel and shares its full system privileges and memory space. When the module is no longer needed, it can be unloaded to free up system memory. Linux uses specific names and file extensions (`.ko` files). 
   
 Common Uses  
 - Device drivers: allows Kernel to communicate with hardware like graphics cards, USB devices, and network adapters.
-- Filesystem drivers: enables the system to read and write different storage formats (such as ext4, NTFS, or NFS).
+- File system drivers: enables the system to read and write different storage formats (such as ext4, NTFS, or NFS).
 - Network protocols: allows implementing specialized networking features, packet filters, or firewall rules.
 - System utilities: allows adding virtual terminals, binary format interpreters, or security monitoring tools.
    
@@ -979,8 +1067,9 @@ From a user perspective a file in Linux has several properties. The essential pa
 ```  
 37794968 -rwxr-xr-- 1 sandman sandman 6602 Nov 14 17:18 backup.sh
 ```
-  
-- Inode nr: 37794968 in above output, the unique id of the file within the filesystem (further explained below) 
+
+#### File Details
+- Inode nr: 37794968 in above output, the unique id of the file within the file system (further explained below) 
 - File Type: the first character on above output: regular file (-), directory (d), symbolic link (l), block device file (b), character device file (c), named pipe(p) and local socket file (s)
 - File Permissions: the next 9 characters i.e., `rwxr-xr--` which means: 
     - 3x user access rights: `r` (read), `w` (write), `x` (execute) 
@@ -1001,11 +1090,11 @@ NB: the format of the above output can be tweaked with many different `ls` optio
 NB: the fact that user and group are both 'sandman' in the above output is because the Linux installation on which this book was written is on a Laptop and elaborate user/group configurations are unnecessary and default to GID = UID. 
 NB: the type of file does not necessarily have to be represented on a physical disk. Inodes are also used in the VFS for sockets for example and they may live entirely in the virtual VFS namespace. 
   
-The file type "Directory" is just a table of inodes vs file names. When doing `ls filename` Linux fetches the inode mapped to "filename" in that table, and from the inode Linux gets all details of the actual file. A file does thus not actually know its own name it only knows its inode! The filename is thus only known to the "Directory" that holds the file!
+The file type "Directory" is just a table of inodes vs file names. When doing `ls filename` Linux fetches the inode mapped to "filename" in that table, and from the inode Linux gets all details of the actual file. A file in Linux does thus not actually know its own name it only knows its inode! The filename is only known to the "Directory" that holds the file!
    
 The permissions of the containing directory determine the ability to rename and delete files. Specifically, to delete/rename a file, a user needs to have write and execute rights i.e., transversal permissions on the containing directory, and the file in question must not be immutable. (Under these circumstances, a non-privileged user can even delete files owned by root.)
  
-Sticky Bit 
+#### Sticky Bit 
 The sticky bit is a permission flag in Unix-like operating systems that restricts who can delete or rename files inside a shared directory to the file's owner, the directory's owner, or the root user. Even if multiple users have write permission to the folder, they cannot remove or rename files or directories owned by others. It looks like this in with `ls -l`:
 
 ```
@@ -1014,25 +1103,24 @@ The sticky bit is a permission flag in Unix-like operating systems that restrict
 
 The "T" signifies that other users cannot delete the file except owner user and group user. 
  
-Set UID 
+#### Set UID 
 The Set UID or SUID is a special access right on an executable file. Instead of running such file with the access rights of the user running the command, it will be run with the access rights of the owner of the file (most often root). This is sometimes required for the execution of the program, yet withoug risking damage to the system. For example setting a user's own password. Running `ls -l` on the `passwd` binary will show:
 
 ```
 -rwsr-xr-x 1 root root 64152 May 30  2024 /usr/bin/passwd
 ```
   
-Restricted Deletion  
+#### Restricted Deletion 
 It is possible to restrict deletion of files to only the owner of the files (and privileged users), by setting the 'sticky bit' (also known as the 'restricted deletion flag') on the containing directory using: chmod +t directory. A directory with the sticky bit set, displays a 't' (e.g. drwxr-xr-t) this can also be set in 'octal' form by prefixing the 3 digit octal code with a '1' e.g., chmod 1755 directory. Linux ignores sticky bit on files - although some other operating systems do assign meaning to it. 
   
-Read Permissions  
+#### Read Permissions 
 Note that read permission on the containing directory is not required to delete files. Without it, you will still be able to delete the file, if the full name is known, although you will not be able to 'read' the contents of the directory e.g., without read permissions you cannot run `ls`.
   
-Immutable Files  
+#### Immutable Files  
 By making a file immutable i.e., `chattr +i` neither the owner nor other users (including privileged users) will be able to delete (or rename, link to, or modify) the file, even if they have write permissions on the directory (only the superuser can remove this). 
 
 ### File Descriptor
-It was mentioned above that anything in Unix is a file (descriptor). This is an essential concept and needs to be well understood. 
- 
+It was mentioned above that "anything in Unix is a file (descriptor)". This is an essential concept and needs to be well understood. 
 A file descriptor (`FD`) is a small, non-negative integer handle that a process uses to refer to an open input/output resource—such as a file, pipe, network socket, or terminal—managed by the operating system kernel. This is worth re-iterating: an `FD` is an integer nr, *specific to a process*. An `FD` refers or maps to an actual resource which is often a file, but can also be something else maintained within the VFS of the Kernel including network resources. The `FD` is part of Process managment, but its pointer is into the VFS. 
  
 Every Linux process automatically starts with three reserved standard descriptors:
@@ -1063,9 +1151,9 @@ Every drive has a *partition table* that tells the system how the drive has been
 It is possible to create more partitions then the partition table would allow you to by using *Logical Volume Manager (LVM)* which also has the advantage to allocate space dynamically. The logic of this is for a future version of this book. 
 
 ### File Systems
-A File System is the underlying software architecture that dictates how raw bytes are written onto the physical disk. It determines and manages file name definitions, creation timestamps, and permissions. Typical filesystems include: `ext4`, `XFS`, `FAT32`, or `NTFS`. To create a file system in a partition one has to *format* that partition with the desired file system. 
+A File System is the underlying software architecture that dictates how raw bytes are written onto the physical disk. It determines and manages file name definitions, creation timestamps, and permissions. Typical file systems include: `ext4`, `XFS`, `FAT32`, or `NTFS`. To create a file system in a partition one has to *format* that partition with the desired file system. 
 
-Two key data-protection techniqeus should be discussed as part of file systems: *Journaling* and *Copy-on-Write (CoW)*.
+Two key data-protection techniques should be discussed as part of file systems: *Journaling* and *Copy-on-Write (CoW)*.
   
 1. Journaling a.k.a. Write-Ahead-Logging (WAL) is a logic to first write on a Journal the intended disk-write actions without actually making any changes, as follows:
     - Step 1 (Log): The file system writes the planned changes to the journal.
@@ -1085,7 +1173,7 @@ Why CoW is important
 Because original data is never overwritten while an update is happening, a crash mid-write leaves the old version 100% intact—making partial, corrupted writes virtually impossible. Furthermore, because old blocks are kept intact, CoW enables instant, zero-cost snapshots (backups of your system at a specific point in time) and efficient file cloning without duplicating storage space. Examples: ZFS, Btrfs, APFS.
 
 ### Inode Revisited
-An inode (short for index node) is a data structure in a given filesystem. The inode stores metadata *and* disk block locations for a file or directory within the filesystem. Each inode has a unique inode number within its filesystem but (as we saw above) it does *not* store the file name nor the file's actual content. This also means that two different filesystems can (and will likely) have the same inodes. When Linux uses inodes in the VFS, it does not just use the inode, but more specifically the inode on a given device i.e., VFS uses `st_dev` (the device structure) and the `st_ino` (the inode structure) combined. 
+An inode (short for index node) is a data structure in a given file system. The inode stores metadata *and* disk block locations for a file or directory within the file system. Each inode has a unique inode number within its file system but (as we saw above) it does *not* store the file name nor the file's actual content. This also means that two different file systems can (and will likely) have the same inodes. When Linux uses inodes in the VFS, it does not just use the inode, but more specifically the inode on a given device i.e., VFS uses `st_dev` (the device structure) and the `st_ino` (the inode structure) combined. 
   
 #### Inode properties
 - Metadata & attributes: File type, permissions (read, write, execute), owner user ID (UID), group ID (GID), file size, link count, and timestamps (such as access, modification, and change times).
@@ -1093,20 +1181,20 @@ An inode (short for index node) is a data structure in a given filesystem. The i
   
 #### Inodes in Practice
 - File names live in directories: A directory is a just a special file which stores filename and maps those human-readable file names to inode numbers. Renaming or moving a file within the same file system usually keeps the same inode number. A Directory, a special file, also has an inode!
-- Hard links: Multiple file names (hard links) can point to the same inode number within the same filesystem, sharing the underlying file and metadata. 
-- Hard LInk limitation: because hardlinks are inode links within a filesystem, it is not possible to create a hardlink to a file on another filesystem!
+- Hard links: Multiple file names (hard links) can point to the same inode number within the same file system, sharing the underlying file and metadata. 
+- Hard LInk limitation: because hardlinks are inode links within a file system, it is not possible to create a hardlink to a file on another file system!
 - Inode limits: Each file or directory typically uses one inode. If a file system runs out of inodes, new files cannot be created even if free disk space remains.
 
-Inodes are a Unix concept. On the Mirosoft windows-based FAT and NTFS filesystems, for example, there are no inodes. FAT has a completely different logic alltogether which Linux translates into "fabricated inodes* and the File Ids on NFTS are used as inodes (but are not entirely the same). 
+Inodes are a Unix concept. On the Mirosoft windows-based FAT and NTFS file systems, for example, there are no inodes. FAT has a completely different logic alltogether which Linux translates into "fabricated inodes* and the File Ids on NFTS are used as inodes (but are not entirely the same). 
 
 ### Loop Devices
-A loop devices is a virtual block device that allows a regular file to be accessed as if it were a physical hard drive or disk partition. It bridges the gap between files in a filesystem and the operating system's hardware-level storage interface. It is heavily used for snap packages (see Package Management further below).
+A loop devices is a virtual block device that allows a regular file to be accessed as if it were a physical hard drive or disk partition. It bridges the gap between files in a file system and the operating system's hardware-level storage interface. It is heavily used for snap packages (see Package Management further below).
 
-### Temp Filesystems
+### Temp File systems
 Temporary file systems (tmpfs) are mounted directly into RAM rather than a physical hard drive. They provide high-speed scratch space for caching, buffering, and intermediate processing. Because they are stored in memory, their contents are volatile and automatically wiped when the system reboots. Linux utilises these memory-backed file systems alongside conventional on-disk temporary directories to manage short-lived data efficiently.
 
 ### VFS Revisited
-Armed with above knowledge we can now understand that the Kernel's knowledge of a filename on a filesystem in a mounted partition attached to the root directory `/` is all kept in-memory and thus readily accessible (read: fast).
+Armed with above knowledge we can now understand that the Kernel's knowledge of a filename on a file system in a mounted partition attached to the root directory `/` is all kept in-memory and thus readily accessible (read: fast).
 ________________________________________
 ## System Call Interface
 Applications running on the system communicate with the Kernel via *system calls*: 
@@ -1269,7 +1357,7 @@ To protect against bugs in the kernel itself, the Kernel Self-Protection Project
 - Linux Audit & eBPF. The kernel includes an audit subsystem that logs security-relevant events (like file access or syscall failures) to user space. Modern systems also use eBPF (Extended Berkeley Packet Filter) and KRSI (Kernel Runtime Security Instrumentation) to monitor and block suspicious kernel behavior in real time without modifying kernel source code. 
   
 ### User Authentication 
-User Authentication is performed in user space and establishes who is who. Although it is not part of the Kernel, the result of it is used within the Kernel and its mechanics are thus important. The user running a command combined with File Permissions estbalish the basic Linux layer of security in userland enforced by the Kernel. 
+User Authentication is performed in user space and establishes who is who. Although it is not part of the Kernel, the result of it is used within the Kernel and its mechanics are thus important. The user running a command combined with File Permissions establish the basic Linux layer of security in userland enforced by the Kernel. 
   
 Users and groups have an id (nr 0 - 100 000) with root = 0. The id is linked to a name like sandman etc. There are two types of ids: real and effective. In general the real id (RUID, RGID) are enough to execute commands. But some programs like passwd, sudo have a setuid i.e., they allow the program to be run as root, even if a regular user does not have root privilege. When running such command, the Id used is the one of the owner of the file i.e., the effective EUID is the owner of the file, not the user running the command! 
   
@@ -1332,20 +1420,20 @@ Firmware is the built-in, low-level software programmed directly into a hardware
 2. Bootloader 
 Once a bootable device is found, firmware passes control to the bootloader. Modern Linux uses GRUB 2 (Grand Unified Bootloader). 
 - Boot Menu: GRUB displays a menu allowing you to choose which kernel or operating system to boot.
-- Loading phase: It loads both the compressed Linux Kernel image and a temporary root filesystem (`initramfs`) into the computer's RAM.
+- Loading phase: It loads both the compressed Linux Kernel image and a temporary root file system (`initramfs`) into the computer's RAM.
  
 3. Kernel Initialisation 
 Once GRUB loads the Kernel, the Kernel takes charge of your hardware. 
 - Decompression: kernel decompresses itself directly into memory.
 - Hardware Detection: detects and initializes system hardware, loading essential device drivers (for which it needs the next phase).
  
-4. Initrmfs (Initial RAM Filesystem)
+4. Initrmfs (Initial RAM File system)
 Before the Kernel can access the main hard drive, it needs specialized drivers like NVMe or SCSI. 
 - Kernel mounts `initrmfs` in memory to act as a stepping stone.
-- Kernel loads required hardware drivers, finds the actual persistent root filesystem, and prepares to transition to this final filesytem.
+- Kernel loads required hardware drivers, finds the actual persistent root file system, and prepares to transition to this final filesytem.
  
 5. `systemd` 
-Once the real and final root filesystem is mounted, the kernel unloads `initramfs` and initiates the very first user-space program. On modern Linux distributions, this is `systemd`.
+Once the real and final root file system is mounted, the kernel unloads `initramfs` and initiates the very first user-space program. On modern Linux distributions, this is `systemd`.
 - PID 1: `systemd` is assigned PID 1 and acts as parent of all other processes.
 - Dependency Management: `systemd` reads configuration files called unit files and begins starting all background services in parallel e.g., networking, audio, cron jobs.
  
@@ -1353,7 +1441,7 @@ Once the real and final root filesystem is mounted, the kernel unloads `initramf
 `systemd` then launches a Display Manager (like GDM of GNOME or LightDM) for a graphical interface or a getty process for a text-based terminal. The system displays a login prompt, allowing to access the desktop or shell. 
 ________________________________________
 ## Shutdown Cycle
-The Linux shutdown process ensures data integrity by safely stopping applications, flushing cached memory to disk, and gracefully unmounting filesystems before powering off. It runs through 5 core phases: 
+The Linux shutdown process ensures data integrity by safely stopping applications, flushing cached memory to disk, and gracefully unmounting file systems before powering off. It runs through 5 core phases: 
  
 1. Command initialization 
 When you run a command like `sudo shutdown now` or `sudo systemctl poweroff`, the init system (usually `systemd`) takes control and blocks any further user logins by creating a `/run/nologin` file. 
@@ -1362,9 +1450,9 @@ When you run a command like `sudo shutdown now` or `sudo systemctl poweroff`, th
 - `SIGTERM`: init system sends a termination signal (`SIGTERM`) to all running processes and services. This gives them time to save their states, close files properly, and exit gracefully.
 - `SIGKILL`: A timer (usually 90 seconds) begins. If any straggler processes refuse to close, init forcefully kills them using `SIGKILL`.
  
-3. Filesystem and Disk Cleanup 
-- Syncing Disks: The `sync` command is called to flush all filesystem buffers and cached data out to physical disks. 
-- Unmounting: The system unmounts all active disk partitions one by one. Finally, the root filesystem is remounted as "read-only" to ensure no more data can be written. 
+3. File system and Disk Cleanup 
+- Syncing Disks: The `sync` command is called to flush all file system buffers and cached data out to physical disks. 
+- Unmounting: The system unmounts all active disk partitions one by one. Finally, the root file system is remounted as "read-only" to ensure no more data can be written. 
  
 4. Kernel Shutdown 
 The kernel takes over to wrap up operations: 
@@ -1404,7 +1492,7 @@ Unlike the older init system that ran startup scripts one after another, `system
 Everything `systemd` manages is configured as a *unit file* (typically stored in `/usr/lib/systemd/system/` or `/etc/systemd/system/`). The type of unit is indicated by the extension of the file. Common types of units (and thus file extensions) include:
 - `.service`: Background daemons (e.g., web servers, SSH).
 - `.socket`: Network or inter-process communication (IPC) sockets.
-- `.mount`: Filesystem mount points, often generated from `/etc/fstab`.
+- `.mount`: File system mount points, often generated from `/etc/fstab`.
 - `.target`: Groups of units used to synchronize startup states (replacing traditional "runlevels," such as multi-user.target or graphical.target).
 - `.timer`: schedules tasks to run at specific times or intervals, a modern replacement of `cron`.
 - `.path`: watches specific files or directories for changes and triggers a service when an event occurs. 
@@ -1477,7 +1565,7 @@ ________________________________________
 This systemd service listens for hardware events from the kernel and dynamically creates device nodes e.g., network interfaces like `eth0` or `wlan0` in the dedicated device directory `/dev`.
 ________________________________________
 ## systemd-tmpfiles
-Creates, cleans, and manages temporary files and volatile directories (`/tmp`, `/run`, `/dev/shm`). The filesystem used on such temporary files can then be created as `tmpfs`. 
+Creates, cleans, and manages temporary files and volatile directories (`/tmp`, `/run`, `/dev/shm`). The file system used on such temporary files can then be created as `tmpfs`. 
 ________________________________________
 ## systemd-networkd 
 The `systemd-networkd` is common on servers/containers. On desktops and laptops it is more likely to find its equivalent: `NetworkManager`. It configures IP addresses, routes, and DHCP leases.
@@ -1595,7 +1683,7 @@ When a command like `ls` is typed in a `bash` shell sessions, data flows through
 5. `bash` writes command output back to `/dev/pts/0` (via file descriptors 1 and 2), which the kernel delivers to the PTY master to be drawn on your screen.
   
 Why it is numbered 0? 
-`/dev/pts` stands for pseudo-terminal slave (mounted via the `devpts` virtual -thus in memory entirely- filesystem). The number 0 is simply an index assigned dynamically by the kernel. If you open a second terminal tab or window, the Kernel will create `/dev/pts/1` for that new session.
+`/dev/pts` stands for pseudo-terminal slave (mounted via the `devpts` virtual -thus in memory entirely- file system). The number 0 is simply an index assigned dynamically by the kernel. If you open a second terminal tab or window, the Kernel will create `/dev/pts/1` for that new session.
 
 ### The prompt
 From a user perspective, when typing in a TTY (pseudo or not) one can see every character being typed often after a specific character that keeps returning, e.g.:
@@ -2106,6 +2194,7 @@ unset
 System utilities refers to the total of User space software (applications) used to maintain and investigate a (poorly) working Linux setup. It assumes the person using it has a basic understanding of the previous sections. Often these are also referred to as System Admin Utilities or Sysadmin Utils or Sysadmin Tools, but that is not entirely correct, as the Utils include basic commands as well. 
   
 While there is no single universal standard, industry certifications (such as RHCSA, CompTIA Linux+, and LPIC) and sysadmin documentation generally organize Linux administration tools into ten core functional domains plus an additional and initial documentation domain as follows:
+
 - [Help & Documentation](#help--documentation)
 - [System & Service Management](#system--service-management)
 - [Process & Performance Monitoring](#process--performance-monitoring)
@@ -2118,7 +2207,7 @@ While there is no single universal standard, industry certifications (such as RH
 - [Logging & Troubleshooting](#logging--troubleshooting)
 - [Automation, Containers & Infrastructure as Code](#automation-containers--infrastructure-as-code)
 
-The following sections provide only a high level overview of the type of functions that a sysadmin (and also basic users) have access to. Details including configuration and examples for each are provided in the accompagnying book [Linux Admin](./Linux-Admin.md).
+The following sections provide only a high level overview of the type of functions that a sysadmin (and also basic users) have access to. Details including configuration and examples for each are provided in the accompanying book [Linux Admin](./Linux-Admin.md).
 ________________________________________
 ## Help & Documentation
 
@@ -2162,7 +2251,7 @@ Covers partitioning, logical volume management, formatting, mounting, and checki
 ### Partitioning & Volumes
 fdisk, parted, lsblk, blkid, LVM tools (pvcreate, vgcreate, lvextend).
 
-### Filesystems & Mounts
+### File systems & Mounts
 mkfs, fsck, mount, umount, /etc/fstab.
 
 ### Space & File Inspection
@@ -2181,7 +2270,7 @@ grep, awk, sed, cut, sort, uniq, tr, diff.
 vim, nano, less, head, tail, cat.
 ________________________________________
 ## User, Group & Permission Management
-Controls identity, authentication, and access control lists across the filesystem.
+Controls identity, authentication, and access control lists across the file system.
 
 ### Accounts & Groups
 useradd, usermod, userdel, groupadd, passwd, chage.
@@ -2353,7 +2442,7 @@ Stackoverflow: <https://stackoverflow.com/>
 *********************************************
 # APPENDIX
 
-This chapter contains specific topics that would have cluttered the main body of the book. Topics are in alphabetical order.
+This chapter contains specific topics that would have cluttered the main body of the book but which may be of interest to the reader. Topics are in alphabetical order.
 ________________________________________
 ## A. Essential Linux Files
 This section discusses where essential types of files can be found, grouped by a loosely defined 'function'.
@@ -2372,17 +2461,12 @@ Sockets
 /all binaries
 
 /proc/<PID>/fd
-
-
-
 ________________________________________
 ## A. Data Centres
-
 
 @@@ Hypervisors
 @@@ vmware
 @@@ etc
-
 
 ________________________________________
 ## A. Encodings
@@ -2448,13 +2532,14 @@ On a real payload the ratio is boringly exact:
 (1368, not 1365.33) — the ceiling, rounded up to a multiple of 4. If you are budgeting storage, Base64 costs 33% on top; if you are budgeting it badly, you Base64 the ciphertext and then hex it, and pay 2.67×.
 
 ### Base64 is not encryption
-This is the confusion worth killing outright:
+Sometimes Base64, as it seems complex, seems like some form of encryption, similar to hashing. This is wrong for the simple reason that given a Base64 text, it is possible to get back to the original text. 
 
 stored   : Y2FyZD00MTExMTExMTExMTExMTEx
 length   : 28 characters for 21 bytes
 decoded  : b'card=4111111111111111'
   ok      the 'encoded' secret comes straight back, with no key involved
   ok      the output is all printable Base64 characters: it merely *looks* scrambled
+
 Twenty-one bytes in, twenty-eight characters out, and the card number sits in the middle of it. Base64 has no key, no secret, and no computational cost — decoding is a table lookup. It is a transport encoding: it protects your data from transport, not from people.
 
 The same is true of hex, URL-encoding, JSON string escaping, and gzip. None of them is a security boundary, and "it looks scrambled" is not a property.
@@ -2488,7 +2573,6 @@ ________________________________________
 ## A. Environment Variables
 Below follows a list of often mentioned Environment Variables"
 
-
 `HOME`
 
 `$IFS` : 
@@ -2510,7 +2594,57 @@ Hashing is a one-way cryptographic method used in many applications, including u
 - $salt$ = random string added to password before hashing so that identical passwords produce completely different hashes (protects against rainbow tables hacking)
 - $hash$ = the actual calculated hash
 When a user types his password, it is salted with $salt$, then run through the Hash algorithm in $id$, which produces a hash. This hash is compared to $hash$. If it is the same the password is deemed the same. 
+________________________________________
+## A. Markdown in Browsers
+The following are the instructions to have your browser display Markdown text in a browser.
 
+### Google Chrome
+1. Install the extension. Open the Markdown Viewer on the Chrome Web Store and click Add to Chrome.
+2. Open extension settings. Type chrome://extensions into your address bar and press Enter.
+3. Enable local file access. Find Markdown Viewer, click Details, and toggle on Allow access to file URLs.
+4. View your file. Drag and drop any .md file directly into an open Chrome tab, or press Ctrl + O (Cmd + O on Mac) to open it.
+
+### Microsoft Edge
+1. Install the add-on. Visit Markdown Viewer on Microsoft Edge Add-ons and click Get.
+2. Open extension settings. Type edge://extensions into the address bar and press Enter.
+3. Enable local file access. Locate Markdown Viewer, click Details, and check the box for Allow access to file URLs.
+4. View your file. Drag your .md file into an Edge window, or right-click the file on your computer and choose Open with > Microsoft Edge.
+
+### Mozilla Firefox
+1. Install the add-on. Go to Markdown Reader on Firefox Add-ons (or another preferred Markdown add-on) and click Add to Firefox.
+2. Confirm permissions. Click Add on the browser prompt to finish the installation.
+3. Check local file access. Type about:addons into the address bar, click on your Markdown add-on, open the Permissions tab, and ensure Access your data for files (if listed) is toggled on.
+4. View your file. Drag and drop a .md file into Firefox, or use Ctrl + O (Cmd + O on Mac) to open it from your computer
+
+________________________________________
+## A. OSTEP UNIX vs Windows
+The concepts discussed in Operating Systems: Three Easy Pieces (OSTEP) are applicable to most if not all Operating Systems. Looking at the bigger ones, Linux (UNIX based), MacOS (also UNIX based), IOS (also UNIX based) and Microsoft Windows (Windows based) a quick comparison may proof worthwhile.
+
+### Core Concepts
+Both operating systems exist to manage and control hardware and provide abstractions for programs through:
+- Virtualization: Windows and UNIX virtualize the CPU and memory.
+- Concurrency: Both support multi-threaded programming, preemptive multitasking, and synchronization primitives to prevent race conditions.
+• Persistence: Both manage non-volatile storage using file systems (e.g., NTFS on Windows; ext4 or APFS on UNIX-like systems) to organize data into directories and files, using caching and journaling to maintain speed and integrity.
+
+### System Calls
+While UNIX exposes its system calls directly to programmers through standard C library wrappers, Windows abstracts its low-level system calls behind a massive layer of user-mode libraries called the Win32 API (e.g., kernel32.dll).
+
+|Concept/Action|	UNIX / POSIX System Call| 	Windows Equivalent (Win32 API)|
+|:---|:---|:---|
+|Open / Create File|`open()` |`CreateFile()` |
+|Read / Write Data |	`read()`, `write()` |`ReadFile()`, `WriteFile()` |
+|Close File	|`close()` 	|`CloseHandle()` |
+|Create Process |`fork()` + `exec()`	 | `CreateProcess()` |
+|Wait for Process|`wait()` / `waitpid()` |	`WaitForSingleObject()` |
+|Allocate Memory	|`mmap()` / `sbrk()` |`VirtualAlloc()`|
+
+### Major Architectural Differences
+Beyond naming, Windows and UNIX handle a few fundamental operations in very different ways:
+- Process Creation (fork vs. CreateProcess): UNIX splits process creation into two steps: `fork()` which *clones* the entire running process, and `exec()` which replaces its memory with a new program code. Windows does not have a native `fork()`, instead, `CreateProcess()` builds a brand-new, empty process and loads the target executable into it in a single step.
+- *Everything is a File* vs. *Objects and Handles*: UNIX treats almost all resources (regular files, directories, network sockets, and hardware devices) as file descriptors that one interacts with using `read()` and `write()`. Windows is *object-oriented at the kernel level*. Thus, processes, threads, files, and synchronization events are all distinct kernel objects accessed via references called Handles.
+- Kernel Design: Traditional UNIX and Linux use a *monolithic kernel*, where core OS services (file systems, device drivers, networking) run together in kernel space. Windows uses a hybrid kernel (Windows NT architecture), which keeps hardware abstraction, microkernel-like message passing, and executive services modularized while still running them in kernel mode for speed.
+
+Worth noting is that modern Windows versions include the *Windows Subsystem for Linux (WSL)* which allows running native Linux binaries and using true UNIX-like system calls like `open()`, `read()`, `write()` etc.
 ________________________________________
 ## A. Quoting Examples
 
@@ -2697,7 +2831,6 @@ In the following cases *zero or more exact count of* `space`s *do* matter:
 
 ### Summary
 Think of `bash` as tokenising by *white space first*: if a construct expects no space, adding one breaks it; if a construct expects a separator, leaving it out fuses tokens together and it breaks again. The biggest trap is probably at the boundary of *none vs one* `space`. 
-
 ________________________________________
 ## A. Todo
 This is a non-exhaustive list of expected updates. The items use Objective Notation, as discussed in the appendix of another book I wrote: *Management Framework*, which can be found here <https://github.com/stelzinga/MF>
