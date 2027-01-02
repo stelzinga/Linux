@@ -12,7 +12,7 @@
 *********************************************
 
 
-# Linux - Admin
+# LINUX - ADMIN
 
 #### Author: Sander T. Elzinga
 

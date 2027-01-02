@@ -12,7 +12,7 @@
 *********************************************
 
 
-# Linux - Theory
+# LINUX - THEORY
 
 #### Author: Sander T. Elzinga
 
@@ -123,7 +123,7 @@ Both books were written in Markdown and can be printed on paper or as a pdf. The
 
 Disclaimer: I am not a Linux specialist, nor a Linux Kernel developer. I used Linux in a personal context and sometimes professional context for the last 30 years or so. The choices made in terms of breakdown, level of detail etc. are mine and were made in this non-specialist capacity. It turns out that it worked well for myself, and I hope that others can enjoy the same benefit. I actually set out to write a short summary of the key theory behind a working Linux system, to then deep-dive in the administrative aspects (which was more a way for me to learn about Linux and then link it to the practically of it). Over time I dug deeper and deeper and the rabbit hole turned out to go deep. Real deep. 
 
-Both books come under an open source sharealike license, details of which can be found next to the books: <https://github.com/stelzinga/Linux/blob/main/LICENSE.md>
+Both books come under an open source sharealike license, details of which can be found next to the books: <https://github.com/stelzinga/MF/blob/main/LICENSE.md>
   
 Constructive suggestions and comments are welcome and can be sent to <sander.elzinga@gmail.com>. Please reference the chapters and section(s) in your mail.
 
@@ -273,7 +273,7 @@ In below details for hardware components, it is important to keep the notion of 
 ### Speed Definition
 Computer speeds refer to the performance metrics of different hardware components. The four primary speed types are:
   
-- *Processing Speed* (CPU): dictates how fast the "brain" of the computer retrieves, interprets, and executes instructions. It is measured in Gigahertz (GHz) (billions of cycles per sec). Common Speeds: Everyday tasks: 1.6 GHz to 2.5 GHz.Gaming & heavy software: 3.5 GHz to 4.5+ GHz. 
+- *Processing Speed* (CPU): dictates how fast the "brain" of the computer retrieves, interprets, and executes instructions (more on this later). It is measured in Gigahertz (GHz) (billions of cycles per sec). Common Speeds: Everyday tasks: 1.6 GHz to 2.5 GHz.Gaming & heavy software: 3.5 GHz to 4.5+ GHz. 
 - *Memory Speed* (RAM): determines how quickly a computer can read and write data currently in use e.g., open apps, browser tabs. It is measured in Megahertz (MHz) or Megatransfers per second (MT/s). Common Speeds: DDR4 RAM: Usually runs between 2400 MHz and 3200 MHz. DDR5 RAM (newer standard) from 4800 MHz to 6400+ MHz. 
 - *Storage Speed* (Disk) governs how fast the computer can boot up, launch applications, and transfer or save files. It is measured in Megabytes per second (MB/s) or Gigabytes per second (GB/s). Common Speeds: Hard Drives (HDD): 50 to 150 MB/s (older, slower with moving parts). Solid State Drives (SATA SSD): Around 500 MB/s. NVMe SSDs: 3,000 MB/s to 7,000+ MB/s (ultra-fast, no moving parts).
 - *Network/Internet Speed*: measures the rate at which data is transferred to and from the internet or other devices on a local network. Measured in Megabits per second (Mbps) or Gigabits per second (Gbps). Note: 1 Megabyte/s = 8 Megabits/s). Common Speeds: 100 Mbps up to 1+ Gbps, depending on broadband provider and router. 
@@ -336,7 +336,7 @@ This four-step sequence happens billions of times *per second*!
 - Threading/Hyper-Threading: a technology that allows a single physical core to appear as two "virtual" cores to the OS, maximizing efficiency when running multiple applications
 
 ### CPU Architectures
-There are different types of CPU architectures that determine how a processor executes instructions:
+There are different types of CPU architectures that determine how a processor executes instructions. This in turn also determines how the Operating System works and ultimately how Software runs, see also [OS Overview](#os-overview):
 - x86/x64 (CISC): mostly used in desktops, laptops and servers, produced by Intel and AMD. The CISC instruction sets are suitable for complex instructions and multitasking. 
 - ARM (RISC): used in smartphones, tablets and other IoT devices. There are many producers: Apple Silicon, Qualcomm Snapdragon, Raspberry Ti. ARM relies on simpler instruction sets which is ideal for batter-powered hardware. 
 - RISC-V: an open-source, royalty free architecture increasingly used in micro-controllers, wearables and custom hardware. 
@@ -370,7 +370,9 @@ People often confuse RAM with storage space. While both are measured in gigabyte
 If too manu demanding applications (like video editing software or modern games) put data in RAM, it will fill up. When this happens, the operating system uses "swap space", which compensates by shifting data to your much slower SSD or HDD. You will often notice a significant drop in performance (or "lag") when this occurs.
 ________________________________________
 ## Controllers
-Controllers are dedicated integrated circuits that manage *data traffic and communication between* CPU, RAM, and connected hardware. They translate high-level CPU commands into the specific signals that components like disk, USB devices, and network cards require to operate smoothly. Controllers generally fall into the following categories, operating either as independent microchips or embedded directly into the motherboard's main chipset:
+Controllers are dedicated integrated circuits that manage *data traffic and communication between* CPU, RAM, and connected hardware. They translate high-level CPU commands into the specific signals that components like disk, USB devices, and network cards require to operate smoothly. Controllers are involved in the transition from binary to voltage and back, see also [Binary](#binary).
+Controllers generally fall into the following categories, operating either as independent microchips or embedded directly into the motherboard's main chipset:
+
 - CPU Controller: connects CPU to motherboard and thus all other controllers.
 - Memory Controller: manages data flow between memory and CPU.
 - Storage Controller: manage data flow between disks and CPU.
@@ -378,6 +380,24 @@ Controllers are dedicated integrated circuits that manage *data traffic and comm
 - Graphic Controller: manage flow between a screen and CPU, including GPU.
 - I/O Controller: manage flow between keyboards, mouse and CPU nowadays these are USB and Thunderbolt controllers.
 - Audio controllers: responsible for sound processing, often a high-definition audio chip, translates digital signals generated by your computer into analog signals that can be sent to speakers or headphones, and vice versa for microphones.
+
+To get an idea of how a controller works, let's assume you hit the capital 'A' key on your keyboard. This is -simplified- what happens (note three different controllers: a 'micro-controller' on the keyboard, the computer USB controller and the graphic controller at the ened):
+
+1. Physical Switch to Voltage 
+- Keys sit on a grid of horizontal (row) and vertical (column) wires. Pressing 'A' bridges one specific row and column.
+- The keyboard's micro-controller continuously energizes one column at a time e.g., setting it to 3.3V or 5V, representing logic 1) while keeping others at 0V (logic 0).
+- When the active column connects through the pressed 'A' switch to its row wire, that row pin jumps from 0V to 3.3V/5V.
+
+2. Voltage Change to Binary Code (Inside the Keyboard Controller)
+- Mechanical contacts bounce slightly for a few milliseconds. The micro-controller waits for the voltage to stabilize so one press doesn't look like five.
+- Knowing which column was energized and which row went high gives the micro-controller a coordinate e.g., Row 2, Column 1.
+- The firmware of the keyboard micro-controller looks up that coordinate in a table and maps it to the `01000001` binary code.
+
+3. Binary Code Back to Electrical Pulses (Over the USB Cable)
+• The micro-controller wraps `01000001` into an 8-byte USB report (alongside modifier bits like Shift, which is 00000000 for lowercase 'a').
+• Over a USB cable, the micro-controller flips voltages on two data wires (D+ and D-) millions of times per second. One voltage state represents a binary 0, and the opposite state represents a binary 1.
+• The computer's USB controller reads those voltage flips back into `01000001`, checks your active keyboard layout, and draws 'A' on the screen (via the graphic controller!).
+
 ________________________________________
 ## Buses
 A bus on a motherboard is a set of physical pathway—like copper traces on the circuit board—that transfer data, signals, and power between different hardware components. Think of it as the shared digital highway that allows the CPU to communicate with RAM, storage, and peripheral devices. A motherboard bus is divided into three distinct types of pathways, each with a specific job:
@@ -393,7 +413,7 @@ Depending on where they route traffic, these channels are categorised further:
   
 The overall speed and efficiency of a computer are dictated by the *bus speed* (how many cycles per second it can run) and *bus width* (how many bits of data can travel at the same time (all other things equal).
   
-Common bus interfaces include PCIe (Periperhal Component Interconnect Express) for graphic card and Non-volatile Memory Express (NVMe) for fast parallel storage. PCIe buses connect directly to the CPU with a dedicated "lane" (no sharing with other peripherals!). One lane is dedicated to sending the other to receiving. 
+Common bus interfaces include PCIe (Peripheral Component Interconnect Express) for graphic card and Non-volatile Memory Express (NVMe) for fast parallel storage. PCIe buses connect directly to the CPU with a dedicated "lane" (no sharing with other peripherals!). One lane is dedicated to sending the other to receiving. 
 
 @@@ Review and consider adding interface vs protocol or skip that level of detail. 
 ________________________________________
@@ -697,13 +717,13 @@ Step-by-Step Lookup Process:
 Originally, this chapter was not meant to exist. However, the more I worked on the Kernel chapter, the more an understanding of the "basics of an Operating System" seemed relevant. 
 To give some context, and depending on how one looks at "Operating System" the following is a quick overview of the essential Operating Systems deployed in the world (based on stats from StatCounter as of Dec 2026, knowing that StatCounter measures *consumer* devices not *servers* and *supercomputers*):
 
-- Google's Android ~45% (and Android is based on Linux)
+- Google's Android ~45% (Android is based on Linux)
 - Microsoft's Windows ~28%
 - Apple's IOS ~18%
 - Apple's MacOS ~4%
 - Linux ~2% 
 
-These are the main Operating Systems. One could wonder if they all operate the same way, at least conceptually. Turns out, they do. Therefore, an essential understanding of Operating Systems seemed worthwhile.
+These are the main Operating Systems. One could wonder if they all operate the same way, at least conceptually. Turns out, they do. Therefore, an essential understanding of Operating Systems seems worthwhile.
   
 There are many different way to approach an Operating System. The one chosen is based on Remzi and Andrea Arpaci-Desseau from the University of Wisconsin, in their free and online work called *Operating Systems: Three Easy Pieces*, commonly referred to as *OSTEP* see [Bibliography](#bibliography)). Their dialogue-based approach is obviously factual (they teach computer science!), but more importantly it has an elegance borne of simplicity. In this approach, an Operating System does three essential things: 
 
@@ -711,7 +731,7 @@ There are many different way to approach an Operating System. The one chosen is 
 2. Manage *concurrency* to reinforce the illusion.
 3. Making the entire illusion *persistent*. 
 
-Later versions of their work added *security* as an essential layer and this will be discussed here as well. Their book uses UNIX as the underlying example, but the concepts also work on say Windows Operating Systems or MacOS, IOS. There are some differences in naming conventions and some architectural implementation differences which are briefly mentioned in the Appendix in [A. OSTEP UNIX vs Windows](#a-ostep-unix-vs-windows). 
+Later versions of their work added *security* as an essential layer and this will be discussed here as well. Their book uses UNIX as the underlying example, but the concepts also work on Windows Operating Systems, MacOS or IOS. There are some differences in naming conventions and some architectural implementation differences which are briefly mentioned in the Appendix in [A. OSTEP UNIX vs Windows](#a-ostep-unix-vs-windows). 
 
 This chapter uses several terms discussed in chapter [Hardware](#hardware) specifically the sections [CPU](#cpu) and [RAM](#ram).
 
@@ -722,12 +742,65 @@ This chapter has the following sections:
 - [Persistence](#persistence)
 - [Security](#security)
 ________________________________________
-## Why an OS
-Before diving into the three essential concepts of what an Operating System (OS) is expected to achieve, it is important to look at what hardware (HW) the OS interacts with on the lowest possible level. These are: CPU and memory (RAM) with an additional use of disks. Yes there are other things that make a computer tick as we saw in the chapter on Hardware (HW) and which we will also see in more detail in [Kernel](#kernel) and [Startup & Shutdown](#startup--shutdown). However, from a *running OS* perspective, those three are the most essential ingredients.
+## OS Overview
+Before diving into the three aforementioned concepts of *how* an Operating System (OS) achieves what it is expected to, it is worthwhile revisiting *why* an OS exists in the first place or *what* is is that the OS needs to achieve. 
+
+### OS Purpose
+If we look at a very high level at what a computer needs to achieve we would expect this:
+
+```
+User → Input → Computer → Output → User
+
+```
+In which:
+- Input is content read from a file, a mouse movement, a keyboard entry, tape read, etc. 
+- Output is content written to file, printer, a screen, etc. and fulfills a need of the User.
+- Computer is a very simple term for a complex concept 
+
+If we dive a bit deeper we get:
+
+```
+User → Input → HW → SW → HW → Output → User
+```
+In which: 
+- HW is Hardware (keyboard, screen, mouse, printer, but also motherboard with CPU, RAM, etc) 
+- SW is a Software i.e., any function or set of functions to achieve some output based on some input. This should be read very broadly: computer game, word processor, statistical/medical/any analysis, car/flight/any form of simulators, etc.
+
+Going one step further, we get the following, which now includes the Operating System (OS):
+```
+User → Input → HW → OS → SW → OS → HW → Output → User
+```
+In which:
+- OS is the Operating System that interacts between Hardware and Software
+
+This is exactly the same as what was mentioned in the [Introduction](#introduction). In other words, the OS needs to makes sure a user can interact (this goes both ways) with a computer including its connected components (combined this is hardware) which runs software.
+
+It is important to abstract two essential elements from the above:
+1. The OS interacts with Hardware
+2. The OS interacts with Software
+
+So the OS needs to be able to talk to, and listen to hardware, but at the same time it also needs to do the same with software. This "being able to talk and listen" is a simple concept, but it is the crux of what an OS is. 
+
+### OS Interaction
+Talk to hardware means talking the language of the hardware. Talking to software means talking the language of the software. In both cases, and as we saw earlier, this is done in binary form (`0` and `1`). Yes, hardware talks in electric signals but these signals are mapped to the binary equivalent, and vice versa, through controllers, see [Controllers](#controllers).
+
+There is something interesting here. Hardware as well as software is produced by many different manufacturers. However, from the "talking-and-listening-to" perspective there is a difference in how they can all talk with each other. Each hardware has a specific piece of software delivered with it. It is called the *driver* or *device driver*. A device driver is a piece of software written for a specific OS running on a specific CPU architecture. It allows talking and listening to a specific OS and that OS only. In other words, hardware manufacturers deliver the relevant software to talk to say a Laptop screen, or a keyboard. Software does not have such an additional software delivered with the software (the notion itself sounds confusing!). Software *knows* how to talk and listen to the OS because it has been *compiled* with a specific OS in mind. Compilation is the process of creating a piece of software that can be run by a specific OS and almost always also on a specific underlying system architecture. When someone purchases or downloads a software, it is for a given OS and for a given underlying system architecture e.g. RISC-V, X86-32, X86-64, ARM64, etc. See also [CPU Architectures](#cpu-architectures).
+
+
+### OS Implementation
+Assuming that an OS has the ability to interact or talk with both hardware and software, how do we actually expect the OS to behave? This sounds simple, but we need to structure this somewhat so that the rest of this chapter makes sense. 
+
+The OS has to exhibit behavior such that a software can take an input from a user, use that input to achieve some output and then make that available to the user. This means the OS needs to have an idea of what to do, when, and also when not to do something! The 'doing' part is done by the CPU, it is the component that is capable of processing instructions. @@@
+
+
+
+
+expected to achieve, it is important to look at what hardware (HW) the OS interacts with on the lowest possible level. These are: *CPU* and *memory* or *RAM* with an additional use of *storage* or *disks* to extend memory capacity. Yes, there are other things that make a computer tick as we saw in the chapter on Hardware and which we will also see in more detail in [Kernel](#kernel) and [Startup & Shutdown](#startup--shutdown). However, from a *running OS* perspective, those three are the most essential ingredients.
 
 With these three key HW components out of the way, the next thing we'd want to know is what the OS should do in relation to this HW. The OS should allow *programs* to *run* so they can use that HW for the *intended purpose* of the program. A program here is a piece of software written to perform one or more specific functions. These functions determine the purpose of a program: a game, a word processor, a statistical analysis package, etc. Some functions may require very little access to hardware, others may require more. But all functions will require simple to very complex computations e.g., positioning of cursor on a screen, simulation of an airplane's flight path. Running a program means using the essential HW (CPU, memory, and possibly disk) to perform *calculations*. These calculations are of the arithmetic type like 2 + 4.12348372 as well as logical ones: AND, OR, NOT, FALSE, TRUE, etc. 
   
-The next chapters dive into how an OS achieves the running of *several programs simultaneously* using the essential HW of CPU, Memory and Disk. 
+The next chapters dive into how an OS achieves the running of *several programs simultaneously* using the essential HW of CPU, Memory and Storage.
+
 ________________________________________
 ## Virtualisation
 
@@ -736,6 +809,9 @@ The short version of virtualisation is to give the illusion to programs they hav
 
 ### Process
 The first element to virtualisation is to use the concept of a *process*. A process is really an abstraction of part or whole of a running program. A process is defined by its *machine state* composed of *address space* (memory it can access, more on this later), *register state* (program counter, pointers) and I/O state for any files that it has opened. 
+
+### 
+
 
 
 ### CPU Virtualisation
@@ -1138,7 +1214,7 @@ The Linux VFS needs to start its knowledge and registration of files and directo
 ### Partition
 A partition is a distinct, *logical section* of a physical disk that acts as an independent disk and can be "mounted" i.e., made available to the Kernel and user as a separate disk (as shown in the previous section). Linux typically has several standard partitions on the main disk from which it boots:
 - `/` : the root directory
-- `boot` : a small partition to boot system, mounted on `/boot` it holds `efi`, `grub` and `vmlinuz` (compressed Kernel image)
+- `boot` : a small partition to boot system, mounted on `/boot` it holds `efi`, `grub` and `vmlinuz` (compressed Kernel image), see also [Startup & Shutdown](#startup--shutdown).
 - `swap` : a dedicated space used in memory management, mounted on `/swap`
     - NB: on Ubuntu, swap is a file in `/` -> `/swap.img` or `/swapfile` 
     - Reason: easier to resize dynamically w/o re-partitioning!
@@ -1158,10 +1234,9 @@ Two key data-protection techniques should be discussed as part of file systems: 
 1. Journaling a.k.a. Write-Ahead-Logging (WAL) is a logic to first write on a Journal the intended disk-write actions without actually making any changes, as follows:
     - Step 1 (Log): The file system writes the planned changes to the journal.
     - Step 2 (Execute): Once the Journal entry has been saved, the file system modifies the actual data in its original location on disk.
-    - Step 3 (Clear): After the file system confirms the on-disk update was succesfull, the file system marks the Journal entry as complete.
+    - Step 3 (Clear): After the file system confirms the on-disk update was successful, the file system marks the Journal entry as complete.
   
-Why Journaling is important  
-If the power cuts out mid disk-write operation, the file system doesn't have to scan the entire hard drive upon reboot (which used to take hours!). Instead, it simply reads the Journal. If an entry wasn't marked complete, the system either finishes the task or rolls it back, preventing corrupted files and broken directory structures. Examples of file systems that implement this: NTFS, ext4. 
+Why Journaling is important: if the power cuts out mid disk-write operation, the file system doesn't have to scan the entire hard drive upon reboot (which used to take hours!). Instead, it simply reads the Journal. If an entry wasn't marked complete, the system either finishes the task or rolls it back, preventing corrupted files and broken directory structures. Examples of file systems that implement this: NTFS, ext4. 
 NB: the concept of Journaling is also extensively used in high-availability software packages including databases. 
   
 2. Copy-on-Write (CoW) works like saving a new version somwhere else on the disk instead of overwriting the original disk content. A CoW file system never modifies existing data in place.
@@ -1169,8 +1244,7 @@ NB: the concept of Journaling is also extensively used in high-availability soft
     - Step 2 (Redirect): Only after the new data is completely and safely written to disk does the file system update its internal "map" (metadata pointers) to point to the new location instead of the old one.
     - Step 3 (Reclaim): The old data blocks are eventually marked as free space to be reused later.
   
-Why CoW is important  
-Because original data is never overwritten while an update is happening, a crash mid-write leaves the old version 100% intact—making partial, corrupted writes virtually impossible. Furthermore, because old blocks are kept intact, CoW enables instant, zero-cost snapshots (backups of your system at a specific point in time) and efficient file cloning without duplicating storage space. Examples: ZFS, Btrfs, APFS.
+Why CoW is important: because original data is never overwritten while an update is happening, a crash mid-write leaves the old version 100% intact—making partial, corrupted writes virtually impossible. Furthermore, because old blocks are kept intact, CoW enables instant, zero-cost snapshots (backups of your system at a specific point in time) and efficient file cloning without duplicating storage space. Examples: ZFS, Btrfs, APFS.
 
 ### Inode Revisited
 An inode (short for index node) is a data structure in a given file system. The inode stores metadata *and* disk block locations for a file or directory within the file system. Each inode has a unique inode number within its file system but (as we saw above) it does *not* store the file name nor the file's actual content. This also means that two different file systems can (and will likely) have the same inodes. When Linux uses inodes in the VFS, it does not just use the inode, but more specifically the inode on a given device i.e., VFS uses `st_dev` (the device structure) and the `st_ino` (the inode structure) combined. 
@@ -1201,7 +1275,7 @@ Applications running on the system communicate with the Kernel via *system calls
   
 `Apps ↔ System Call Interface ↔ Kernel ↔ Hardware`
   
-There are various system calls the Kernel supports for differnt type of sub-systems:
+There are various system calls the Kernel supports for different type of sub-systems:
   
 ### Process & Thread Control 
 - `fork()` / `clone()`: Creates a new child process or thread.
@@ -1255,8 +1329,8 @@ Linux has a complex but very efficient IPC stack. The local and remote part will
 
 ### General Principles of IPC
 The concept of IPC is easier to follow using an example: 
-- Local service: command `docker ps` (talks to local `dockerd` daemon via `/var/run/docker.sock`)
-- Remote service: commdand `curl http://example.com` (talks to remote web server `httpd` over TCP/IP)
+- Local service through the command `docker ps` (talks to local `dockerd` daemon via `/var/run/docker.sock`)
+- Remote service through the command `curl http://example.com` (talks to remote web server `httpd` over TCP/IP)
  
 1. Socket Creation 
 A Linux socket is a software endpoint for bidirectional communication between processes, running either on the same machine or across a network. Following the Unix philosophy that "everything is a file (descriptor)", Linux exposes sockets to programs as file descriptors. A socket behaves like a pseudo-file or two-way pipe, allowing programs to send and receive data using standard system calls like `read()` and `write()`. Depending on whether a local or remote process needs to be talked to, different sockets are created. 
@@ -1274,10 +1348,10 @@ The Kernel uses a `write()` system call.
 - Local: `write(fd, "GET /containers/json ...")`. An `sk_buff` structure is allocated at this point. We enter the generic VFS and generic socket layer. 
 - Remote: `write(fd, "GET /HTTP1.1 ...")`. An `sk_buff` structure is allocated at this point, and this structure has headroom for more data (used in the next step). Similarly, we enter the generic VFS and generic socket layer. 
   
-4. Kernel Handoff 
+4. Kernel Hand-off 
 At this points paths of local and remote split in different system calls: 
 - Local: dispatch to `unix_stream_sendmsg()` and data is copied from user memory into a Kernel socket buffer (`sk_buff`) and placed onto the docker receive queue.
-- Remote: dispatches to `tcp_sendmsg()` and handoff to Kernel Network Stack (see also the next section): TCP segments the data, adds ports/sequence numbers -> IP adds source/dest IPs & checks routing -> Netfilter/firewall inspects -> NIC driver puts frames on the wire. During all these steps, the sk_buffer gets updated each time adding data, hence the extra headroom allocated in the previous step. 
+- Remote: dispatches to `tcp_sendmsg()` and hand-off to Kernel Network Stack (see also the next section): TCP segments the data, adds ports/sequence numbers -> IP adds source/dest IPs & checks routing -> Netfilter/firewall inspects -> NIC driver puts frames on the wire. During all these steps, the sk_buffer gets updated each time adding data, hence the extra headroom allocated in the previous step. 
 Clearly here the local/remote paths diverge fundamentally, as would be expected. 
   
 5. Server Processing 
@@ -1305,7 +1379,7 @@ The above IPC concepts have an interesting added advantage. Processes do not rea
 Remember, a command is automatically created with 3 standard file descriptors: `fd` 0 to `stdin` (keyboard) `fd` 1 to `stdout` (screen) and `fd` 2 to `stderr` (also the screen). Each `fd` is itself pointing to a file in `/dev`, but these files are physical devices (keyboard and screen). A character written to the `stdout` file in `/dev` just shows in your window! 
    
 Redirection is the ability to do redirect the data in and out of those file descriptors to *other files* or to other *processes* or *commands*:
-- Redirect command output from `stdout` and/or `stderr` to a file (overwriting or appending what was in that file, depending on how the rediction is instructed)
+- Redirect command output from `stdout` and/or `stderr` to a file (overwriting or appending what was in that file, depending on how the redirection is instructed)
 - Redirect content of a file as input to a command instead of `stdin` i.e., instead of typing on a keyboard.
 - Redirect output (`stdout`) of one command into the input (`stdin`) of another command (this is commonly called to as "piping" because the "|" or pipe symbol is used for this.
 ________________________________________
@@ -1323,7 +1397,7 @@ Once data is pushed into the network stack each part of the protocol adds a laye
 2. Netfilter
 Before a packet is allowed to leave or enter, it passes through *Netfilter* which acts as a traffic cop:
 - This is Linux's built-in security checkpoint and traffic router.
-- System utilities like firewalls (`iptables` or `nftables`, see also under systemd-@@@) hook into Netfilter to inspect packets, block suspicious/exlcuded entries guys, or reroute traffic.
+- System utilities like firewalls (`iptables` or `nftables`, see also under [systemd](#sytemd), hook into Netfilter to inspect packets, block suspicious/excluded entries guys, or reroute traffic.
   
 3. Device Drivers & NAPI
 At the very bottom is the NIC driver —software that actually talks to the physical Ethernet port or Wi-Fi chip to send and receive data packets:
@@ -1365,18 +1439,18 @@ The simplicity of this structure means also this: root = god of the machine i.e.
    
 User authentication in Linux works through a modular, layered architecture that decouples login applications (SSH, GUI login managers, or the `passwd` command) from the actual authentication logic. The entire process relies on three primary components: identity files, the Name Service Switch (NSS), and Pluggable Authentication Modules (PAM).
   
-Core Infrastructure  
+#### Core Infrastructure 
 - Login apps: `ssh`, `login`, etc.
 - NSS: resolves identity text strings into numbers i.e., does username exist and what is its UID (User ID)
 - Configuration: `/etc/nsswitch.conf` -> this refers amongst others to local files
 - PAM: handles actual validation of credentials i.e., did the username provide the right credentials to prove its identity. 
  
-Local Authentication Storage Files  
+#### Local Authentication Storage Files 
 - `/etc/passwd`: globally readable file with username, UID, GID, home dir, shell
 - `/etc/shadow`: a setuid file, holds cryptographic hashed user passwords
 - `/etc/group`: globally readable file with group names, GID and usernames belonging to each GID.
   
-Login Sequence  
+#### Login Sequence 
 For example when doing `ssh user@machine` (in User Space), see also *SSH* below.
 - Identity Resolution: `ssh` asks NSS to find username. NSS looks up name in `/etc/passwd` to extract corresponding UID.
 - Account Validation: PAM verifies state of the user (user is expired, disabled, or locked out due to previous failed attempts (`pam_faillock.so`).
